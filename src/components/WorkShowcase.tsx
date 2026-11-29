@@ -2,8 +2,8 @@ import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ShowcaseSite, WorkPanel } from './WorkPanel';
-import { getWorkFrameUrl, TOTAL_WORK_FRAMES } from '../utils/frames';
-import { frameCache, FrameCacheSnapshot } from '../lib/frameCache';
+import { TOTAL_WORK_FRAMES } from '../utils/frames';
+import { frameCache, FrameCacheSnapshot, MOBILE_FRAME_COUNT } from '../lib/frameCache';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -17,7 +17,8 @@ const useIsomorphicLayoutEffect =
  * CENTRAL WORK PROJECTS CONFIGURATION OBJECT
  * ============================================================================
  *
- * Sequence has 181 frames: f_000.webp through f_180.webp (1920x1080 resolution).
+ * Sequence has 181 frames on desktop (f_000.webp through f_180.webp)
+ * and 60 frames on mobile (/frames-mobile/f_000.webp through f_059.webp).
  *
  * Verified keyframe positions from animation timeline:
  * - Frame 0: JUNK BOLT (Initial hold state)
@@ -117,7 +118,7 @@ const FADE_OUT_FRAMES = 10;
 
 /**
  * Calculates smooth opacity & vertical translation for project text overlays
- * based on current frame position.
+ * based on current timeline frame position (0..180).
  */
 function getProjectOverlayState(
   project: WorkProjectItem,
@@ -158,13 +159,14 @@ function isLoadedImage(img: HTMLImageElement | undefined): img is HTMLImageEleme
 }
 
 /**
- * Finds the requested frame in frameCache.frames, or falls back to the nearest
- * already-loaded frame (covering both progressive loading and mobile 2x stride).
+ * Finds the requested frame in frameCache.frames, or falls back to the closest
+ * already-loaded frame by index distance so the canvas is never blank.
  */
-function findNearestLoadedFrame(
-  targetIndex: number
+function findClosestLoadedFrame(
+  targetIndex: number,
+  totalCount: number
 ): { img: HTMLImageElement; index: number } | undefined {
-  const clamped = Math.max(0, Math.min(TOTAL_WORK_FRAMES - 1, Math.round(targetIndex)));
+  const clamped = Math.max(0, Math.min(totalCount - 1, Math.round(targetIndex)));
   const frames = frameCache.frames;
 
   const exact = frames[clamped];
@@ -172,7 +174,7 @@ function findNearestLoadedFrame(
     return { img: exact, index: clamped };
   }
 
-  const maxOffset = Math.max(clamped, TOTAL_WORK_FRAMES - 1 - clamped);
+  const maxOffset = Math.max(clamped, totalCount - 1 - clamped);
   for (let offset = 1; offset <= maxOffset; offset++) {
     const backIdx = clamped - offset;
     if (backIdx >= 0) {
@@ -183,7 +185,7 @@ function findNearestLoadedFrame(
     }
 
     const aheadIdx = clamped + offset;
-    if (aheadIdx < TOTAL_WORK_FRAMES) {
+    if (aheadIdx < totalCount) {
       const aheadImg = frames[aheadIdx];
       if (isLoadedImage(aheadImg)) {
         return { img: aheadImg, index: aheadIdx };
@@ -242,24 +244,32 @@ export const WorkShowcase: React.FC = () => {
   }, []);
 
   /**
-   * Draws the target frame (or nearest loaded frame) onto the DPR-scaled canvas.
+   * Draw specific frame onto canvas (falling back to closest loaded frame by index distance).
    */
-  const drawImmediate = useCallback(
+  const draw = useCallback(
     (frameIndex: number) => {
       const canvas = canvasRef.current;
       const ctx = getCanvasContext();
       if (!canvas || !ctx) return;
 
-      const resolved = findNearestLoadedFrame(frameIndex);
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+      const activeTotalCount = isMobile ? MOBILE_FRAME_COUNT : TOTAL_WORK_FRAMES;
+      const resolved = findClosestLoadedFrame(frameIndex, activeTotalCount);
       if (!resolved) return;
 
       const clientWidth = canvas.clientWidth;
       const clientHeight = canvas.clientHeight;
       if (clientWidth <= 0 || clientHeight <= 0) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetW = Math.max(1, Math.round(clientWidth * dpr));
-      const targetH = Math.max(1, Math.round(clientHeight * dpr));
+      const maxDpr = isMobile ? 1.5 : 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const rawW = clientWidth * dpr;
+      const rawH = clientHeight * dpr;
+      const maxDimScale = isMobile
+        ? 1
+        : Math.min(1, 2240 / Math.max(1, rawW), 1440 / Math.max(1, rawH));
+      const targetW = Math.max(1, Math.round(rawW * maxDimScale));
+      const targetH = Math.max(1, Math.round(rawH * maxDimScale));
 
       const sizeChanged =
         canvasSizeRef.current.w !== targetW || canvasSizeRef.current.h !== targetH;
@@ -278,9 +288,8 @@ export const WorkShowcase: React.FC = () => {
       const img = resolved.img;
       const imgW = img.naturalWidth || 1920;
       const imgH = img.naturalHeight || 1080;
-      const isMobileViewport = clientWidth < 768;
 
-      const scale = isMobileViewport
+      const scale = isMobile
         ? Math.min(targetW / imgW, targetH / imgH)
         : Math.max(targetW / imgW, targetH / imgH);
 
@@ -301,9 +310,6 @@ export const WorkShowcase: React.FC = () => {
     [getCanvasContext]
   );
 
-  /**
-   * Schedules canvas drawing through requestAnimationFrame for smooth frame updates.
-   */
   const scheduleDraw = useCallback(
     (frameIndex: number) => {
       pendingFrameRef.current = frameIndex;
@@ -313,14 +319,14 @@ export const WorkShowcase: React.FC = () => {
         const nextFrame = pendingFrameRef.current;
         if (nextFrame !== null) {
           pendingFrameRef.current = null;
-          drawImmediate(nextFrame);
+          draw(nextFrame);
         }
       });
     },
-    [drawImmediate]
+    [draw]
   );
 
-  // Subscribe to global frameCache progress & refresh ScrollTrigger once fully loaded
+  // Subscribe to global frameCache and refresh ScrollTrigger once after all frames finish loading
   useEffect(() => {
     frameCache.startPreload();
     const initialSnapshot = frameCache.getSnapshot();
@@ -334,7 +340,7 @@ export const WorkShowcase: React.FC = () => {
       setCacheSnapshot(snapshot);
 
       const activeRounded = Math.min(
-        TOTAL_WORK_FRAMES - 1,
+        snapshot.totalCount - 1,
         Math.max(0, Math.round(currentFrameRef.current))
       );
 
@@ -384,7 +390,10 @@ export const WorkShowcase: React.FC = () => {
     const canvas = canvasRef.current;
     if (!pinContainer || !canvas) return;
 
-    const updatePanels = (frame: number) => {
+    const isMobile = window.innerWidth < 768;
+    const activeFrameCount = isMobile ? MOBILE_FRAME_COUNT : TOTAL_WORK_FRAMES;
+
+    const updatePanels = (timelineFrame: number) => {
       for (let idx = 0; idx < WORK_PROJECTS.length; idx++) {
         const el = panelRefs.current[idx];
         if (!el) continue;
@@ -393,7 +402,7 @@ export const WorkShowcase: React.FC = () => {
           WORK_PROJECTS[idx],
           idx,
           WORK_PROJECTS.length,
-          frame
+          timelineFrame
         );
         const isVisible = opacity > 0.005;
         const isInteractive = opacity > 0.15;
@@ -430,7 +439,7 @@ export const WorkShowcase: React.FC = () => {
 
     const ctx = gsap.context(() => {
       gsap.to(scrubProxy, {
-        frame: TOTAL_WORK_FRAMES - 1,
+        frame: activeFrameCount - 1,
         ease: 'none',
         scrollTrigger: {
           trigger: pinContainer,
@@ -445,7 +454,7 @@ export const WorkShowcase: React.FC = () => {
         onUpdate: () => {
           currentFrameRef.current = scrubProxy.frame;
           const frameToDraw = Math.min(
-            TOTAL_WORK_FRAMES - 1,
+            activeFrameCount - 1,
             Math.max(0, Math.round(scrubProxy.frame))
           );
 
@@ -453,7 +462,11 @@ export const WorkShowcase: React.FC = () => {
             scheduleDraw(frameToDraw);
           }
 
-          updatePanels(scrubProxy.frame);
+          const overlayTimelineFrame =
+            isMobile && activeFrameCount > 1
+              ? (scrubProxy.frame / (activeFrameCount - 1)) * (TOTAL_WORK_FRAMES - 1)
+              : scrubProxy.frame;
+          updatePanels(overlayTimelineFrame);
         },
       });
     }, pinContainer);
@@ -478,7 +491,7 @@ export const WorkShowcase: React.FC = () => {
         <div className="max-w-5xl mx-auto">
           <div className="w-full aspect-video rounded-sm overflow-hidden bg-[#FFF8F1] border border-[#D9D0C3]/60 mb-12">
             <img
-              src={getWorkFrameUrl(0)}
+              src={frameCache.getFrameUrl(0)}
               alt="Desktop monitor showcase showcasing five custom contractor website designs"
               width={1920}
               height={1080}
@@ -498,9 +511,9 @@ export const WorkShowcase: React.FC = () => {
     );
   }
 
-  const initialProgressPct = Math.min(
+  const firstPassPct = Math.min(
     100,
-    Math.round((cacheSnapshot.loadedCount / Math.max(1, cacheSnapshot.firstBatchSize)) * 100)
+    Math.round((cacheSnapshot.firstPassLoaded / Math.max(1, cacheSnapshot.firstPassTotal)) * 100)
   );
 
   return (
@@ -521,13 +534,21 @@ export const WorkShowcase: React.FC = () => {
             aria-label="Scroll-controlled sequence of 5 contractor websites"
           />
 
-          {/* Subtle progress indicator shown only until the first 20 frames are ready */}
-          {!cacheSnapshot.firstBatchReady && (
-            <div className="absolute bottom-4 left-6 z-20 flex items-center gap-3 transition-opacity duration-500 pointer-events-none opacity-90">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#9E5249] animate-pulse" />
-              <span className="text-[10px] uppercase font-mono tracking-widest text-[#59544E]">
-                Preparing Showcase: {initialProgressPct}% ({Math.min(cacheSnapshot.loadedCount, cacheSnapshot.firstBatchSize)}/{cacheSnapshot.firstBatchSize})
-              </span>
+          {/* Subtle progress bar shown only until the first coarse pass is ready */}
+          {!cacheSnapshot.firstPassReady && (
+            <div className="absolute bottom-4 left-6 z-20 flex flex-col gap-1.5 pointer-events-none opacity-85">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#9E5249] animate-pulse" />
+                <span className="text-[10px] uppercase font-mono tracking-widest text-[#59544E]">
+                  Loading Showcase {firstPassPct}%
+                </span>
+              </div>
+              <div className="w-36 h-[2px] bg-[#D9D0C3] overflow-hidden rounded-full">
+                <div
+                  className="h-full bg-[#9E5249] transition-all duration-150"
+                  style={{ width: `${firstPassPct}%` }}
+                />
+              </div>
             </div>
           )}
         </div>

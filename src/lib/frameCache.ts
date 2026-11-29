@@ -1,19 +1,24 @@
 import { getWorkFrameUrl, TOTAL_WORK_FRAMES } from '../utils/frames';
 
+export const MOBILE_FRAME_COUNT = 60;
+
 export interface FrameCacheSnapshot {
   loadedCount: number;
-  totalToLoad: number;
-  totalFrames: number;
-  firstBatchSize: number;
-  firstBatchReady: boolean;
+  settledCount: number;
+  totalCount: number;
+  firstPassLoaded: number;
+  firstPassTotal: number;
+  firstPassReady: boolean;
   isComplete: boolean;
   isMobile: boolean;
 }
 
 export type FrameCacheListener = (snapshot: FrameCacheSnapshot) => void;
 
-const FIRST_BATCH_TARGET = 20;
-const CONCURRENT_BATCH_SIZE = 6;
+function getMobileWorkFrameUrl(index: number): string {
+  const clamped = Math.max(0, Math.min(MOBILE_FRAME_COUNT - 1, Math.round(index)));
+  return `/frames-mobile/f_${String(clamped).padStart(3, '0')}.webp`;
+}
 
 function scheduleWhenIdle(task: () => void): void {
   if (typeof window === 'undefined') return;
@@ -28,25 +33,31 @@ function scheduleWhenIdle(task: () => void): void {
 }
 
 class FrameCache {
-  public frames: HTMLImageElement[] = new Array<HTMLImageElement>(TOTAL_WORK_FRAMES);
+  public frames: HTMLImageElement[] = [];
   public loadedCount = 0;
-  public totalFrames = TOTAL_WORK_FRAMES;
-  public totalToLoad = TOTAL_WORK_FRAMES;
-  public firstBatchSize = FIRST_BATCH_TARGET;
-  public firstBatchReady = false;
+  public settledCount = 0;
+  public totalCount = TOTAL_WORK_FRAMES;
+  public firstPassLoaded = 0;
+  public firstPassTotal = 0;
+  public firstPassReady = false;
   public isComplete = false;
   public isMobile = false;
 
   private started = false;
   private listeners = new Set<FrameCacheListener>();
 
+  public getFrameUrl(index: number): string {
+    return this.isMobile ? getMobileWorkFrameUrl(index) : getWorkFrameUrl(index);
+  }
+
   public getSnapshot(): FrameCacheSnapshot {
     return {
       loadedCount: this.loadedCount,
-      totalToLoad: this.totalToLoad,
-      totalFrames: this.totalFrames,
-      firstBatchSize: this.firstBatchSize,
-      firstBatchReady: this.firstBatchReady,
+      settledCount: this.settledCount,
+      totalCount: this.totalCount,
+      firstPassLoaded: this.firstPassLoaded,
+      firstPassTotal: this.firstPassTotal,
+      firstPassReady: this.firstPassReady,
       isComplete: this.isComplete,
       isMobile: this.isMobile,
     };
@@ -64,52 +75,69 @@ class FrameCache {
     this.listeners.forEach((cb) => cb(snapshot));
   }
 
-  private async loadFrame(index: number): Promise<void> {
+  private attemptLoadImage(url: string): Promise<HTMLImageElement | null> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
+      img.setAttribute('fetchpriority', 'low');
+
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+
+  private async loadFrame(index: number, isFirstPass: boolean): Promise<void> {
     if (typeof window === 'undefined') return;
 
-    const existing = this.frames[index];
-    if (existing && existing.complete && existing.naturalWidth > 0) {
-      return;
+    const url = this.getFrameUrl(index);
+    let img = await this.attemptLoadImage(url);
+
+    // Retry once on failure, then skip
+    if (!img) {
+      img = await this.attemptLoadImage(url);
     }
 
-    const img = new Image();
-    img.decoding = 'async';
-    (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
-    img.setAttribute('fetchpriority', 'low');
-
-    await new Promise<void>((resolve) => {
-      img.onload = () => resolve();
-      img.onerror = () => resolve();
-      img.src = getWorkFrameUrl(index);
-    });
-
-    try {
-      if (typeof img.decode === 'function') {
-        await img.decode();
+    if (img) {
+      if (!this.isMobile && typeof img.decode === 'function') {
+        try {
+          await img.decode();
+        } catch {
+          // Ignore individual decode failure on desktop
+        }
       }
-    } catch {
-      // Ignore individual decode failure so remaining frames continue loading
+
+      if (img.complete && img.naturalWidth > 0) {
+        this.frames[index] = img;
+        this.loadedCount += 1;
+      }
     }
 
-    if (img.complete && img.naturalWidth > 0) {
-      this.frames[index] = img;
-    }
-
-    this.loadedCount += 1;
-    if (!this.firstBatchReady && this.loadedCount >= this.firstBatchSize) {
-      this.firstBatchReady = true;
+    this.settledCount += 1;
+    if (isFirstPass) {
+      this.firstPassLoaded += 1;
     }
     this.notify();
   }
 
-  private async loadRemainingInBatches(indices: number[]): Promise<void> {
-    for (let i = 0; i < indices.length; i += CONCURRENT_BATCH_SIZE) {
-      const batch = indices.slice(i, i + CONCURRENT_BATCH_SIZE);
-      await Promise.all(batch.map((idx) => this.loadFrame(idx)));
+  private async runPass(indices: number[], concurrency: number, isFirstPass: boolean): Promise<void> {
+    let cursor = 0;
+    const workerCount = Math.min(concurrency, indices.length);
+
+    const worker = async () => {
+      while (cursor < indices.length) {
+        const idx = indices[cursor];
+        cursor += 1;
+        await this.loadFrame(idx, isFirstPass);
+      }
+    };
+
+    const workers: Promise<void>[] = [];
+    for (let w = 0; w < workerCount; w++) {
+      workers.push(worker());
     }
-    this.firstBatchReady = true;
-    this.isComplete = true;
-    this.notify();
+    await Promise.all(workers);
   }
 
   public startPreload(): void {
@@ -117,35 +145,58 @@ class FrameCache {
     this.started = true;
 
     this.isMobile = window.innerWidth < 768;
-    const step = this.isMobile ? 2 : 1;
+    this.totalCount = this.isMobile ? MOBILE_FRAME_COUNT : TOTAL_WORK_FRAMES;
+    this.frames = new Array<HTMLImageElement>(this.totalCount);
 
-    const targetIndices: number[] = [];
-    for (let i = 0; i < TOTAL_WORK_FRAMES; i += step) {
-      targetIndices.push(i);
+    const concurrency = this.isMobile ? 4 : 6;
+
+    // Coarse-to-fine passes: every 8th -> every 4th -> every 2nd -> remaining
+    const pass1: number[] = [];
+    const pass2: number[] = [];
+    const pass3: number[] = [];
+    const pass4: number[] = [];
+
+    for (let i = 0; i < this.totalCount; i++) {
+      if (i % 8 === 0) {
+        pass1.push(i);
+      } else if (i % 4 === 0) {
+        pass2.push(i);
+      } else if (i % 2 === 0) {
+        pass3.push(i);
+      } else {
+        pass4.push(i);
+      }
     }
 
-    this.totalToLoad = targetIndices.length;
-    this.firstBatchSize = Math.min(FIRST_BATCH_TARGET, targetIndices.length);
+    this.firstPassTotal = pass1.length;
+    this.notify();
 
-    const firstBatch = targetIndices.slice(0, this.firstBatchSize);
-    const remaining = targetIndices.slice(this.firstBatchSize);
-
-    void (async () => {
-      await Promise.all(firstBatch.map((idx) => this.loadFrame(idx)));
-      this.firstBatchReady = true;
-
-      if (remaining.length === 0) {
+    const runIdlePasses = (remainingPasses: number[][], passIdx: number) => {
+      if (passIdx >= remainingPasses.length) {
         this.isComplete = true;
         this.notify();
         return;
       }
 
-      this.notify();
+      const indices = remainingPasses[passIdx];
+      if (indices.length === 0) {
+        runIdlePasses(remainingPasses, passIdx + 1);
+        return;
+      }
 
       scheduleWhenIdle(() => {
-        void this.loadRemainingInBatches(remaining);
+        void this.runPass(indices, concurrency, false).then(() => {
+          runIdlePasses(remainingPasses, passIdx + 1);
+        });
       });
-    })();
+    };
+
+    // Pass 1 starts immediately; subsequent passes run in requestIdleCallback
+    void this.runPass(pass1, concurrency, true).then(() => {
+      this.firstPassReady = true;
+      this.notify();
+      runIdlePasses([pass2, pass3, pass4], 0);
+    });
   }
 }
 
