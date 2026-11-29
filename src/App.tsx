@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { startPreload } from './lib/frameCache';
 import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -226,6 +227,10 @@ function AppShell() {
 }
 
 export default function App() {
+  useEffect(() => {
+    startPreload();
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <Router>
