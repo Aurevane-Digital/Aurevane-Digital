@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.config({ ignoreMobileResize: true });
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
 
 /**
  * Coordinates GSAP ScrollTrigger editorial animations across routes.
@@ -27,7 +29,8 @@ export function useEditorialScrollMotion(routeKey: string) {
         // Shared smooth reveal triggers across all viewports (keep above-the-fold elements visible at opacity 1)
         const headings = gsap.utils.toArray<HTMLElement>('[data-reveal="heading"]');
         headings.forEach((el) => {
-          const isAboveFold = el.getBoundingClientRect().top < window.innerHeight * 0.92;
+          const hasH1 = Boolean(el.querySelector('h1'));
+          const isAboveFold = hasH1 || el.getBoundingClientRect().top < window.innerHeight * 0.92;
           if (isAboveFold) {
             gsap.fromTo(
               el,

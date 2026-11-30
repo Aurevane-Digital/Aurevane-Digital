@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
+import { AppRoot } from '../src/App';
 import { SEO_ROUTES, SeoRoute } from '../src/data/seoRoutes';
 import { BLOG_POSTS } from '../src/data/posts';
 import {
@@ -43,7 +47,7 @@ function replaceRequired(
   if (!regex.test(html)) {
     throw new Error(`Prerender failed: could not match ${description} using regex ${regex}`);
   }
-  return html.replace(regex, replacement);
+  return html.replace(regex, () => replacement);
 }
 
 const NICHE_SCHEMA_MAP: Record<
@@ -285,7 +289,7 @@ for (const route of SEO_ROUTES) {
   html = html.replace(/<script\s+[^>]*?data-seo=["']page["'][\s\S]*?<\/script>\s*/gi, '');
   html = replaceRequired(html, /<\/head>/i, `    ${jsonLdScript}\n  </head>`, '</head>');
 
-  // 10. <noscript>...</noscript>
+  // 10. <noscript>...</noscript> (without duplicate h1 since #root holds the real h1)
   const navLinks = [...standardLinks];
   if (route.links && Array.isArray(route.links)) {
     for (const l of route.links) {
@@ -299,7 +303,7 @@ for (const route of SEO_ROUTES) {
     .map((l) => `<a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a>`)
     .join(' ')}</nav>`;
 
-  const noscriptContent = `<noscript><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(
+  const noscriptContent = `<noscript><p><strong>${escapeHtml(route.h1)}</strong> — ${escapeHtml(
     route.intro
   )}</p>${navHtml}</noscript>`;
 
@@ -308,6 +312,22 @@ for (const route of SEO_ROUTES) {
     /<noscript[\s\S]*?<\/noscript>/i,
     noscriptContent,
     '<noscript>'
+  );
+
+  // 11. Pre-render full React application HTML into <div id="root">...</div>
+  const appHtml = renderToString(
+    React.createElement(
+      StaticRouter,
+      { location: route.path },
+      React.createElement(AppRoot)
+    )
+  );
+
+  html = replaceRequired(
+    html,
+    /<div\s+id=["']root["']\s*>\s*<\/div>/i,
+    `<div id="root">${appHtml}</div>`,
+    '<div id="root"></div>'
   );
 
   // Write output

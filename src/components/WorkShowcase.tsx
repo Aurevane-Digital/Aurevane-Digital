@@ -217,10 +217,7 @@ export const WorkShowcase: React.FC = () => {
     frameCache.getSnapshot()
   );
 
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

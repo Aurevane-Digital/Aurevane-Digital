@@ -46,9 +46,9 @@ export const WorkPanel: React.FC<WorkPanelProps> = ({
           {site.counter}
         </span>
 
-        <h3 className="font-serif text-3xl sm:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[#1D1A17] mb-2">
+        <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[#1D1A17] mb-2">
           {site.title}
-        </h3>
+        </h2>
 
         <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[#7B6F63] mb-4">
           {site.category}
@@ -96,9 +96,9 @@ export const WorkPanel: React.FC<WorkPanelProps> = ({
           {site.counter}
         </span>
 
-        <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.5rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#1D1A17] mb-1.5 md:mb-2">
+        <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.5rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#1D1A17] mb-1.5 md:mb-2">
           {site.title}
-        </h3>
+        </h2>
 
         <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#7B6F63] mb-3 md:mb-4">
           {site.category}

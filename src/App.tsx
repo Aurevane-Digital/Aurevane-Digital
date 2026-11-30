@@ -226,17 +226,23 @@ function AppShell() {
   );
 }
 
-export default function App() {
+export function AppRoot() {
   useEffect(() => {
     startPreload();
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <Router>
-        <ScrollToTop />
-        <AppShell />
-      </Router>
+      <ScrollToTop />
+      <AppShell />
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppRoot />
+    </Router>
   );
 }

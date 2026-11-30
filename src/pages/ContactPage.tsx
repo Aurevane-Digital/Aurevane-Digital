@@ -115,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#141210] font-normal leading-[1.1] mb-6">
-              Let's Create Something Your Business Deserves.
+              Contact Aurevane Digital – Get a Custom Website for Your Home Service Business
             </h1>
 
             <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">

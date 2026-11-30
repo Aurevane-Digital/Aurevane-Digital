@@ -88,7 +88,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     title: 'Contact & Free Website Audit | Aurevane Digital',
     description:
       'Start a custom contractor website project with Aurevane Digital or request a complimentary diagnostic website audit. Send your inquiry today.',
-    h1: "Let's Create Something Your Business Deserves.",
+    h1: 'Contact Aurevane Digital – Get a Custom Website for Your Home Service Business',
     intro:
       'Tell us about your organization and target timeline, or request a complimentary diagnostic audit of your current contractor website.',
     links: [
