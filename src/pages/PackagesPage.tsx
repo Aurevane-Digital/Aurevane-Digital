@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import {
   PACKAGES_PAGE_TIERS,
-  PACKAGES_SINGLE_ADDON,
-  PACKAGES_ENTERPRISE_STRIP,
+  PACKAGES_PAYMENT_NOTE,
+  PACKAGES_ADDONS,
+  WEBSITE_CARE_PLAN_CARD,
   PACKAGES_FAQS,
 } from '../data/packages';
 import { ServicePackage } from '../types';
@@ -70,18 +71,19 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             </h1>
 
             <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
-              Clear build pricing and monthly local growth plans for contractors and home service companies, with deliverables and payment terms defined before we start.
+              Clear website design packages and monthly local growth plans for home service businesses, with deliverables and payment terms defined before we start.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. PACKAGE CARDS + SINGLE ADD-ON + ENTERPRISE STRIP */}
+      {/* 2. PACKAGE CARDS + PAYMENT NOTE + ADD-ONS + CARE PLAN */}
       <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
         <div className="max-w-7xl mx-auto">
+          {/* 4 TIERS */}
           <div
             data-reveal="stagger-group"
-            className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch"
           >
             {PACKAGES_PAGE_TIERS.map((tier) => {
               const isFeatured = Boolean(tier.featured);
@@ -90,20 +92,26 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 <div
                   key={tier.id}
                   data-reveal-item
-                  className={`card-editorial p-8 md:p-9 rounded-sm flex flex-col justify-between relative ${
+                  className={`card-editorial p-7 rounded-sm flex flex-col justify-between relative ${
                     isFeatured
                       ? 'border-2 border-[#9E5249] shadow-[0_18px_45px_-16px_rgba(158,82,73,0.35)] ring-1 ring-[#9E5249]/25 bg-[#FAF6F0]'
                       : 'bg-[#F5EDE2] border border-[#D9D0C3] hover:border-[#9E5249]/60 hover:shadow-md'
                   }`}
                 >
                   {tier.badge && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-0.5 bg-[#9E5249] text-white text-[9px] uppercase tracking-[0.2em] font-bold rounded-full shadow-xs whitespace-nowrap">
+                    <div
+                      className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold rounded-full shadow-xs whitespace-nowrap ${
+                        isFeatured
+                          ? 'bg-[#9E5249] text-white'
+                          : 'bg-[#141210] text-[#FAF6F0]'
+                      }`}
+                    >
                       {tier.badge}
                     </div>
                   )}
 
                   <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#D9D0C3]/70">
+                    <div className="flex flex-col gap-1 pb-4 border-b border-[#D9D0C3]/70">
                       <h2
                         className={`text-xs uppercase tracking-widest font-bold ${
                           isFeatured ? 'text-[#9E5249]' : 'text-[#141210]'
@@ -112,32 +120,34 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                         {tier.name}
                       </h2>
                       <span
-                        className={`text-[10px] uppercase tracking-wider font-semibold text-right ${
+                        className={`text-[10px] uppercase tracking-wider font-semibold ${
                           isFeatured ? 'text-[#9E5249]' : 'text-[#59544E]'
                         }`}
                       >
-                        {isFeatured ? 'Website + Monthly SEO' : 'One-Time Build'}
+                        {tier.subtitleTag}
                       </span>
                     </div>
 
-                    <div className="my-6">
-                      <div className="font-serif text-3xl md:text-[2.15rem] text-[#141210] font-normal leading-tight">
+                    <div className="my-5">
+                      <div className="font-serif text-2xl md:text-[1.75rem] text-[#141210] font-normal leading-snug">
                         {tier.price}
                       </div>
 
                       {tier.subline && (
-                        <p className="text-xs text-[#9E5249] mt-2.5 font-medium leading-relaxed">
+                        <p className="text-xs text-[#9E5249] mt-2 font-medium leading-relaxed">
                           {tier.subline}
                         </p>
                       )}
 
-                      <div className="flex items-center gap-1.5 mt-3 text-[11px] text-[#59544E] font-medium">
-                        <Clock className="w-3.5 h-3.5 text-[#B89255] shrink-0" />
-                        <span>Delivery: {tier.delivery}</span>
-                      </div>
+                      {tier.delivery && (
+                        <div className="flex items-center gap-1.5 mt-2.5 text-[11px] text-[#59544E] font-medium">
+                          <Clock className="w-3.5 h-3.5 text-[#B89255] shrink-0" />
+                          <span>Delivery: {tier.delivery}</span>
+                        </div>
+                      )}
                     </div>
 
-                    <ul className="flex flex-col gap-3 my-6 text-xs text-[#59544E] border-t border-[#D9D0C3]/50 pt-6">
+                    <ul className="flex flex-col gap-2.5 my-5 text-xs text-[#59544E] border-t border-[#D9D0C3]/50 pt-5">
                       {tier.includes.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
                           <CheckCircle2
@@ -158,17 +168,6 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                   </div>
 
                   <div className="pt-4">
-                    {tier.optionalCarePlan && (
-                      <div className="mb-4 px-3 py-2.5 bg-[#FAF6F0]/80 border border-[#D9D0C3]/70 rounded-xs text-[11px] text-[#59544E]">
-                        <span className="font-semibold text-[#141210]">
-                          {tier.optionalCarePlan}
-                        </span>
-                        {tier.optionalCarePlanDetails && (
-                          <span> ({tier.optionalCarePlanDetails})</span>
-                        )}
-                      </div>
-                    )}
-
                     <Link
                       to={tier.ctaTo}
                       className={`btn-editorial w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-[11px] font-semibold uppercase tracking-widest rounded-sm group ${
@@ -180,49 +179,90 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                       <span>{tier.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
                     </Link>
-
-                    {tier.billingFootnote && (
-                      <p className="text-[10px] text-center text-[#59544E] mt-2 font-mono">
-                        {tier.billingFootnote}
-                      </p>
-                    )}
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* SINGLE ADD-ON LINE */}
-          <div
+          {/* PAYMENT NOTE DIRECTLY UNDER TIERS */}
+          <p
             data-reveal="fade"
-            className="mt-8 px-6 py-4 bg-[#F5EDE2] border border-[#D9D0C3] rounded-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+            className="mt-6 text-center text-xs text-[#59544E] font-light tracking-wide"
           >
-            <div className="flex items-center gap-2.5 text-xs md:text-sm text-[#141210] font-medium">
-              <Plus className="w-4 h-4 text-[#9E5249] shrink-0" />
-              <span>
-                Optional Add-On: <strong>{PACKAGES_SINGLE_ADDON.label}</strong>
-              </span>
-            </div>
-            <span className="text-xs text-[#59544E] font-light">
-              {PACKAGES_SINGLE_ADDON.description}
-            </span>
-          </div>
+            {PACKAGES_PAYMENT_NOTE}
+          </p>
 
-          {/* ENTERPRISE STRIP */}
-          <div
-            data-reveal="fade"
-            className="mt-5 p-6 md:p-7 bg-[#141210] text-[#FAF6F0] rounded-sm border border-[#34302D] flex flex-col md:flex-row md:items-center md:justify-between gap-5"
-          >
-            <p className="font-serif text-lg md:text-xl text-white font-normal leading-snug">
-              {PACKAGES_ENTERPRISE_STRIP.copy}
-            </p>
-            <Link
-              to={PACKAGES_ENTERPRISE_STRIP.ctaTo}
-              className="btn-editorial shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FAF6F0] text-[#141210] hover:bg-white text-[11px] font-semibold uppercase tracking-widest rounded-sm group"
+          {/* ADD-ONS ROW (4 COMPACT CARDS) */}
+          <div className="mt-16 pt-12 border-t border-[#D9D0C3]/70">
+            <div data-reveal="heading" className="mb-8">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+                Optional Enhancements
+              </span>
+              <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal mt-1.5">
+                Add-Ons
+              </h2>
+            </div>
+
+            <div
+              data-reveal="stagger-group"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
             >
-              <span>{PACKAGES_ENTERPRISE_STRIP.ctaLabel}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-            </Link>
+              {PACKAGES_ADDONS.map((addon) => (
+                <div
+                  key={addon.id}
+                  data-reveal-item
+                  className="card-editorial p-5 bg-[#F5EDE2] border border-[#D9D0C3] hover:border-[#9E5249]/60 rounded-sm flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex items-start gap-2">
+                        <Plus className="w-3.5 h-3.5 text-[#9E5249] shrink-0 mt-1" />
+                        <h3 className="font-serif text-base text-[#141210] font-normal leading-snug">
+                          {addon.name}
+                        </h3>
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                      {addon.description}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-[#D9D0C3]/60 text-xs font-mono font-semibold text-[#9E5249]">
+                    {addon.price}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* WEBSITE CARE PLAN CARD UNDER ADD-ONS */}
+            <div
+              data-reveal="fade"
+              className="mt-6 p-6 md:p-7 bg-[#F5EDE2] border border-[#D9D0C3] hover:border-[#9E5249]/60 rounded-sm flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+            >
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="font-serif text-xl text-[#141210] font-normal">
+                    {WEBSITE_CARE_PLAN_CARD.name}
+                  </h3>
+                  <span className="font-mono text-sm font-semibold text-[#9E5249]">
+                    {WEBSITE_CARE_PLAN_CARD.price}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 bg-[#FAF6F0] border border-[#D9D0C3] text-[#59544E] rounded-xs">
+                    {WEBSITE_CARE_PLAN_CARD.availability}
+                  </span>
+                </div>
+                <p className="text-xs md:text-sm text-[#59544E] font-light">
+                  Includes {WEBSITE_CARE_PLAN_CARD.includes}.
+                </p>
+              </div>
+              <Link
+                to={WEBSITE_CARE_PLAN_CARD.ctaTo}
+                className="btn-editorial shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#141210] text-[#FAF6F0] hover:bg-[#34302D] text-[11px] font-semibold uppercase tracking-widest rounded-sm group"
+              >
+                <span>{WEBSITE_CARE_PLAN_CARD.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -256,11 +296,11 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
               <ul className="space-y-2.5 text-xs md:text-sm text-[#59544E] font-light">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
-                  <span>50% deposit, 50% before launch.</span>
+                  <span>50% deposit to begin, 50% before launch. No hidden fees.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
-                  <span>Applies to Essential, Professional, and Growth Partner setup fees.</span>
+                  <span>Applies to Essential, Professional, Enterprise, and Growth Partner upfront fees.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
@@ -286,12 +326,12 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
-                  <span>Growth Partner ($600/mo) includes a 3-month minimum agreement.</span>
+                  <span>Growth Partner ($350/month) has a 3-month minimum, then month-to-month.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
                   <span>
-                    Optional Care Plan ($150/mo) covers hosting, updates, fixes, and small edits.
+                    Optional Website Care Plan ($150/month) covers hosting, updates, small edits, and uptime monitoring.
                   </span>
                 </li>
               </ul>

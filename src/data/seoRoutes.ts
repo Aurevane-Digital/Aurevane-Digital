@@ -58,12 +58,12 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
   },
   {
     path: '/packages',
-    title: 'Website Packages & Pricing | Aurevane Digital',
+    title: 'Home Service Website Design Packages & Pricing | Aurevane',
     description:
-      'Growth Partner ($1,000 setup + $600/mo), Professional from $1,500, and Essential from $1,000. Compare website packages and request your quote today.',
-    h1: 'Contractor Website Packages and Pricing',
+      'Website design packages and pricing for home service businesses: Growth Partner ($750 + $350/mo), Professional from $1,500, and Essential from $1,000.',
+    h1: 'Home Service Website Design Packages & Pricing',
     intro:
-      'Growth Partner ($1,000 setup + $600/mo), Professional from $1,500, Essential from $1,000, optional Care Plan ($150/mo), and Enterprise & Multi-Unit builds.',
+      'Growth Partner ($750 upfront + $350/month), Professional from $1,500, Essential from $1,000, Enterprise & Multi-Unit (custom quote), and optional Website Care Plan ($150/month).',
     links: [
       { label: 'Our Work', to: '/our-work' },
       { label: 'Contact', to: '/contact' },

@@ -468,7 +468,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                   Local Service Business Website Development
                 </h2>
                 <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-                  Fast, custom-coded web development built without bulky CMS templates or vulnerable plugins. You receive 100% source code ownership and reliable cloud hosting with zero ongoing subscription lock-in.
+                  Fast, custom-coded web development built without bulky CMS templates or vulnerable plugins. You receive 100% source code ownership and reliable cloud hosting. Optional monthly plans, no lock-in on one-time builds.
                 </p>
               </div>
 
@@ -651,7 +651,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
               How We Build Your Digital Advantage
             </h2>
             <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-              Every project is personally directed by our principal team, operating with architectural rigor, transparent milestones, and no mandatory monthly retainers.
+              Every project is personally directed by our principal team, operating with architectural rigor and transparent milestones. No retainer required on website builds.
             </p>
           </div>
 

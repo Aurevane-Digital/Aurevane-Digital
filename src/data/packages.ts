@@ -192,17 +192,15 @@ export const RETAINER_PAYMENT_TERMS = [
 ];
 
 export interface PackagesPageTier {
-  id: 'growth-partner' | 'professional' | 'essential';
+  id: 'growth-partner' | 'professional' | 'essential' | 'enterprise';
   name: string;
+  subtitleTag: string;
   badge?: string;
   featured?: boolean;
   price: string;
   subline?: string;
-  delivery: string;
+  delivery?: string;
   includes: string[];
-  optionalCarePlan?: string;
-  optionalCarePlanDetails?: string;
-  billingFootnote?: string;
   ctaLabel: string;
   ctaTo: string;
 }
@@ -211,91 +209,136 @@ export const PACKAGES_PAGE_TIERS: PackagesPageTier[] = [
   {
     id: 'growth-partner',
     name: 'Growth Partner',
+    subtitleTag: 'Site + Monthly Local SEO',
     badge: 'Recommended',
     featured: true,
-    price: '$1,000 setup + $600/mo',
-    subline: '3-month minimum. One extra booked job pays for the month.',
-    delivery: '7-10 business days',
+    price: '$750 upfront + $350/month',
+    subline: '3-month minimum, then month-to-month',
     includes: [
-      'Custom conversion-focused website',
-      'Premium brand copywriting included',
-      'Local SEO every month',
-      'Google Business Profile setup + management',
-      'City/service area pages',
-      'Review request system',
+      'Custom-coded website',
+      'Google Business Profile optimization',
+      'Monthly local SEO work',
       'Monthly performance report',
     ],
-    billingFootnote: 'Monthly plan billed after launch.',
-    ctaLabel: 'Start Growing',
+    ctaLabel: 'Start Growth Partner',
     ctaTo: '/contact',
   },
   {
     id: 'professional',
     name: 'Professional',
-    price: 'from $1,500',
+    subtitleTag: 'One-Time Build',
+    badge: 'Most Popular',
+    price: 'From $1,500 one-time',
     delivery: '2-3 weeks',
     includes: [
-      'Multi-page custom website',
-      'Premium brand copywriting included',
-      'On-page SEO',
-      'Quote/contact forms',
-      'Mobile-first design',
+      'Custom multi-page website',
+      'Quote/lead forms',
+      'Local SEO schema',
+      'Mobile-first build',
+      '100% source code ownership',
     ],
-    optionalCarePlan: 'Optional: Care Plan $150/mo',
-    optionalCarePlanDetails: 'hosting, updates, fixes, small edits',
-    billingFootnote: '50% deposit, 50% before launch.',
-    ctaLabel: 'Get Started',
+    ctaLabel: 'Start Professional',
     ctaTo: '/contact',
   },
   {
     id: 'essential',
     name: 'Essential',
-    price: 'from $1,000',
+    subtitleTag: 'One-Time Build',
+    price: 'From $1,000 one-time',
     delivery: '7-10 business days',
     includes: [
-      'Custom 1-page website',
-      'Mobile-first design',
-      'Contact form',
+      'Custom-coded single-page or 3-page website',
+      'Mobile-first build',
+      'Click-to-call',
+      'Quote form',
+      'Source code ownership',
     ],
-    optionalCarePlan: 'Optional: Care Plan $150/mo',
-    optionalCarePlanDetails: 'hosting, updates, fixes, small edits',
-    billingFootnote: '50% deposit, 50% before launch.',
-    ctaLabel: 'Get Started',
+    ctaLabel: 'Start Essential',
+    ctaTo: '/contact',
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise & Multi-Unit',
+    subtitleTag: 'Custom Scope',
+    price: 'Custom quote',
+    delivery: '4-6 weeks',
+    includes: [
+      'Multi-location website architecture',
+      'Custom CRM integrations & lead routing',
+      'Tailored conversion & territory strategy',
+      '100% source code ownership',
+    ],
+    ctaLabel: 'Request a Quote',
     ctaTo: '/contact',
   },
 ];
 
-export const PACKAGES_SINGLE_ADDON = {
-  label: 'Interactive Project Estimator, from +$550',
-  description: 'Custom scope or price calculator configured with your approved pricing rules.',
-};
+export const PACKAGES_PAYMENT_NOTE =
+  '50% deposit to begin, 50% before launch. No hidden fees. You own your code.';
 
-export const PACKAGES_ENTERPRISE_STRIP = {
-  copy: 'Enterprise & Multi-Unit - Custom quote, 4-6 weeks. Includes CRM integration and lead routing.',
-  ctaLabel: 'Request a Quote',
+export interface PackagesAddonCard {
+  id: string;
+  name: string;
+  price: string;
+  description: string;
+}
+
+export const PACKAGES_ADDONS: PackagesAddonCard[] = [
+  {
+    id: 'local-seo-expansion',
+    name: 'Local SEO Expansion',
+    price: '+$450',
+    description: 'Five additional city or service-area pages with structured local SEO and internal linking.',
+  },
+  {
+    id: 'interactive-project-estimator',
+    name: 'Interactive Project Estimator',
+    price: 'from +$550',
+    description: 'Custom scope or price calculator configured with your approved pricing rules.',
+  },
+  {
+    id: 'premium-brand-messaging',
+    name: 'Premium Brand Messaging & Copywriting',
+    price: '+$400',
+    description: 'Conversion-focused service messaging and brand copy tailored to your trade.',
+  },
+  {
+    id: 'crm-integration-lead-routing',
+    name: 'CRM Integration & Lead Routing',
+    price: 'custom quote',
+    description: 'Connect website quote forms directly to your CRM and dispatch routing workflow.',
+  },
+];
+
+export const WEBSITE_CARE_PLAN_CARD = {
+  name: 'Website Care Plan',
+  price: '$150/month',
+  availability: 'Optional on Essential and Professional',
+  includes: 'hosting, updates, small edits, uptime monitoring',
+  ctaLabel: 'Add Care Plan Inquiry',
   ctaTo: '/contact',
 };
 
 export const PACKAGES_FAQS = [
   {
     q: 'What is included in the Growth Partner package?',
-    a: 'Growth Partner is $1,000 setup + $600/mo with a 3-month minimum and 7-10 business days delivery for your website build. It includes a custom conversion-focused website, premium brand copywriting, local SEO every month, Google Business Profile setup and management, city/service area pages, a review request system, and a monthly performance report.',
+    a: 'Growth Partner is $750 upfront + $350/month with a 3-month minimum, then month-to-month. It includes a custom-coded website, Google Business Profile optimization, monthly local SEO work, and a monthly performance report.',
   },
   {
     q: 'How do the Professional and Essential packages compare?',
-    a: 'Professional is from $1,500 (2-3 weeks delivery) and includes a multi-page custom website, premium brand copywriting, on-page SEO, quote/contact forms, and mobile-first design. Essential is from $1,000 (7-10 business days delivery) and includes a custom 1-page website, mobile-first design, and a contact form.',
+    a: 'Professional (Most Popular) is from $1,500 one-time with 2-3 weeks delivery and includes a custom multi-page website, quote/lead forms, local SEO schema, a mobile-first build, and 100% source code ownership. Essential is from $1,000 one-time with 7-10 business days delivery and includes a custom-coded single-page or 3-page website, mobile-first build, click-to-call, quote form, and source code ownership.',
   },
   {
-    q: 'Is there an ongoing maintenance option for Professional or Essential?',
-    a: 'Yes. Both Professional and Essential can include an optional Care Plan at $150/mo covering hosting, updates, fixes, and small edits. There is no mandatory monthly fee on one-time website builds.',
+    q: 'Is there an ongoing maintenance option for Essential or Professional?',
+    a: 'Yes. The Website Care Plan ($150/month) is optional on Essential and Professional and covers hosting, updates, small edits, and uptime monitoring. One-time builds have no mandatory monthly retainer.',
   },
   {
     q: 'How do payment terms work?',
-    a: 'You see your homepage design before any deposit. Setup and one-time website builds follow a 50% deposit, 50% before launch schedule. For Growth Partner, the monthly plan is billed after launch with a 3-month minimum.',
+    a: 'You see your homepage design before any deposit. Website builds follow a 50% deposit to begin, 50% before launch schedule with no hidden fees, and you own your code. For Growth Partner, the $350/month plan has a 3-month minimum, then goes month-to-month.',
   },
   {
     q: 'What add-ons or multi-unit options are available?',
-    a: 'You can add an Interactive Project Estimator starting from +$550. Larger organizations can request an Enterprise & Multi-Unit build (custom quote, 4-6 weeks), which includes CRM integration and lead routing.',
+    a: 'Available add-ons include Local SEO Expansion (+$450), Interactive Project Estimator (from +$550), Premium Brand Messaging & Copywriting (+$400), and CRM Integration & Lead Routing (custom quote). Larger operations can request an Enterprise & Multi-Unit build (custom quote, 4-6 weeks delivery).',
   },
   {
     q: 'Do you guarantee search rankings or a set number of leads?',

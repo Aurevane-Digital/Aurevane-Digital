@@ -492,22 +492,22 @@ export function buildPackagesSchema(
       '@type': 'Offer',
       name: 'Growth Partner',
       description:
-        'Custom conversion-focused website, premium brand copywriting, local SEO every month, Google Business Profile setup + management, city/service area pages, review request system, and monthly performance report. $1,000 setup + $600/mo (3-month minimum, billed after launch).',
-      price: '1000',
+        'Site + monthly local SEO: custom-coded website, Google Business Profile optimization, monthly local SEO work, and monthly performance report. $750 upfront + $350/month (3-month minimum, then month-to-month).',
+      price: '750',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: pageUrl,
       priceSpecification: [
         {
           '@type': 'UnitPriceSpecification',
-          name: 'Website Setup Fee',
-          price: '1000',
+          name: 'Upfront Website Setup',
+          price: '750',
           priceCurrency: 'USD',
         },
         {
           '@type': 'UnitPriceSpecification',
-          name: 'Monthly Growth Plan (3-month minimum, billed after launch)',
-          price: '600',
+          name: 'Monthly Local SEO Plan (3-month minimum, then month-to-month)',
+          price: '350',
           priceCurrency: 'USD',
           billingDuration: 1,
           unitCode: 'MON',
@@ -518,7 +518,7 @@ export function buildPackagesSchema(
       '@type': 'Offer',
       name: 'Professional',
       description:
-        'Multi-page custom website, premium brand copywriting included, on-page SEO, quote/contact forms, and mobile-first design. Delivery in 2-3 weeks.',
+        'Most Popular one-time build (2-3 weeks delivery): custom multi-page website, quote/lead forms, local SEO schema, mobile-first build, and 100% source code ownership.',
       price: '1500',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
@@ -528,7 +528,7 @@ export function buildPackagesSchema(
       '@type': 'Offer',
       name: 'Essential',
       description:
-        'Custom 1-page website, mobile-first design, and contact form. Delivery in 7-10 business days.',
+        'One-time build (7-10 business days delivery): custom-coded single-page or 3-page website, mobile-first build, click-to-call, quote form, and source code ownership.',
       price: '1000',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
@@ -536,29 +536,17 @@ export function buildPackagesSchema(
     },
     {
       '@type': 'Offer',
-      name: 'Care Plan (Optional)',
+      name: 'Enterprise & Multi-Unit',
       description:
-        'Hosting, updates, fixes, and small edits for Professional and Essential websites.',
-      price: '150',
+        'Custom quote (4-6 weeks delivery): multi-location website architecture, custom CRM integrations and lead routing, tailored conversion strategy, and 100% source code ownership.',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: pageUrl,
       priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: '150',
+        '@type': 'PriceSpecification',
+        name: 'Custom quote',
         priceCurrency: 'USD',
-        billingDuration: 1,
-        unitCode: 'MON',
       },
-    },
-    {
-      '@type': 'Offer',
-      name: 'Interactive Project Estimator (Optional Add-On)',
-      description: 'Custom interactive scope or price estimator starting from +$550.',
-      price: '550',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: pageUrl,
     },
   ];
 
@@ -568,13 +556,13 @@ export function buildPackagesSchema(
       {
         '@type': 'Service',
         '@id': `${pageUrl}#service`,
-        name: 'Contractor Website Packages and Pricing',
+        name: 'Home Service Website Design Packages & Pricing',
         description,
         url: pageUrl,
         image: OG_IMAGE_OBJECT,
         provider: SERVICE_PROVIDER,
         areaServed: AREA_SERVED_US,
-        serviceType: 'Web design and local SEO packages for contractors and home service businesses',
+        serviceType: 'Website design packages and local SEO for home service businesses',
         offers: packagesOffers,
       },
       {
