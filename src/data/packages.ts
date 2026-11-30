@@ -25,7 +25,6 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: 'professional',
     name: 'Professional',
-    badge: 'High-Conversion / Most Popular',
     tagline: 'Trade Authority',
     featured: true,
     price: '$1,500',
@@ -180,6 +179,7 @@ export const RETAINER_TERMS =
   'Optional monthly services, billed monthly in advance and separate from website development. Scope and deliverables are defined before commencement. They are ongoing service agreements, not lifetime subscriptions. Domain registration, paid third-party subscriptions, and work outside the agreed scope may incur separate costs. We do not guarantee Google rankings or a specific number of leads, and revisions and content updates are limited to the agreed scope.';
 
 export const PROJECT_PAYMENT_TERMS = [
+  'You see your homepage design before any deposit.',
   '50% deposit to initiate the project.',
   'Remaining 50% due before final launch and handover.',
   'Final pricing depends on project scope and requirements.',
@@ -211,7 +211,7 @@ export const PACKAGES_PAGE_TIERS: PackagesPageTier[] = [
   {
     id: 'growth-partner',
     name: 'Growth Partner',
-    badge: 'Most Popular',
+    badge: 'Recommended',
     featured: true,
     price: '$1,000 setup + $600/mo',
     subline: '3-month minimum. One extra booked job pays for the month.',
@@ -291,7 +291,7 @@ export const PACKAGES_FAQS = [
   },
   {
     q: 'How do payment terms work?',
-    a: 'Setup and one-time website builds follow a 50% deposit, 50% before launch schedule. For Growth Partner, the monthly plan is billed after launch with a 3-month minimum.',
+    a: 'You see your homepage design before any deposit. Setup and one-time website builds follow a 50% deposit, 50% before launch schedule. For Growth Partner, the monthly plan is billed after launch with a 3-month minimum.',
   },
   {
     q: 'What add-ons or multi-unit options are available?',

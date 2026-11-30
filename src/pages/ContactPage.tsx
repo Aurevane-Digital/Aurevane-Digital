@@ -187,7 +187,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                     Direct Founder Guarantee
                   </span>
                   <p className="text-xs text-[#59544E] font-light leading-relaxed">
-                    No offshore sub-contractors, no call center reps. Every project is planned and executed directly with senior engineers.
+                    Every project is planned and built directly by the founder.
                   </p>
                 </div>
               </div>

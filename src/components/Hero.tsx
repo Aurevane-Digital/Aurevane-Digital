@@ -215,7 +215,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
             data-hero-subtitle
             className="font-serif italic text-xl sm:text-3xl md:text-4xl font-normal leading-[1.18] tracking-tight text-[#9E5249]"
           >
-            Digital experiences that make businesses impossible to overlook
+            Websites that turn visitors into quote requests. Live in as little as 7-10 business days.
           </p>
         </div>
       </div>
@@ -246,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
               }}
               className="btn-editorial w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[#141210] text-white text-[12px] font-semibold uppercase tracking-[0.2em] rounded-sm hover:bg-[#34302D] group shadow-sm cursor-pointer"
             >
-              <span>Get a Free Website Quote</span>
+              <span>Get Your Free Mockup</span>
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
             </a>
           </MagneticWrap>
@@ -267,6 +267,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
           </MagneticWrap>
         </div>
       </div>
+
+      <p data-hero-cta className="mt-3 text-xs text-[#59544E] font-normal">
+        See your homepage design before you pay anything.
+      </p>
 
       {/* Qualitative Metrics Row - No Invented Stats */}
       <div className="mt-14 pt-8 border-t border-[#D9D0C3]/60 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 w-full max-w-4xl text-center">
