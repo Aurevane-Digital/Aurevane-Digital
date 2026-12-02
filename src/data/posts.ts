@@ -662,7 +662,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'How Hauling Owners Evaluate Website ROI Without Guesswork',
         paragraphs: [
           'Treat your website as a truck-filling asset rather than an expense line. Because junk removal jobs yield substantial per-load margins—especially full-truck garage cleanouts, estate clearings, and contractor debris pulls—capturing just a handful of direct homeowner bookings without paying middleman lead brokers recovers the cost of a one-time custom website quickly.',
-          'Just as importantly, transparent pricing guides, real truck photos, and smooth smartphone photo uploads reduce wasted estimating trips and turn price shoppers into scheduled stops. Read our guide on [choosing the best junk removal web design agency](/blog/best-website-design-for-junk-removal-companies), see [What Should a Junk Removal Website Include?](/blog/what-should-a-junk-removal-website-include), or request a [complimentary website quote and mockup](/contact) before making any financial commitment.',
+          'Just as importantly, transparent pricing guides, real truck photos, and smooth smartphone photo uploads reduce wasted estimating trips and turn price shoppers into scheduled stops. Read our guide on [choosing the best junk removal web design agency](/blog/best-website-design-for-junk-removal-companies), see our [feature checklist and page examples](/blog/what-should-a-junk-removal-website-include), or request a [complimentary website quote and mockup](/contact) before making any financial commitment.',
         ],
       },
     ],

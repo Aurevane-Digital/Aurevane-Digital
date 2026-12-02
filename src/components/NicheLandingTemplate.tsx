@@ -18,9 +18,6 @@ import {
 import { SEO } from './SEO';
 import { MagneticWrap } from './MagneticButton';
 import { getSeo } from '../data/seoRoutes';
-import { SiteImage } from '../data/images';
-import { EditorialImage } from './EditorialImage';
-import { CtaBannerBackground } from './CtaBannerBackground';
 import { SERVICE_PACKAGES, MONTHLY_RETAINERS } from '../data/packages';
 import { buildNicheIndustrySchema, ServiceSchemaFaq } from '../utils/schema';
 
@@ -38,7 +35,8 @@ export interface NicheConceptRef {
   title: string;
   subtitle: string;
   description: string;
-  image: SiteImage;
+  image: string;
+  imageAlt: string;
 }
 
 export interface NicheLandingTemplateProps {
@@ -283,12 +281,14 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
               data-reveal="fade"
               className="mt-12 p-6 md:p-8 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
             >
-              <div className="lg:col-span-5 w-full overflow-hidden rounded-sm border border-[#D9D0C3]">
-                <EditorialImage
-                  image={conceptRef.image}
-                  aspectClass="aspect-[4/3]"
-                  roundedClass="rounded-none"
-                  variant="dark"
+              <div className="lg:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#141210] border border-[#D9D0C3]">
+                <img
+                  src={conceptRef.image}
+                  alt={conceptRef.imageAlt}
+                  width={1600}
+                  height={1000}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
               <div className="lg:col-span-7 space-y-3">
@@ -666,10 +666,9 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
         <div className="max-w-7xl mx-auto">
           <div
             data-reveal="fade"
-            className="relative overflow-hidden bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+            className="bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
           >
-            <CtaBannerBackground />
-            <div className="relative z-10 space-y-3 max-w-2xl">
+            <div className="space-y-3 max-w-2xl">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
                 Start With Zero Risk
               </span>
@@ -681,7 +680,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
               <MagneticWrap className="w-full sm:w-auto">
                 <Link
                   to="/contact"

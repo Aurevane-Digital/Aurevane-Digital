@@ -14,9 +14,6 @@ import { SEO } from '../components/SEO';
 import { MagneticWrap } from '../components/MagneticButton';
 import { NotFoundPage } from './NotFoundPage';
 import { getBlogPost } from '../data/posts';
-import { BLOG_IMAGES } from '../data/images';
-import { EditorialImage } from '../components/EditorialImage';
-import { CtaBannerBackground } from '../components/CtaBannerBackground';
 import { buildArticleSchema } from '../utils/schema';
 
 function renderRichText(text: string): React.ReactNode {
@@ -89,8 +86,6 @@ export const PostPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
-  const postHeroImage = BLOG_IMAGES[post.slug];
-
   return (
     <>
       <SEO
@@ -159,16 +154,6 @@ export const PostPage: React.FC = () => {
             <p className="text-base sm:text-lg text-[#59544E] font-light leading-relaxed border-l-2 border-[#9E5249] pl-4">
               {renderRichText(post.intro || post.description)}
             </p>
-
-            {postHeroImage && (
-              <div className="mt-8 border border-[#D9D0C3] rounded-sm overflow-hidden shadow-sm">
-                <EditorialImage
-                  image={postHeroImage}
-                  aspectClass="aspect-[16/9]"
-                  roundedClass="rounded-none"
-                />
-              </div>
-            )}
           </div>
         </header>
 
@@ -418,9 +403,8 @@ export const PostPage: React.FC = () => {
         </div>
 
         {/* CALL TO ACTION */}
-        <section className="relative overflow-hidden w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
-          <CtaBannerBackground />
-          <div data-reveal="fade" className="relative z-10 max-w-3xl mx-auto space-y-6">
+        <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
+          <div data-reveal="fade" className="max-w-3xl mx-auto space-y-6">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
               Direct Consultation
             </span>

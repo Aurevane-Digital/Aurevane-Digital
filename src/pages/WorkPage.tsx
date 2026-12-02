@@ -6,9 +6,6 @@ import { MagneticWrap } from '../components/MagneticButton';
 import { SEO } from '../components/SEO';
 import { getSeo } from '../data/seoRoutes';
 import { CASE_STUDIES } from '../data/caseStudies';
-import { GALLERY_IMAGES } from '../data/images';
-import { EditorialImage } from '../components/EditorialImage';
-import { CtaBannerBackground } from '../components/CtaBannerBackground';
 import { CaseStudy } from '../types';
 import { buildWebPageSchema } from '../utils/schema';
 
@@ -117,10 +114,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
         <div className="max-w-7xl mx-auto">
           <div
             data-reveal="fade"
-            className="relative overflow-hidden bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+            className="bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
           >
-            <CtaBannerBackground />
-            <div className="relative z-10 space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-2xl">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
                 Commission Your Platform
               </span>
@@ -132,7 +128,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
               <MagneticWrap className="w-full sm:w-auto">
                 <Link
                   to="/packages"
@@ -176,24 +172,35 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
           >
             {conceptBuilds.map((build) => {
               const study = CASE_STUDIES.find((c) => c.id === build.id);
-              const galleryImage = GALLERY_IMAGES.find((g) => g.id === build.id);
               return (
                 <div
                   key={build.id}
                   data-reveal-item
                   className="card-editorial bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md overflow-hidden group flex flex-col justify-between"
                 >
-                  {/* Card Photo Preview */}
-                  {galleryImage && (
-                    <div className="relative w-full overflow-hidden border-b border-[#D9D0C3]/70">
-                      <EditorialImage
-                        image={galleryImage}
-                        aspectClass="aspect-[16/10]"
-                        roundedClass="rounded-none"
-                        variant="dark"
-                        hoverZoom
+                  {/* Masked Frame Preview with Scroll Scale & Hover Zoom */}
+                  {study?.image && (
+                    <div
+                      data-reveal="clip-reveal"
+                      className="relative aspect-[16/10] w-full overflow-hidden bg-[#141210] border-b border-[#D9D0C3]/70"
+                    >
+                      <div data-reveal="parallax" className="w-full h-[112%] -mt-[6%]">
+                        <img
+                          src={study.image}
+                          alt={`${build.name} website concept preview`}
+                          width={1600}
+                          height={1000}
+                          loading="lazy"
+                          decoding="async"
+                          data-reveal-img
+                          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#141210]/40 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none"
                       />
-                      <span className="absolute top-3 left-3 z-10 text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-xs bg-[#FAF6F0]/95 text-[#9E5249] border border-[#D9D0C3]">
+                      <span className="absolute top-3 left-3 text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-xs bg-[#FAF6F0]/95 text-[#9E5249] border border-[#D9D0C3] translate-y-0 group-hover:-translate-y-0.5 transition-transform duration-300">
                         Concept Project
                       </span>
                     </div>
@@ -233,51 +240,6 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* RECENT WORK PHOTOGRAPHY 3x2 GRID */}
-      <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-t border-[#D9D0C3]/60">
-        <div className="max-w-7xl mx-auto">
-          <div data-reveal="heading" className="max-w-3xl mb-12">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
-              Field &amp; Project Photography
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#141210] font-normal mt-2 mb-3">
-              Recent Work Across Six Contracting Disciplines
-            </h2>
-            <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-              Every build pairs authentic field photography of equipment, crews, and completed projects with structured service-area architecture.
-            </p>
-          </div>
-
-          <div
-            data-reveal="stagger-group"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {GALLERY_IMAGES.map((item) => (
-              <div
-                key={item.id}
-                data-reveal-item
-                className="card-editorial p-3 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249]/70 transition-colors group"
-              >
-                <EditorialImage
-                  image={item}
-                  aspectClass="aspect-[4/3]"
-                  roundedClass="rounded-sm"
-                  hoverZoom
-                />
-                <div className="pt-3 px-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block">
-                    {item.category}
-                  </span>
-                  <h3 className="font-serif text-lg text-[#141210] font-normal mt-0.5">
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

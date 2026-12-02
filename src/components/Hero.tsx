@@ -3,8 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { MagneticWrap } from './MagneticButton';
-import { EditorialImage } from './EditorialImage';
-import { BRAND_LOGO, HERO_IMAGE } from '../data/images';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,42 +160,27 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
     <section
       ref={sectionRef}
       id="hero"
-      className="relative w-full px-6 md:px-12 lg:px-16 pt-28 pb-20 md:pt-36 md:pb-24 flex flex-col items-center justify-center text-center overflow-hidden bg-[#141210] border-b border-[#D9D0C3]/40"
+      className="relative w-full px-6 md:px-12 lg:px-16 pt-28 pb-20 md:pt-36 md:pb-24 flex flex-col items-center justify-center text-center overflow-hidden border-b border-[#D9D0C3]/40"
     >
-      {/* Full-Bleed Background Photography with Dark Gradient Overlay */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-        <EditorialImage
-          image={HERO_IMAGE}
-          fill
-          priority
-          variant="dark"
-          roundedClass="rounded-none"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141210]/82 via-[#141210]/74 to-[#141210]/90" />
-      </div>
-
       {/* Ambient Glow Behind Hero */}
       <div
         ref={glowRef}
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#B89255]/15 rounded-full blur-[120px] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#B89255]/10 rounded-full blur-[120px] pointer-events-none -z-10"
       />
 
-      {/* Aurevane Main Hero Logo */}
-      <div ref={logoWrapRef} className="relative z-10 mb-8 flex justify-center origin-center">
-        <div
-          data-hero-logo
-          className="px-6 py-3 rounded-sm bg-[#FAF6F0]/95 border border-[#D9D0C3]/80 shadow-lg"
-        >
+      {/* Aurevane Main Hero Logo (Style 1 Dark) */}
+      <div ref={logoWrapRef} className="mb-8 flex justify-center origin-center">
+        <div data-hero-logo>
           <img
-            alt={BRAND_LOGO.alt}
-            className="h-24 sm:h-32 md:h-40 w-auto object-contain filter drop-shadow-xs transition-transform duration-300 hover:scale-[1.01]"
-            width={BRAND_LOGO.width}
-            height={BRAND_LOGO.height}
+            alt="Aurevane Digital Studio logo"
+            className="h-28 sm:h-36 md:h-44 w-auto object-contain filter drop-shadow-sm transition-transform duration-300 hover:scale-[1.01]"
+            width={532}
+            height={423}
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            src={BRAND_LOGO.src}
+            src="/logo.png"
           />
         </div>
       </div>
@@ -205,17 +188,17 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
       {/* Category Tag */}
       <div
         data-hero-tag
-        className="relative z-10 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FAF6F0]/10 backdrop-blur-xs border border-[#FAF6F0]/25 mb-6 shadow-xs"
+        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F5EDE2] border border-[#D9D0C3] mb-6 shadow-xs"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-[#B89255] animate-pulse" />
-        <span className="text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-[#FAF6F0] font-semibold">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#9E5249] animate-pulse" />
+        <span className="text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-[#59544E] font-semibold">
           DIGITAL STUDIO / CONTRACTORS &amp; LUXURY SERVICES
         </span>
       </div>
 
       {/* Monumental Editorial Headline with Masked Word Reveals */}
-      <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center">
-        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal uppercase leading-[1.12] tracking-tight text-white">
+      <div className="max-w-5xl mx-auto flex flex-col items-center">
+        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal uppercase leading-[1.12] tracking-tight text-[#141210]">
           {HERO_TITLE_WORDS.map((word, idx) => (
             <React.Fragment key={word + idx}>
               <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
@@ -230,7 +213,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
         <div className="overflow-hidden mt-3">
           <p
             data-hero-subtitle
-            className="font-serif italic text-xl sm:text-3xl md:text-4xl font-normal leading-[1.18] tracking-tight text-[#E7C697]"
+            className="font-serif italic text-xl sm:text-3xl md:text-4xl font-normal leading-[1.18] tracking-tight text-[#9E5249]"
           >
             Websites that turn visitors into quote requests. Live in as little as 7-10 business days.
           </p>
@@ -240,19 +223,19 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
       {/* Subtle Accent Divider */}
       <div
         data-hero-divider
-        className="relative z-10 w-12 h-px bg-[#B89255]/80 my-6 origin-center"
+        className="w-12 h-px bg-[#B89255]/60 my-6 origin-center"
       />
 
       {/* Subtitle Description with Natural Industry Mentions */}
       <p
         data-hero-desc
-        className="relative z-10 text-sm md:text-base text-[#E6DDD1] max-w-2xl mx-auto font-normal leading-relaxed"
+        className="text-sm md:text-base text-[#59544E] max-w-2xl mx-auto font-normal leading-relaxed"
       >
         Aurevane Digital builds custom, mobile-friendly websites for contractors, trades, home-service companies and junk removal businesses across the United States.
       </p>
 
       {/* Dual Hero CTAs */}
-      <div className="relative z-10 mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+      <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
         <div data-hero-cta className="w-full sm:w-auto">
           <MagneticWrap className="w-full sm:w-auto">
             <a
@@ -261,7 +244,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
                 e.preventDefault();
                 onRequestAudit();
               }}
-              className="btn-editorial w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[#FAF6F0] text-[#141210] text-[12px] font-semibold uppercase tracking-[0.2em] rounded-sm hover:bg-white group shadow-sm cursor-pointer"
+              className="btn-editorial w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[#141210] text-white text-[12px] font-semibold uppercase tracking-[0.2em] rounded-sm hover:bg-[#34302D] group shadow-sm cursor-pointer"
             >
               <span>Get Your Free Mockup</span>
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
@@ -277,7 +260,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
                 e.preventDefault();
                 onExploreWork();
               }}
-              className="btn-editorial w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-transparent border border-[#FAF6F0]/45 text-[#FAF6F0] text-[12px] font-semibold uppercase tracking-[0.2em] rounded-sm hover:bg-[#FAF6F0]/15 cursor-pointer"
+              className="btn-editorial w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-transparent border border-[#141210]/30 text-[#141210] text-[12px] font-semibold uppercase tracking-[0.2em] rounded-sm hover:bg-[#ECE2D3]/60 cursor-pointer"
             >
               See Our Work
             </a>
@@ -285,41 +268,41 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
         </div>
       </div>
 
-      <p data-hero-cta className="relative z-10 mt-3 text-xs text-[#D9D0C3] font-normal">
+      <p data-hero-cta className="mt-3 text-xs text-[#59544E] font-normal">
         See your homepage design before you pay anything.
       </p>
 
       {/* Qualitative Metrics Row - No Invented Stats */}
-      <div className="relative z-10 mt-14 pt-8 border-t border-[#FAF6F0]/20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 w-full max-w-4xl text-center">
+      <div className="mt-14 pt-8 border-t border-[#D9D0C3]/60 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 w-full max-w-4xl text-center">
         <div data-hero-metric className="flex flex-col items-center">
-          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#E7C697] font-normal">
+          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#9E5249] font-normal">
             Contractor-Focused
           </span>
-          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#D9D0C3] font-medium mt-1">
+          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#59544E] font-medium mt-1">
             Niche Expertise
           </span>
         </div>
         <div data-hero-metric className="flex flex-col items-center">
-          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-white font-normal">
+          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#141210] font-normal">
             Mobile-First
           </span>
-          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#D9D0C3] font-medium mt-1">
+          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#59544E] font-medium mt-1">
             Every Layout
           </span>
         </div>
         <div data-hero-metric className="flex flex-col items-center">
-          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-white font-normal">
+          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#141210] font-normal">
             Custom-Coded
           </span>
-          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#D9D0C3] font-medium mt-1">
+          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#59544E] font-medium mt-1">
             No Templates
           </span>
         </div>
         <div data-hero-metric className="flex flex-col items-center">
-          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#E7C697] font-normal">
+          <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#9E5249] font-normal">
             Lead-Focused
           </span>
-          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#D9D0C3] font-medium mt-1">
+          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-[#59544E] font-medium mt-1">
             Quote Flows
           </span>
         </div>

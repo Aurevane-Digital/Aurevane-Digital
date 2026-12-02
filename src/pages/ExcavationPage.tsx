@@ -1,6 +1,6 @@
 import React from 'react';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
-import { GALLERY_IMAGES } from '../data/images';
+import { getFrameUrl } from '../utils/frames';
 
 export const ExcavationPage: React.FC = () => {
   return (
@@ -86,7 +86,8 @@ export const ExcavationPage: React.FC = () => {
         subtitle: 'Heavy Civil Earthworks & Site Prep',
         description:
           'Featured directly on our /our-work showcase, the Vision Excavation concept demonstrates how structured heavy equipment displays, safety accreditation callouts, and 2-step scope intake work together for earthwork bids.',
-        image: GALLERY_IMAGES[1],
+        image: getFrameUrl(150),
+        imageAlt: 'Vision Excavation custom excavation contractor website design concept preview',
       }}
       howItWorksHeading="From Free Excavation Mockup to Launch"
       howItWorksSteps={[
