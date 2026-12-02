@@ -4,6 +4,9 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { MagneticWrap } from '../components/MagneticButton';
 import { getSeo } from '../data/seoRoutes';
+import { INDUSTRY_IMAGES } from '../data/images';
+import { EditorialImage } from '../components/EditorialImage';
+import { CtaBannerBackground } from '../components/CtaBannerBackground';
 import { buildIndustriesHubSchema } from '../utils/schema';
 
 export const INDUSTRIES_DIRECTORY = [
@@ -173,9 +176,19 @@ export const IndustriesPage: React.FC = () => {
                 key={item.slug}
                 to={item.slug}
                 data-reveal-item
-                className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+                className="card-editorial p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
               >
                 <div>
+                  {INDUSTRY_IMAGES[item.slug] && (
+                    <div className="mb-5">
+                      <EditorialImage
+                        image={INDUSTRY_IMAGES[item.slug]}
+                        aspectClass="aspect-[4/3]"
+                        roundedClass="rounded-sm"
+                        hoverZoom
+                      />
+                    </div>
+                  )}
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-mono text-xs text-[#9E5249] font-bold">
                       {item.number}
@@ -226,9 +239,10 @@ export const IndustriesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div
             data-reveal="fade"
-            className="bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+            className="relative overflow-hidden bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
           >
-            <div className="space-y-3 max-w-2xl">
+            <CtaBannerBackground />
+            <div className="relative z-10 space-y-3 max-w-2xl">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
                 Custom Coded • Zero Templates
               </span>
@@ -239,7 +253,7 @@ export const IndustriesPage: React.FC = () => {
                 Essential builds start at $1,000 (7-10 business days) and Professional builds start at $1,500. Request a free homepage mockup first—zero obligation.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
+            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
               <Link
                 to="/contact"
                 className="btn-editorial block px-8 py-3.5 bg-[#FAF6F0] text-[#141210] hover:bg-white text-xs font-semibold uppercase tracking-[0.2em] rounded-sm text-center"

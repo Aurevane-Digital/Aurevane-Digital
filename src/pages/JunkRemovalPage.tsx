@@ -2,7 +2,7 @@ import React from 'react';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
 import { SERVICE_PACKAGES } from '../data/packages';
 import { JUNK_REMOVAL_FAQS } from '../data/junkRemovalFaqs';
-import { getFrameUrl } from '../utils/frames';
+import { GALLERY_IMAGES } from '../data/images';
 
 export const JunkRemovalPage: React.FC = () => {
   const essentialPkg = SERVICE_PACKAGES.find((p) => p.id === 'starter') || SERVICE_PACKAGES[0];
@@ -90,8 +90,7 @@ export const JunkRemovalPage: React.FC = () => {
         subtitle: 'Fleet Dispatch & Volume Estimator',
         description:
           'Highlighted on our /our-work portfolio, the Junk Bolt concept replaces endless bidding calls with a visual truck-bed volume guide, territory verification, and direct arrival-window booking.',
-        image: getFrameUrl(1),
-        imageAlt: 'Junk Bolt junk removal website design concept preview with truck volume estimator',
+        image: GALLERY_IMAGES[0],
       }}
       howItWorksHeading="How We Launch Your Hauling Site"
       howItWorksSteps={[

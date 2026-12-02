@@ -1,5 +1,5 @@
 import { CaseStudy } from '../types';
-import { getFrameUrl } from '../utils/frames';
+import { GALLERY_IMAGES } from './images';
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -12,7 +12,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subdomainType: 'Fleet Dispatch & Volume Estimator',
     description:
       'Replacing chaotic phone bidding with an interactive truck volume visualizer and automated fleet dispatch calendar. Turned commodity hauling into a clean, premium trade service.',
-    image: getFrameUrl(1),
+    image: GALLERY_IMAGES[0].src,
     badgeText: 'Interactive Visualizer • View Architecture',
     deliverables: [
       'Interactive 3D/Cubic Truck Volume Calculator',
@@ -39,7 +39,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subdomainType: 'Heavy Civil Earthworks & Site Prep',
     description:
       'Turnkey digital platform for residential and commercial earthworks. Engineered around instant project scope estimators, GPS-backed site preparation galleries, and commercial tender intake.',
-    image: getFrameUrl(150),
+    image: GALLERY_IMAGES[1].src,
     badgeText: 'Heavy Earthworks • View Blueprint',
     deliverables: [
       'Architectural Heavy Equipment Fleet Showcase',
@@ -66,7 +66,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subdomainType: 'Structural Fabrication & Architectural Iron',
     description:
       'Structural fabrication, ornamental iron craft, and certified commercial steel across regional construction sectors.',
-    image: getFrameUrl(185),
+    image: GALLERY_IMAGES[2].src,
     badgeText: 'AISC Certified • View Specification',
     deliverables: [
       'AISC Structural Fabrication Specification Portal',
@@ -93,7 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subdomainType: 'Commercial Electrical & Mechanical Contracting',
     description:
       'Commercial electrical and mechanical contractors serving regional facilities with engineered reliability, 24/7 emergency MEP service, and turnkey switchgear installation.',
-    image: getFrameUrl(218),
+    image: GALLERY_IMAGES[3].src,
     badgeText: 'Industrial Authority • View Specification',
     deliverables: [
       'Safety Compliance & OSHA EMR Scoreboard',
@@ -120,7 +120,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subdomainType: 'Flagship Contractor & Insurance Restoration',
     description:
       'High-precision drone imagery, military-grade shingle specifications, storm hail damage claims expertise, and an automated inspection dispatch flow.',
-    image: getFrameUrl(285),
+    image: GALLERY_IMAGES[4].src,
     badgeText: 'Featured Transformation • View Case Details',
     deliverables: [
       'Bespoke Architecture with Drone Scan Gallery',

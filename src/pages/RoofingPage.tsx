@@ -1,6 +1,6 @@
 import React from 'react';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
-import { getFrameUrl } from '../utils/frames';
+import { GALLERY_IMAGES } from '../data/images';
 
 export const RoofingPage: React.FC = () => {
   return (
@@ -86,8 +86,7 @@ export const RoofingPage: React.FC = () => {
         subtitle: 'Flagship Contractor & Insurance Restoration',
         description:
           'Featured directly on /our-work, the Storm Shield concept demonstrates architectural drone roof imagery, Class 4 impact-resistant shingle tiers, and a frictionless two-step inspection scheduler.',
-        image: getFrameUrl(285),
-        imageAlt: 'Storm Shield custom roofing website design concept preview with inspection booking',
+        image: GALLERY_IMAGES[4],
       }}
       howItWorksHeading="From Free Roofing Mockup to Launch"
       howItWorksSteps={[

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SEO } from './SEO';
 import { MagneticWrap } from './MagneticButton';
+import { CtaBannerBackground } from './CtaBannerBackground';
 import { getSeo } from '../data/seoRoutes';
 import { buildServiceSchema, ServiceSchemaFaq } from '../utils/schema';
 
@@ -412,9 +413,10 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
         <div className="max-w-7xl mx-auto">
           <div
             data-reveal="fade"
-            className="bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+            className="relative overflow-hidden bg-[#141210] text-[#FAF6F0] p-10 md:p-14 rounded-sm shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
           >
-            <div className="space-y-3 max-w-2xl">
+            <CtaBannerBackground />
+            <div className="relative z-10 space-y-3 max-w-2xl">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
                 Get Started
               </span>
@@ -426,7 +428,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
+            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">
               <MagneticWrap className="w-full sm:w-auto">
                 <Link
                   to="/contact"

@@ -3,6 +3,7 @@ import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight, ShieldCheck, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MagneticWrap } from './MagneticButton';
+import { BRAND_LOGO } from '../data/images';
 
 interface NavbarProps {
   onOpenAuditModal?: () => void;
@@ -138,12 +139,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuditModal }) => {
         >
           <div className="h-16 md:h-20 flex items-center overflow-visible">
             <img
-              alt="Aurevane Digital Studio logo"
-              width={532}
-              height={423}
+              alt={BRAND_LOGO.alt}
+              width={BRAND_LOGO.width}
+              height={BRAND_LOGO.height}
               loading="eager"
               className="h-14 sm:h-16 md:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] filter drop-shadow-xs"
-              src="/logo.png"
+              src={BRAND_LOGO.src}
             />
           </div>
         </Link>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
-import { getFrameUrl } from '../utils/frames';
+import { GALLERY_IMAGES } from '../data/images';
 
 export const ElectricalPage: React.FC = () => {
   return (
@@ -86,8 +86,7 @@ export const ElectricalPage: React.FC = () => {
         subtitle: 'Commercial Electrical & Mechanical Contracting',
         description:
           'Showcased on our /our-work page, the Action Electrical concept illustrates high-contrast emergency MEP dispatch routing, OSHA EMR safety scoreboards, and commercial switchgear RFP access.',
-        image: getFrameUrl(218),
-        imageAlt: 'Action Electrical electrician and electrical contractor website design concept preview',
+        image: GALLERY_IMAGES[3],
       }}
       howItWorksHeading="From Free Electrician Mockup to Launch"
       howItWorksSteps={[

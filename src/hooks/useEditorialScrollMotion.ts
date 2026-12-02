@@ -182,6 +182,104 @@ export function useEditorialScrollMotion(routeKey: string) {
           }
         });
 
+        // Hero background photo: subtle scale 1.1 -> 1 on mount without hiding LCP
+        const heroPhotos = gsap.utils.toArray<HTMLElement>('[data-reveal="hero-photo"]');
+        heroPhotos.forEach((el) => {
+          const innerImg = el.querySelector<HTMLElement>('[data-reveal-photo-img]');
+          if (innerImg) {
+            gsap.fromTo(
+              innerImg,
+              { scale: 1.1 },
+              {
+                scale: 1,
+                duration: 1.25,
+                ease: 'power3.out',
+                clearProps: 'transform',
+              }
+            );
+          }
+        });
+
+        // CTA background photo: subtle scale 1.1 -> 1 on ScrollTrigger without hiding banner
+        const bgPhotos = gsap.utils.toArray<HTMLElement>('[data-reveal="bg-photo"]');
+        bgPhotos.forEach((el) => {
+          const innerImg = el.querySelector<HTMLElement>('[data-reveal-photo-img]');
+          if (!innerImg) return;
+          gsap.fromTo(
+            innerImg,
+            { scale: 1.1 },
+            {
+              scale: 1,
+              duration: 1.15,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 92%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        // Standard site photography: fade up + image scale from 1.1 to 1 on ScrollTrigger
+        const photoContainers = gsap.utils.toArray<HTMLElement>('[data-reveal="photo"]');
+        photoContainers.forEach((el) => {
+          const innerImg = el.querySelector<HTMLElement>('[data-reveal-photo-img]');
+          const isAboveFold = el.getBoundingClientRect().top < window.innerHeight * 0.92;
+
+          if (isAboveFold) {
+            gsap.fromTo(
+              el,
+              { y: 14 },
+              { y: 0, duration: 0.75, ease: 'power3.out', clearProps: 'transform' }
+            );
+            if (innerImg) {
+              gsap.fromTo(
+                innerImg,
+                { scale: 1.1 },
+                { scale: 1, duration: 1.05, ease: 'power3.out', clearProps: 'transform' }
+              );
+            }
+            return;
+          }
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true,
+            },
+          });
+
+          tl.fromTo(
+            el,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0
+          );
+
+          if (innerImg) {
+            tl.fromTo(
+              innerImg,
+              { scale: 1.1 },
+              {
+                scale: 1,
+                duration: 1.05,
+                ease: 'power3.out',
+                clearProps: 'transform',
+              },
+              0
+            );
+          }
+        });
+
         // Desktop & landscape tablet (>= 768px): subtle scrubbed image parallax
         mm.add('(min-width: 768px)', () => {
           const parallaxEls = gsap.utils.toArray<HTMLElement>('[data-reveal="parallax"]');

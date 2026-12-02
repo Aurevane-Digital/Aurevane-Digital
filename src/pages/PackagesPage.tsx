@@ -22,6 +22,7 @@ import {
 import { ServicePackage } from '../types';
 import { SEO } from '../components/SEO';
 import { MagneticWrap } from '../components/MagneticButton';
+import { CtaBannerBackground } from '../components/CtaBannerBackground';
 import { getSeo } from '../data/seoRoutes';
 import { buildPackagesSchema } from '../utils/schema';
 
@@ -453,8 +454,9 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
       </section>
 
       {/* 6. FINAL CTA BAND */}
-      <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
-        <div data-reveal="fade" className="max-w-3xl mx-auto space-y-6">
+      <section className="relative overflow-hidden w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
+        <CtaBannerBackground />
+        <div data-reveal="fade" className="relative z-10 max-w-3xl mx-auto space-y-6">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
             Start Your Project
           </span>

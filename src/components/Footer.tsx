@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { BRAND_LOGO } from '../data/images';
 
 interface FooterProps {
   onOpenPrivacyModal: () => void;
@@ -18,12 +19,12 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-4 flex flex-col gap-4">
             <Link to="/" className="h-16 md:h-20 flex items-center">
               <img
-                alt="Aurevane Digital Studio logo"
-                width={532}
-                height={423}
+                alt={BRAND_LOGO.alt}
+                width={BRAND_LOGO.width}
+                height={BRAND_LOGO.height}
                 loading="lazy"
                 className="h-14 md:h-18 w-auto object-contain object-left"
-                src="/logo.png"
+                src={BRAND_LOGO.src}
               />
             </Link>
             <p className="text-xs md:text-sm text-[#59544E] max-w-sm leading-relaxed font-light">

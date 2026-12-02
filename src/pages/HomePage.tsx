@@ -8,6 +8,10 @@ import { MagneticWrap } from '../components/MagneticButton';
 import { getSeo } from '../data/seoRoutes';
 import { buildHomeSchema } from '../utils/schema';
 import { AuditReportData } from '../types';
+import { SERVICE_IMAGES, GALLERY_IMAGES } from '../data/images';
+import { EditorialImage } from '../components/EditorialImage';
+import { CtaBannerBackground } from '../components/CtaBannerBackground';
+import { TestimonialsSection } from '../components/TestimonialsSection';
 
 interface HomePageProps {
   onAuditGenerated: (report: AuditReportData) => void;
@@ -113,9 +117,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             <Link
               to="/junk-removal-website-design"
               data-reveal-item
-              className="card-editorial p-8 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+              className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
+                <div className="mb-5">
+                  <EditorialImage
+                    image={SERVICE_IMAGES['junk-removal']}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                </div>
                 <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block mb-2">
                   Hauling &amp; Cleanouts
                 </span>
@@ -136,9 +148,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             <Link
               to="/excavation-company-website-design"
               data-reveal-item
-              className="card-editorial p-8 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+              className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
+                <div className="mb-5">
+                  <EditorialImage
+                    image={SERVICE_IMAGES.excavation}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                </div>
                 <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block mb-2">
                   Earthwork &amp; Site Prep
                 </span>
@@ -159,9 +179,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             <Link
               to="/electrical-contractor-website-design"
               data-reveal-item
-              className="card-editorial p-8 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+              className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
+                <div className="mb-5">
+                  <EditorialImage
+                    image={SERVICE_IMAGES.electrical}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                </div>
                 <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block mb-2">
                   Licensed Trades
                 </span>
@@ -182,9 +210,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             <Link
               to="/general-contractor-website-design"
               data-reveal-item
-              className="card-editorial p-8 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+              className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
+                <div className="mb-5">
+                  <EditorialImage
+                    image={SERVICE_IMAGES['general-contracting']}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                </div>
                 <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block mb-2">
                   Commercial &amp; Residential
                 </span>
@@ -205,9 +241,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             <Link
               to="/mobile-detailing-website-design"
               data-reveal-item
-              className="card-editorial p-8 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+              className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
+                <div className="mb-5">
+                  <EditorialImage
+                    image={SERVICE_IMAGES['mobile-detailing']}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                </div>
                 <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block mb-2">
                   Automotive Care
                 </span>
@@ -228,9 +272,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             <Link
               to="/home-services-website-design"
               data-reveal-item
-              className="card-editorial p-8 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
+              className="card-editorial p-7 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
+                <div className="mb-5">
+                  <EditorialImage
+                    image={SERVICE_IMAGES['home-services']}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                </div>
                 <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block mb-2">
                   Residential Services
                 </span>
@@ -611,6 +663,59 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
             ))}
           </div>
 
+          {/* 3x2 Recent Work / Trade Photography Grid */}
+          <div className="mt-12 mb-10 pt-10 border-t border-[#D9D0C3]/70">
+            <div data-reveal="heading" className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+                  Recent Work Gallery
+                </span>
+                <h3 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal mt-1.5">
+                  Field &amp; Trade Showcase Across Six Specialties
+                </h3>
+              </div>
+              <Link
+                to="/our-work"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#9E5249] hover:text-[#141210] transition-colors group"
+              >
+                <span>View Full Portfolio</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+              </Link>
+            </div>
+
+            <div
+              data-reveal="stagger-group"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {GALLERY_IMAGES.map((item) => (
+                <Link
+                  key={item.id}
+                  to="/our-work"
+                  data-reveal-item
+                  className="card-editorial p-3 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group block"
+                >
+                  <EditorialImage
+                    image={item}
+                    aspectClass="aspect-[4/3]"
+                    roundedClass="rounded-sm"
+                    hoverZoom
+                  />
+                  <div className="pt-3 px-1 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="text-[10px] uppercase tracking-wider text-[#9E5249] font-semibold block truncate">
+                        {item.category}
+                      </span>
+                      <span className="font-serif text-base text-[#141210] group-hover:text-[#9E5249] transition-colors block truncate">
+                        {item.title}
+                      </span>
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#827C75] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-all shrink-0" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Cinematic Feature Callout Banner */}
           <div
             data-reveal="fade"
@@ -684,12 +789,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
         </div>
       </section>
 
-      {/* 5. COMPLIMENTARY WEBSITE DIAGNOSTIC */}
+      {/* 5. CLIENT FEEDBACK & TESTIMONIALS */}
+      <TestimonialsSection />
+
+      {/* 6. COMPLIMENTARY WEBSITE DIAGNOSTIC */}
       <WebsiteCheckForm onAuditGenerated={onAuditGenerated} />
 
-      {/* 6. FINAL DIRECT CALL TO ACTION */}
-      <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
-        <div data-reveal="heading" className="max-w-3xl mx-auto space-y-6">
+      {/* 7. FINAL DIRECT CALL TO ACTION */}
+      <section className="relative overflow-hidden w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
+        <CtaBannerBackground />
+        <div data-reveal="heading" className="relative z-10 max-w-3xl mx-auto space-y-6">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
             Initiate Project
           </span>

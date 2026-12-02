@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { X, CheckCircle2, ArrowRight } from 'lucide-react';
 import { CaseStudy } from '../types';
+import { GALLERY_IMAGES, SiteImage } from '../data/images';
+import { EditorialImage } from './EditorialImage';
 
 interface CaseStudyModalProps {
   caseStudy: CaseStudy | null;
@@ -93,18 +95,27 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
 
           {/* Featured Image if exists */}
-          {caseStudy.image && (
-            <div className="border border-[#D9D0C3] rounded-sm overflow-hidden bg-black shadow-xs">
-              <img
-                src={caseStudy.image}
-                alt={`${caseStudy.title} — ${caseStudy.category} Case Study Preview`}
-                width={1200}
-                height={675}
-                loading="lazy"
-                className="w-full max-h-[460px] object-cover object-top"
-              />
-            </div>
-          )}
+          {caseStudy.image && (() => {
+            const matchedImage: SiteImage = GALLERY_IMAGES.find(
+              (item) => item.id === caseStudy.id
+            ) || {
+              src: caseStudy.image,
+              alt: `${caseStudy.title} — ${caseStudy.category} Case Study Preview`,
+              width: 1200,
+              height: 900,
+            };
+            return (
+              <div className="border border-[#D9D0C3] rounded-sm overflow-hidden shadow-xs">
+                <EditorialImage
+                  image={matchedImage}
+                  aspectClass="aspect-[16/9]"
+                  roundedClass="rounded-none"
+                  variant="dark"
+                  className="max-h-[460px] w-full"
+                />
+              </div>
+            );
+          })()}
 
           {/* What We Built List */}
           <div className="p-5 md:p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3]">

@@ -6,6 +6,9 @@ import { MagneticWrap } from '../components/MagneticButton';
 import { getSeo } from '../data/seoRoutes';
 import { SERVICE_PACKAGES, MONTHLY_RETAINERS } from '../data/packages';
 import { buildWebPageSchema } from '../utils/schema';
+import { ABOUT_IMAGE } from '../data/images';
+import { EditorialImage } from '../components/EditorialImage';
+import { CtaBannerBackground } from '../components/CtaBannerBackground';
 
 export const AboutPage: React.FC = () => {
   const s = getSeo('/about');
@@ -120,9 +123,9 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* AUREVANE DIGITAL AT A GLANCE */}
-      <section className="w-full py-16 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
-        <div className="max-w-7xl mx-auto">
-          <div data-reveal="fade" className="max-w-3xl">
+      <section className="w-full py-16 md:py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div data-reveal="fade" className="lg:col-span-6">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold block mb-2">
               Studio Overview
             </span>
@@ -145,6 +148,16 @@ export const AboutPage: React.FC = () => {
               <p>
                 Direct project inquiries and diagnostic website audits can be requested online or by emailing aurevanedigital@gmail.com.
               </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="p-2 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] shadow-sm">
+              <EditorialImage
+                image={ABOUT_IMAGE}
+                aspectClass="aspect-[4/3]"
+                roundedClass="rounded-sm"
+              />
             </div>
           </div>
         </div>
@@ -224,22 +237,23 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* CTA SECTION */}
-      <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0]">
-        <div data-reveal="fade" className="max-w-4xl mx-auto text-center space-y-6">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+      <section className="relative overflow-hidden w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0]">
+        <CtaBannerBackground />
+        <div data-reveal="fade" className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
             Next Steps
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#141210] font-normal leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-white font-normal leading-tight">
             See the Difference in Action
           </h2>
-          <p className="text-xs sm:text-sm text-[#59544E] font-light leading-relaxed max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-[#D9D0C3] font-light leading-relaxed max-w-xl mx-auto">
             Experience our interactive frame-by-frame portfolio or explore our transparent project pricing.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <MagneticWrap className="w-full sm:w-auto">
               <Link
                 to="/our-work"
-                className="btn-editorial inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 bg-[#141210] text-white hover:bg-[#34302D] text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer group"
+                className="btn-editorial inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 bg-[#FAF6F0] text-[#141210] hover:bg-white text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer group"
               >
                 <span>Explore Our Work</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -248,7 +262,7 @@ export const AboutPage: React.FC = () => {
             <MagneticWrap className="w-full sm:w-auto">
               <Link
                 to="/packages"
-                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-transparent border border-[#141210] text-[#141210] hover:bg-[#141210] hover:text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
+                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-transparent border border-[#FAF6F0]/45 text-[#FAF6F0] hover:bg-[#FAF6F0]/10 text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
               >
                 View Packages &amp; Pricing
               </Link>
@@ -256,7 +270,7 @@ export const AboutPage: React.FC = () => {
             <MagneticWrap className="w-full sm:w-auto">
               <Link
                 to="/contact"
-                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-[#FAF6F0] border border-[#9E5249] text-[#9E5249] hover:bg-[#9E5249] hover:text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
+                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-[#9E5249] border border-[#9E5249] text-white hover:bg-[#BA685E] text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
               >
                 Contact Us
               </Link>
