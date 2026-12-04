@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ShowcaseSite, WorkPanel } from './WorkPanel';
-import { getWorkFrameUrl, TOTAL_WORK_FRAMES } from '../utils/frames';
+import { TOTAL_WORK_FRAMES } from '../utils/frames';
+import { frameCache, MOBILE_FRAME_COUNT } from '../lib/frameCache';
 
 /**
  * ============================================================================
@@ -103,19 +104,54 @@ export const SHOWCASE_SITES: ShowcaseSite[] = WORK_PROJECTS;
 
 const FADE_IN_FRAMES = 10;
 const FADE_OUT_FRAMES = 10;
-const ANCHOR_FRAMES = [0, 45, 90, 135, 180];
 
-type CachedFrame = ImageBitmap | HTMLImageElement;
-
-function isBitmap(src: CachedFrame): src is ImageBitmap {
-  return typeof ImageBitmap !== 'undefined' && src instanceof ImageBitmap;
+function timelineToCacheIndex(timelineFrame: number): number {
+  const total = frameCache.totalCount || TOTAL_WORK_FRAMES;
+  if (total <= 1) return 0;
+  if (total === TOTAL_WORK_FRAMES) {
+    return Math.max(0, Math.min(TOTAL_WORK_FRAMES - 1, Math.round(timelineFrame)));
+  }
+  return Math.max(
+    0,
+    Math.min(
+      total - 1,
+      Math.round((timelineFrame / (TOTAL_WORK_FRAMES - 1)) * (total - 1))
+    )
+  );
 }
 
-function getSourceDimensions(src: CachedFrame): { width: number; height: number } {
-  if (isBitmap(src)) {
-    return { width: src.width, height: src.height };
+function findNearestReadyFrame(desiredCacheIndex: number): {
+  index: number;
+  img: HTMLImageElement;
+} | null {
+  const frames = frameCache.frames;
+  const total = frameCache.totalCount || frames.length;
+  if (total === 0) return null;
+
+  const target = Math.max(0, Math.min(total - 1, desiredCacheIndex));
+  const exact = frames[target];
+  if (exact && exact.complete && exact.naturalWidth > 0) {
+    return { index: target, img: exact };
   }
-  return { width: src.naturalWidth || 1920, height: src.naturalHeight || 1080 };
+
+  for (let offset = 1; offset < total; offset++) {
+    const right = target + offset;
+    if (right < total) {
+      const imgRight = frames[right];
+      if (imgRight && imgRight.complete && imgRight.naturalWidth > 0) {
+        return { index: right, img: imgRight };
+      }
+    }
+    const left = target - offset;
+    if (left >= 0) {
+      const imgLeft = frames[left];
+      if (imgLeft && imgLeft.complete && imgLeft.naturalWidth > 0) {
+        return { index: left, img: imgLeft };
+      }
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -161,22 +197,26 @@ export const WorkShowcase: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Cached pre-decoded frames: frameIndex -> ImageBitmap | HTMLImageElement
-  const framesMapRef = useRef<Map<number, CachedFrame>>(new Map());
-  const inFlightRef = useRef<Set<number>>(new Set());
-
   const targetFrameRef = useRef<number>(0);
   const currentFrameRef = useRef<number>(0);
-  const lastDrawnActualIndexRef = useRef<number>(-1);
+  const lastDrawnCacheIndexRef = useRef<number>(-1);
   const canvasSizeRef = useRef<{ width: number; height: number; dpr: number }>({
     width: 0,
     height: 0,
     dpr: 1,
   });
 
-  const [loadedCount, setLoadedCount] = useState<number>(0);
-  const [totalToLoad, setTotalToLoad] = useState<number>(TOTAL_WORK_FRAMES);
-  const [isFirstFrameReady, setIsFirstFrameReady] = useState<boolean>(false);
+  const [loadedCount, setLoadedCount] = useState<number>(() => frameCache.loadedCount);
+  const [totalToLoad, setTotalToLoad] = useState<number>(() => {
+    if (frameCache.hasStarted()) return frameCache.totalCount;
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      return MOBILE_FRAME_COUNT;
+    }
+    return TOTAL_WORK_FRAMES;
+  });
+  const [isFirstFrameReady, setIsFirstFrameReady] = useState<boolean>(() =>
+    frameCache.isFrameReady(0)
+  );
 
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -218,11 +258,11 @@ export const WorkShowcase: React.FC = () => {
   }, []);
 
   /**
-   * Draw specific frame onto canvas with aspect-ratio preservation.
-   * Tracks the ACTUAL frame index drawn so newly loaded frames replace fallbacks.
+   * Draw specific timeline frame onto canvas using preloaded singleton frameCache.
+   * Tracks actual cache index drawn so newly loaded closer frames replace fallbacks.
    */
   const drawFrame = useCallback(
-    (desiredIndex: number, force = false) => {
+    (desiredTimelineFrame: number, force = false) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d', { alpha: false });
@@ -232,27 +272,11 @@ export const WorkShowcase: React.FC = () => {
       const { width: clientWidth, height: clientHeight, dpr } = canvasSizeRef.current;
       if (clientWidth === 0 || clientHeight === 0) return;
 
-      let actualIndex = desiredIndex;
-      let frameSource = framesMapRef.current.get(desiredIndex);
+      const desiredCacheIdx = timelineToCacheIndex(desiredTimelineFrame);
+      const nearest = findNearestReadyFrame(desiredCacheIdx);
+      if (!nearest) return;
 
-      if (!frameSource) {
-        let minDiff = Infinity;
-        let nearestIdx = -1;
-        let nearestSrc: CachedFrame | undefined;
-        framesMapRef.current.forEach((cached, idx) => {
-          const diff = Math.abs(idx - desiredIndex);
-          if (diff < minDiff) {
-            minDiff = diff;
-            nearestIdx = idx;
-            nearestSrc = cached;
-          }
-        });
-        if (!nearestSrc) return;
-        frameSource = nearestSrc;
-        actualIndex = nearestIdx;
-      }
-
-      if (!force && actualIndex === lastDrawnActualIndexRef.current) {
+      if (!force && nearest.index === lastDrawnCacheIndexRef.current) {
         return;
       }
 
@@ -263,7 +287,8 @@ export const WorkShowcase: React.FC = () => {
       ctx.fillStyle = '#FFF8F1';
       ctx.fillRect(0, 0, clientWidth, clientHeight);
 
-      const { width: imgW, height: imgH } = getSourceDimensions(frameSource);
+      const imgW = nearest.img.naturalWidth || 1920;
+      const imgH = nearest.img.naturalHeight || 1080;
       const isMobile = clientWidth < 768;
 
       // Desktop: cover to fill cinematic monitor space; Mobile: contain
@@ -278,172 +303,59 @@ export const WorkShowcase: React.FC = () => {
 
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = isMobile ? 'medium' : 'high';
-      ctx.drawImage(frameSource, drawX, drawY, drawW, drawH);
+      ctx.drawImage(nearest.img, drawX, drawY, drawW, drawH);
       ctx.restore();
 
-      lastDrawnActualIndexRef.current = actualIndex;
+      lastDrawnCacheIndexRef.current = nearest.index;
     },
     [syncCanvasSize]
   );
 
   /**
-   * Load and pre-decode a single frame off the main thread.
-   * On mobile, downscales decoded ImageBitmap to max 960x540 to save ~75% RAM.
-   */
-  const loadAndDecodeFrame = useCallback(
-    async (index: number, isMobile: boolean, isCancelledRef: { current: boolean }) => {
-      if (framesMapRef.current.has(index) || inFlightRef.current.has(index)) {
-        return;
-      }
-      inFlightRef.current.add(index);
-
-      try {
-        const url = getWorkFrameUrl(index);
-        let decoded: CachedFrame | null = null;
-
-        if (typeof createImageBitmap === 'function') {
-          const res = await fetch(url, { priority: index === 0 ? 'high' : 'auto' } as RequestInit);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const blob = await res.blob();
-          if (isCancelledRef.current) return;
-
-          if (isMobile) {
-            try {
-              decoded = await createImageBitmap(blob, {
-                resizeWidth: 960,
-                resizeHeight: 540,
-                resizeQuality: 'medium',
-              });
-            } catch {
-              decoded = await createImageBitmap(blob);
-            }
-          } else {
-            decoded = await createImageBitmap(blob);
-          }
-        } else {
-          decoded = await new Promise<HTMLImageElement>((resolve, reject) => {
-            const img = new Image();
-            img.decoding = 'async';
-            img.src = url;
-            img.onload = async () => {
-              if (typeof img.decode === 'function') {
-                try {
-                  await img.decode();
-                } catch {
-                  // Ignore decode errors if image already loaded
-                }
-              }
-              resolve(img);
-            };
-            img.onerror = () => reject(new Error(`Failed to load frame ${index}`));
-          });
-        }
-
-        if (isCancelledRef.current) {
-          if (decoded && isBitmap(decoded)) decoded.close();
-          return;
-        }
-
-        if (decoded) {
-          framesMapRef.current.set(index, decoded);
-          setLoadedCount(framesMapRef.current.size);
-
-          if (index === 0) {
-            setIsFirstFrameReady(true);
-            drawFrame(Math.round(currentFrameRef.current), true);
-          } else {
-            // If this newly loaded frame is closer to the target frame than what's drawn, redraw now
-            const desired = Math.round(currentFrameRef.current);
-            const currDist =
-              lastDrawnActualIndexRef.current === -1
-                ? Infinity
-                : Math.abs(lastDrawnActualIndexRef.current - desired);
-            const newDist = Math.abs(index - desired);
-            if (newDist < currDist) {
-              drawFrame(desired, true);
-            }
-          }
-        }
-      } catch {
-        // Ignore transient network errors so other frames keep loading
-      } finally {
-        inFlightRef.current.delete(index);
-      }
-    },
-    [drawFrame]
-  );
-
-  /**
-   * Intelligent Preloader:
-   * - Mobile (<768px): Loads frame 0, anchor frames, and every 2nd frame (~93 frames, ~180MB RAM).
-   * - Desktop (>=768px): Loads all 181 frames.
+   * Subscribe to global singleton frameCache (already preloading from initial site landing)
+   * and boost remaining frames to run immediately while the user is on /our-work.
    */
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const isCancelledRef = { current: false };
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    frameCache.startPreload();
+    frameCache.boostPriority();
 
-    const frameOrder: number[] = [];
-    const seen = new Set<number>();
+    const syncFromSnapshot = (loadedIdx?: number) => {
+      const snap = frameCache.getSnapshot();
+      setLoadedCount(snap.loadedCount);
+      setTotalToLoad(snap.totalCount);
 
-    const pushFrame = (idx: number) => {
-      if (!seen.has(idx) && idx >= 0 && idx < TOTAL_WORK_FRAMES) {
-        seen.add(idx);
-        frameOrder.push(idx);
+      if (frameCache.isFrameReady(0) || snap.loadedCount > 0) {
+        setIsFirstFrameReady(true);
+      }
+
+      if (typeof loadedIdx === 'number') {
+        const desiredCacheIdx = timelineToCacheIndex(currentFrameRef.current);
+        const currDist =
+          lastDrawnCacheIndexRef.current === -1
+            ? Infinity
+            : Math.abs(lastDrawnCacheIndexRef.current - desiredCacheIdx);
+        const newDist = Math.abs(loadedIdx - desiredCacheIdx);
+        if (newDist <= currDist) {
+          drawFrame(currentFrameRef.current, true);
+        }
+      } else if (lastDrawnCacheIndexRef.current === -1 && snap.loadedCount > 0) {
+        drawFrame(currentFrameRef.current, true);
       }
     };
 
-    // 1. Immediate hero frame & key project anchors
-    pushFrame(0);
-    ANCHOR_FRAMES.forEach(pushFrame);
+    syncFromSnapshot();
 
-    // 2. Step-2 pass for quick scrub coverage across the whole timeline
-    for (let i = 0; i < TOTAL_WORK_FRAMES; i += 2) {
-      pushFrame(i);
-    }
-
-    // 3. On desktop, fill in odd frames too
-    if (!isMobile) {
-      for (let i = 1; i < TOTAL_WORK_FRAMES; i += 2) {
-        pushFrame(i);
-      }
-    }
-
-    setTotalToLoad(frameOrder.length);
-
-    const runPreload = async () => {
-      // Load frame 0 immediately
-      await loadAndDecodeFrame(frameOrder[0], isMobile, isCancelledRef);
-      if (isCancelledRef.current) return;
-
-      // Load anchors concurrently
-      await Promise.all(
-        ANCHOR_FRAMES.map((idx) => loadAndDecodeFrame(idx, isMobile, isCancelledRef))
-      );
-      if (isCancelledRef.current) return;
-
-      // Batch remaining frames (smaller chunks on mobile to keep main thread & radio responsive)
-      const chunkSize = isMobile ? 4 : 6;
-      for (let i = 0; i < frameOrder.length; i += chunkSize) {
-        if (isCancelledRef.current) break;
-        const chunk = frameOrder.slice(i, i + chunkSize);
-        await Promise.all(chunk.map((idx) => loadAndDecodeFrame(idx, isMobile, isCancelledRef)));
-      }
-    };
-
-    runPreload();
+    const unsubscribe = frameCache.subscribe((_snap, loadedIdx) => {
+      syncFromSnapshot(loadedIdx);
+    });
 
     return () => {
-      isCancelledRef.current = true;
-      framesMapRef.current.forEach((src) => {
-        if (isBitmap(src)) src.close();
-      });
-      framesMapRef.current.clear();
-      inFlightRef.current.clear();
-      lastDrawnActualIndexRef.current = -1;
+      unsubscribe();
+      lastDrawnCacheIndexRef.current = -1;
     };
-  }, [prefersReducedMotion, loadAndDecodeFrame]);
+  }, [prefersReducedMotion, drawFrame]);
 
   /**
    * Observe canvas wrapper size changes without thrashing on mobile URL-bar height shifts
@@ -478,7 +390,6 @@ export const WorkShowcase: React.FC = () => {
     let isAnimating = false;
     const isMobile = window.innerWidth < 768;
     const lerpFactor = isMobile ? 0.35 : 0.22;
-    const dummyCancelRef = { current: false };
 
     const updatePanels = (frame: number) => {
       WORK_PROJECTS.forEach((project, idx) => {
@@ -537,10 +448,10 @@ export const WorkShowcase: React.FC = () => {
       const target = computeScrollTarget();
       targetFrameRef.current = target;
 
-      // On mobile/desktop fast-scroll, prioritize loading the target frame immediately
-      const snappedTarget = isMobile && target % 2 !== 0 ? Math.min(TOTAL_WORK_FRAMES - 1, target + 1) : target;
-      if (!framesMapRef.current.has(snappedTarget) && !inFlightRef.current.has(snappedTarget)) {
-        loadAndDecodeFrame(snappedTarget, isMobile, dummyCancelRef);
+      // Prioritize loading the target frame immediately if not yet cached
+      const cacheTarget = timelineToCacheIndex(target);
+      if (!frameCache.isFrameReady(cacheTarget)) {
+        frameCache.prioritizeFrame(cacheTarget);
       }
 
       startLoopIfNeeded();
@@ -557,11 +468,10 @@ export const WorkShowcase: React.FC = () => {
 
     return () => {
       isCleanedUp = true;
-      dummyCancelRef.current = true;
       window.removeEventListener('scroll', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [prefersReducedMotion, drawFrame, loadAndDecodeFrame]);
+  }, [prefersReducedMotion, drawFrame]);
 
   // Reduced motion static fallback
   if (prefersReducedMotion) {
@@ -574,7 +484,7 @@ export const WorkShowcase: React.FC = () => {
         <div className="max-w-5xl mx-auto">
           <div className="w-full aspect-video rounded-sm overflow-hidden bg-[#FFF8F1] border border-[#D9D0C3]/60 mb-12">
             <img
-              src={getWorkFrameUrl(0)}
+              src={frameCache.getFrameUrl(0)}
               alt="Desktop monitor showcase preview"
               className="w-full h-full object-contain bg-[#FFF8F1]"
             />
@@ -611,7 +521,7 @@ export const WorkShowcase: React.FC = () => {
           {/* Instant first-frame fallback before canvas decodes frame 0 */}
           {!isFirstFrameReady && (
             <img
-              src={getWorkFrameUrl(0)}
+              src={frameCache.getFrameUrl(0)}
               alt="Scroll-controlled sequence initial frame"
               className="absolute inset-0 w-full h-full object-contain md:object-cover object-center pointer-events-none select-none"
             />
