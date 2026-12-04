@@ -18,7 +18,11 @@ import {
 import { SEO } from './SEO';
 import { MagneticWrap } from './MagneticButton';
 import { getSeo } from '../data/seoRoutes';
-import { SERVICE_PACKAGES, MONTHLY_RETAINERS } from '../data/packages';
+import {
+  PACKAGES_PAGE_TIERS,
+  WEBSITE_CARE_PLAN_CARD,
+  PACKAGES_PAYMENT_NOTE,
+} from '../data/packages';
 import { buildNicheIndustrySchema, ServiceSchemaFaq } from '../utils/schema';
 
 export interface NicheProblemItem {
@@ -68,6 +72,28 @@ export interface NicheLandingTemplateProps {
   relatedIndustries: Array<{ label: string; to: string; note: string }>;
   relatedGuides?: Array<{ label: string; to: string }>;
   conceptRef?: NicheConceptRef;
+  directAnswerSection?: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+  };
+  pagesNeededSection?: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    items: Array<{ name: string; purpose: string }>;
+  };
+  trustSignalsSection?: {
+    eyebrow: string;
+    heading: string;
+    items: Array<{ title: string; detail: string }>;
+  };
+  builtForPhonesSection?: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    items: Array<{ title: string; detail: string }>;
+  };
   showPackagePricingCards?: boolean;
   visibleFaqs?: boolean;
 }
@@ -105,6 +131,10 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
   relatedIndustries,
   relatedGuides,
   conceptRef,
+  directAnswerSection,
+  pagesNeededSection,
+  trustSignalsSection,
+  builtForPhonesSection,
   showPackagePricingCards = false,
   visibleFaqs = false,
 }) => {
@@ -193,6 +223,23 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
           </div>
         </div>
       </section>
+
+      {/* OPTIONAL DIRECT ANSWER SECTION */}
+      {directAnswerSection && (
+        <section className="w-full py-14 md:py-16 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
+          <div className="max-w-4xl mx-auto">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+              {directAnswerSection.eyebrow}
+            </span>
+            <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal mt-2 mb-4">
+              {directAnswerSection.heading}
+            </h2>
+            <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
+              {directAnswerSection.body}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 2. TRADE PROBLEMS SOLVED */}
       <section className="w-full py-16 md:py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
@@ -355,6 +402,113 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
         </div>
       </section>
 
+      {/* OPTIONAL TRADE-SPECIFIC EDITORIAL SECTIONS */}
+      {(pagesNeededSection || trustSignalsSection || builtForPhonesSection) && (
+        <section className="w-full py-16 md:py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
+          <div className="max-w-7xl mx-auto space-y-16">
+            {pagesNeededSection && (
+              <div>
+                <div data-reveal="heading" className="max-w-3xl mb-8">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+                    {pagesNeededSection.eyebrow}
+                  </span>
+                  <h2 className="font-serif text-3xl md:text-4xl text-[#141210] font-normal mt-2 mb-3">
+                    {pagesNeededSection.heading}
+                  </h2>
+                  <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
+                    {pagesNeededSection.intro}
+                  </p>
+                </div>
+
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pagesNeededSection.items.map((pageItem, pIdx) => (
+                    <li
+                      key={pIdx}
+                      className="p-5 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] space-y-1.5"
+                    >
+                      <h3 className="font-serif text-lg text-[#141210] font-medium">
+                        {pageItem.name}
+                      </h3>
+                      <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
+                        {pageItem.purpose}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {trustSignalsSection && (
+              <div className={pagesNeededSection ? 'pt-12 border-t border-[#D9D0C3]/60' : ''}>
+                <div data-reveal="heading" className="max-w-3xl mb-8">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+                    {trustSignalsSection.eyebrow}
+                  </span>
+                  <h2 className="font-serif text-3xl md:text-4xl text-[#141210] font-normal mt-2">
+                    {trustSignalsSection.heading}
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {trustSignalsSection.items.map((sig, sIdx) => (
+                    <div
+                      key={sIdx}
+                      className="p-5 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] space-y-2"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#9E5249]" />
+                      <h3 className="font-serif text-lg text-[#141210] font-medium">
+                        {sig.title}
+                      </h3>
+                      <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                        {sig.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {builtForPhonesSection && (
+              <div
+                className={
+                  pagesNeededSection || trustSignalsSection
+                    ? 'pt-12 border-t border-[#D9D0C3]/60'
+                    : ''
+                }
+              >
+                <div data-reveal="heading" className="max-w-3xl mb-8">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
+                    {builtForPhonesSection.eyebrow}
+                  </span>
+                  <h2 className="font-serif text-3xl md:text-4xl text-[#141210] font-normal mt-2 mb-3">
+                    {builtForPhonesSection.heading}
+                  </h2>
+                  <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
+                    {builtForPhonesSection.intro}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {builtForPhonesSection.items.map((phoneItem, phIdx) => (
+                    <div
+                      key={phIdx}
+                      className="p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] space-y-2"
+                    >
+                      <h3 className="font-serif text-xl text-[#141210] font-normal">
+                        {phoneItem.title}
+                      </h3>
+                      <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
+                        {phoneItem.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* 4. HOW IT WORKS + PRICING TEASER */}
       <section className="w-full py-16 md:py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
         <div className="max-w-7xl mx-auto space-y-16">
@@ -427,12 +581,12 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
 
             {showPackagePricingCards && (
               <div className="mt-10 pt-8 border-t border-[#D9D0C3] space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {SERVICE_PACKAGES.map((pkg) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                  {PACKAGES_PAGE_TIERS.map((tier) => (
                     <div
-                      key={pkg.id}
+                      key={tier.id}
                       className={`p-6 rounded-sm border flex flex-col justify-between ${
-                        pkg.featured
+                        tier.featured
                           ? 'bg-[#141210] text-[#FAF6F0] border-[#141210]'
                           : 'bg-[#FAF6F0] text-[#141210] border-[#D9D0C3]'
                       }`}
@@ -441,48 +595,43 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span
                             className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
-                              pkg.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
+                              tier.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
                             }`}
                           >
-                            {pkg.tagline}
+                            {tier.subtitleTag}
                           </span>
-                          {pkg.badge && (
-                            <span className="text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-xs bg-[#FAF6F0]/15 text-[#FAF6F0]">
-                              {pkg.badge}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="font-serif text-2xl font-normal mb-2">{pkg.name}</h3>
-                        <div className="flex items-baseline gap-2 mb-1">
-                          {pkg.pricePrefix && (
+                          {tier.badge && (
                             <span
-                              className={`text-xs ${
-                                pkg.featured ? 'text-[#D9D0C3]' : 'text-[#827C75]'
+                              className={`text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-xs ${
+                                tier.featured
+                                  ? 'bg-[#FAF6F0]/15 text-[#FAF6F0]'
+                                  : 'bg-[#141210] text-[#FAF6F0]'
                               }`}
                             >
-                              {pkg.pricePrefix}
+                              {tier.badge}
                             </span>
                           )}
-                          <span className="font-serif text-3xl font-normal">{pkg.price}</span>
                         </div>
+                        <h3 className="font-serif text-2xl font-normal mb-2">{tier.name}</h3>
+                        <div className="font-serif text-2xl font-normal mb-1">{tier.price}</div>
                         <p
                           className={`text-[11px] mb-4 ${
-                            pkg.featured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
+                            tier.featured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
                           }`}
                         >
-                          {pkg.paymentType} • {pkg.turnaround}
+                          {tier.subline || (tier.delivery ? `Delivery: ${tier.delivery}` : '')}
                         </p>
                         <ul className="space-y-2 mb-6">
-                          {pkg.features.slice(0, 4).map((feat, fIdx) => (
+                          {tier.includes.map((feat, fIdx) => (
                             <li
                               key={fIdx}
                               className={`flex items-start gap-2 text-xs leading-snug ${
-                                pkg.featured ? 'text-[#FAF6F0]/90' : 'text-[#59544E]'
+                                tier.featured ? 'text-[#FAF6F0]/90' : 'text-[#59544E]'
                               }`}
                             >
                               <CheckCircle2
                                 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                  pkg.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
+                                  tier.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
                                 }`}
                               />
                               <span>{feat}</span>
@@ -493,37 +642,35 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                       <Link
                         to="/packages"
                         className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] rounded-sm transition-colors ${
-                          pkg.featured
+                          tier.featured
                             ? 'bg-[#FAF6F0] text-[#141210] hover:bg-white'
                             : 'bg-[#141210] text-white hover:bg-[#34302D]'
                         }`}
                       >
-                        <span>View {pkg.name} Details</span>
+                        <span>{tier.ctaLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   ))}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {MONTHLY_RETAINERS.map((plan) => (
-                    <div
-                      key={plan.id}
-                      className="p-5 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                    >
-                      <div>
-                        <span className="text-[10px] uppercase tracking-[0.18em] text-[#9E5249] font-bold block">
-                          Optional Post-Launch Plan
-                        </span>
-                        <p className="font-serif text-lg text-[#141210]">{plan.name}</p>
-                        <p className="text-xs text-[#59544E] font-light">{plan.description}</p>
-                      </div>
-                      <div className="shrink-0 text-left sm:text-right">
-                        <span className="font-serif text-xl text-[#141210]">{plan.price}</span>
-                        <span className="text-xs text-[#827C75] ml-1">{plan.priceSuffix}</span>
-                      </div>
-                    </div>
-                  ))}
+                <div className="p-5 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#9E5249] font-bold block">
+                      {WEBSITE_CARE_PLAN_CARD.availability}
+                    </span>
+                    <p className="font-serif text-lg text-[#141210]">
+                      {WEBSITE_CARE_PLAN_CARD.name}
+                    </p>
+                    <p className="text-xs text-[#59544E] font-light">
+                      Includes {WEBSITE_CARE_PLAN_CARD.includes}. {PACKAGES_PAYMENT_NOTE}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-left sm:text-right">
+                    <span className="font-serif text-xl text-[#141210]">
+                      {WEBSITE_CARE_PLAN_CARD.price}
+                    </span>
+                  </div>
                 </div>
               </div>
             )}

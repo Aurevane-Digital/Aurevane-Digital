@@ -1,4 +1,11 @@
-import { SERVICE_PACKAGES, MONTHLY_RETAINERS } from './packages';
+import {
+  SERVICE_PACKAGES,
+  MONTHLY_RETAINERS,
+  PACKAGES_PAGE_TIERS,
+  PACKAGES_ADDONS,
+  WEBSITE_CARE_PLAN_CARD,
+  PACKAGES_PAYMENT_NOTE,
+} from './packages';
 
 export interface PostSubsection {
   h3: string;
@@ -6,11 +13,18 @@ export interface PostSubsection {
   bullets?: string[];
 }
 
+export interface PostTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface PostSection {
   h2: string;
   paragraphs: string[];
   bullets?: string[];
   orderedBullets?: string[];
+  table?: PostTable;
   subsections?: PostSubsection[];
 }
 
@@ -431,28 +445,28 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        h2: 'Examples: What High-Converting Junk Removal Pages Look Like in Practice',
+        h2: 'Junk Bolt Example: What a Conversion-Focused Junk Removal Site Looks Like',
         paragraphs: [
-          'Browse a dozen local hauling websites across any US metro and a sharp divide appears immediately. Low-converting sites open with oversized generic stock photos, vague taglines about "friendly service," and a buried phone number tucked behind a crowded menu.',
-          'High-performing junk removal website examples take the opposite approach—organizing mobile screens around clear pricing context, fast photo intake, and authentic crew proof. Inspect our [Junk Bolt concept on our portfolio showcase](/our-work) alongside the practical page patterns below:',
+          'Browse local hauling websites across any US metro and a sharp divide appears immediately. Low-converting sites open with oversized generic stock photos, vague taglines about "friendly service," and a buried phone number tucked behind a crowded menu.',
+          'Featured in our portfolio showcase, our [Junk Bolt concept on Our Work](/our-work) demonstrates the opposite approach. Built specifically for residential cleanouts and commercial hauling, Junk Bolt replaces chaotic phone bidding with an above-the-fold layout focused on clear pricing, one-tap mobile calling, an interactive visual truck-bed volume calculator (1/4 bed, 1/2 bed, full bed), real-time territory route verification, eco-diversion certificate generation, and automated crew routing with SMS confirmation.',
         ],
         subsections: [
           {
-            h3: 'Above-the-Fold Mobile Hero & Instant Tap-to-Call Example',
+            h3: 'Above-the-Fold Mobile Hero & Instant Tap-to-Call',
             paragraphs: [
-              'Within three seconds on a smartphone standing beside a pile of unwanted furniture, a strong hero displays a direct service-and-metro headline, visible insurance reassurance, a high-contrast tap-to-call button, and a 60-second photo quote trigger without intrusive pop-ups covering the screen.',
+              'Within seconds on a smartphone standing beside a pile of unwanted furniture, a strong hero displays what you haul and where you work, visible licensing and insurance reassurance (noting that requirements vary by state), a high-contrast tap-to-call button, and a mobile photo quote trigger without pop-ups covering the screen.',
             ],
           },
           {
-            h3: 'Fractional Truck-Load Guide & Dense Item Callout Example',
+            h3: 'Interactive Truck-Load Guide & Core Job-Type Pages',
             paragraphs: [
-              'The strongest examples remove pricing guesswork using fractional truck-bed diagrams (minimum pickup, quarter, half, three-quarter, and full load) paired with recognizable household equivalents like sofas, mattresses, or boxed garage clutter—plus clear callouts for heavy items like concrete, dirt, or hot tubs.',
+              'Like Junk Bolt’s visual volume guide, high-converting sites remove pricing guesswork using fractional truck-bed tiers alongside dedicated pages for residential junk removal, furniture removal, appliance removal, estate cleanouts, construction debris removal, yard waste removal, commercial junk removal, pricing, and service area.',
             ],
           },
           {
-            h3: 'Commercial Account & Specialty Cleanout Pathways Example',
+            h3: 'Same-Day Availability & Responsible Disposal Proof',
             paragraphs: [
-              'Property managers turning over vacant apartments evaluate haulers differently than a homeowner clearing an attic. Top-performing layouts split pathways cleanly between single-family residential cleanouts, construction debris pulls, and recurring B2B property cleanouts.',
+              'Property managers and urgent homeowners look for clear same-day or next-day pickup windows, recent customer reviews, and straightforward recycling or charity donation practices before picking up the phone.',
             ],
           },
         ],
@@ -513,12 +527,11 @@ export const BLOG_POSTS: BlogPost[] = [
     checklistBox: {
       title: 'Must-Have Junk Removal Website Checklist',
       items: [
-        'Above-the-fold headline, target service area, tap-to-call button, and estimate CTA on mobile',
-        'Visual truck-load pricing guide showing fractional volume tiers in plain English',
-        'Mobile-friendly photo upload inside a quick 4-to-5 field quote request form',
-        'Dedicated sections or pages for residential cleanouts, commercial accounts, and specialty items',
-        'Real truck, crew, and before-and-after cleanout photography instead of generic stock images',
-        'Verified Google reviews, liability insurance clarity, and city/county service-area coverage',
+        'Fast loading on mobile, clear offer in seconds, click-to-call on every page, and a smartphone photo-based quote form',
+        'Focused pages for residential junk removal, furniture removal, appliance removal, estate cleanouts, construction debris removal, yard waste removal, and commercial junk removal',
+        'Dedicated pricing page (visual truck-load context) and honest service-area page covering areas your trucks actually serve',
+        'Clear trust signals: licensing and insurance clarity (noting requirements vary by state), recent customer reviews, same-day availability, and recycling or donation practices',
+        'Real truck, crew, and cleanout photography instead of generic stock images',
       ],
     },
     ctaBox: {
@@ -564,121 +577,118 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How Much Does a Junk Removal Website Cost?',
     fullTitle: 'Junk Removal Website Cost Guide | Aurevane Digital',
     description:
-      'Compare real junk removal website costs: Essential from $1,000, Professional from $1,500, custom Enterprise builds, and hidden fees to avoid.',
+      'See what drives junk removal website cost and compare our real packages and add-ons from $1,000 one-time or $750 upfront + $350/month.',
     intro:
-      'Quotes for a junk removal website vary widely across the US—from cheap template leases that lock away your domain to multi-thousand-dollar agency builds. Understanding what actually drives scope and what you own after launch helps haulers buy a long-term booking asset instead of an endless monthly bill.',
+      'Quotes for a junk removal website vary widely depending on scope, features, and whether you own the finished site. Knowing what actually drives development cost—and seeing published package rates up front—helps hauling owners choose the right setup without guesswork or hidden retainers.',
     datePublished: '2026-11-14',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-03',
     readingTime: '7 min read',
     sections: [
       {
-        h2: 'What Junk Hauling Operators Actually Pay for a Website in 2026',
+        h2: 'What Drives the Cost of a Junk Removal Website',
         paragraphs: [
-          'Junk removal operators regularly see wildly inconsistent price quotes when shopping for a new website. Offshore template sellers advertise $300 pages built on heavy drag-and-drop themes that fail to rank or convert on mobile, while multi-year marketing agencies pitch high upfront fees tied to endless monthly contracts where you never own your domain or code.',
-          'Understanding what shapes pricing lets you invest once in a reliable booking asset rather than paying rent on someone else’s template. At Aurevane Digital, our website builds operate on transparent one-time project fees with zero mandatory retainers: Essential starts at ' +
-            essentialPrice +
-            ', Professional starts at ' +
-            proPrice +
-            ', and Enterprise custom platforms are scoped directly (' +
-            enterprisePrice +
-            '). You can review every deliverable directly on our [packages and pricing page](/packages).',
-        ],
-        bullets: [
-          'Essential tier starting at ' + essentialPrice + ' (' + essentialTurnaround + ') for single-truck operators',
-          'Professional tier starting at ' + proPrice + ' (' + proTurnaround + ') with custom estimators and multi-city SEO',
-          'Enterprise custom scope (' + enterprisePrice + ', ' + enterpriseTurnaround + ') for multi-location fleets',
-          '100% ownership of your website domain, source code, and incoming hauling leads',
-        ],
-      },
-      {
-        h2: 'Key Pricing Factors That Change a Junk Removal Website Quote',
-        paragraphs: [
-          'Not every hauling company needs the exact same technical build on day one. Five main variables determine whether a custom junk removal website belongs in an essential starter budget or a larger multi-territory build.',
+          'Not every junk removal operator needs the exact same technical build on day one. Four practical factors determine whether a website fits a streamlined starter tier or requires a broader custom build:',
+          'Understanding those drivers lets you buy only what your crew will actually use, rather than paying monthly rent on bloated templates or unnecessary agency extras.',
         ],
         subsections: [
           {
-            h3: 'Page Count, Suburb Hubs, and Copywriting Scope',
+            h3: 'Page Count and Service-Area Structure',
             paragraphs: [
-              'A streamlined site covering Home, core hauling services, and Contact requires far less engineering and writing time than an 8-to-15 page platform with individual landing pages for estate cleanouts, construction debris, and five neighboring suburbs. Custom copywriting written around real hauling terminology—rather than forcing you to write every paragraph yourself—also shapes project scope.',
+              'A single-page or 3-page website covering your core offer, service details, and quote form takes less writing and engineering time than a multi-page website with individual pages for furniture removal, appliance removal, estate cleanouts, construction debris, and surrounding cities.',
             ],
           },
           {
-            h3: 'Interactive Estimators, Photo Uploads, and Dispatch Integrations',
+            h3: 'Quote Forms, Custom Volume Estimators, and Dispatch Routing',
             paragraphs: [
-              'Basic inquiry forms cost far less to implement than custom interactive truck-volume estimators, multi-angle smartphone photo uploads, or webhook routing into field service platforms like Housecall Pro, Jobber, or Workiz. Matching functionality to your actual dispatch workflow prevents overpaying for features your crew will not use.',
+              'Standard quote and click-to-call forms come included in starter builds, whereas custom interactive price or truck-volume calculators configured around your pricing rules and direct CRM lead routing add engineering scope.',
             ],
           },
-        ],
-      },
-      {
-        h2: 'Essential (' + essentialPrice + ') vs. Professional (' + proPrice + ') vs. Enterprise Builds',
-        paragraphs: [
-          'An independent hauler launching in one primary city needs speed, clarity, and instant mobile conversion without bloat. Our Essential build starting at ' +
-            essentialPrice +
-            ' delivers a mobile-first custom build, contact and photo quote intake, foundational local SEO and Schema markup, and SSL deployment within ' +
-            essentialTurnaround +
-            '.',
-          'Operators running multiple trucks or expanding across competitive suburbs gain far more leverage from our Professional package starting at ' +
-            proPrice +
-            ' (delivered in ' +
-            proTurnaround +
-            '). Professional includes a multi-page custom layout with city hubs, premium brand copywriting, on-page SEO, and conversion-focused quote workflows—or opt for Growth Partner ($1,000 setup + $600/mo, 3-month minimum billed after launch) for ongoing local SEO and review systems. Pair either build with specialized [junk removal website design](/junk-removal-website-design) and [junk removal SEO services](/junk-removal-seo) to strengthen visibility in map and organic search.',
+          {
+            h3: 'Copywriting, Messaging, and Ongoing Local SEO',
+            paragraphs: [
+              'Whether you provide rough notes for a streamlined launch or need dedicated trade messaging plus ongoing Google Business Profile optimization, monthly local SEO work, and performance reporting directly changes the package structure.',
+            ],
+          },
         ],
         bullets: [
-          'Growth Partner ($1,000 setup + $600/mo): Website + monthly local SEO, GBP management, city pages, and review system',
-          'Optional Interactive Project Estimator (starting at +$550) available separately',
-          'Optional Care Plan (' + carePlan.price + ' ' + carePlan.priceSuffix + ') for hosting, updates, fixes, and small edits',
-          'Enterprise & Multi-Unit custom scope (' + enterpriseTurnaround + ') with CRM integration and lead routing',
+          'Number of service and unique city/service-area pages included',
+          'Standard quote/photo intake vs. custom interactive calculators or CRM routing',
+          'Full brand messaging and conversion copywriting scope',
+          'One-time build ownership vs. bundled monthly local SEO management',
         ],
       },
       {
-        h2: 'Hidden Costs, Mandatory Retainers, and Ownership Pitfalls to Avoid',
+        h2: 'Our Real Packages, Add-Ons, and Pricing Table',
         paragraphs: [
-          'Before signing any web proposal, ask three straightforward questions: Who holds the domain registrar login? What happens to the live site if we pause monthly payments? And are there per-lead markups or surprise plugin renewal fees?',
-          'Many low-upfront agency leases bundle website development inside restrictive monthly agreements where canceling your retainer takes your entire hauling business offline. Worse, proprietary builders often lock your text and design files so migrating away means starting over from zero—a frustration we fix regularly through clean [website redesign for service businesses](/website-redesign).',
+          'Below are our exact published packages, optional add-ons, and optional maintenance plan copied straight from our [packages and pricing page](/packages)—with zero invented market-average estimates. On every build, you see your homepage design before paying any deposit, and website builds follow 50% deposit to begin, 50% before launch with no hidden fees and source code ownership.',
+          'Whether you start with a custom one-time build for your [junk removal website design](/junk-removal-website-design) or combine your site with monthly local search support via [junk removal SEO services](/junk-removal-seo), every deliverable and rate is defined in writing up front.',
         ],
-        subsections: [
-          {
-            h3: 'Optional Ongoing Monthly Plans With Zero Lock-In',
-            paragraphs: [
-              'At Aurevane Digital, one-time build fees grant full source code handover upon completion. If you want ongoing hands-off support after launch, optional monthly plans are transparent: ' +
-                carePlan.name +
-                ' (' +
-                carePlan.price +
-                ' ' +
-                carePlan.priceSuffix +
-                ') covers hosting, updates, fixes, and small edits; ' +
-                growthPlan.name +
-                ' (' +
-                growthPlan.price +
-                ' ' +
-                growthPlan.priceSuffix +
-                ') adds monthly local SEO, Search Console and Google Business Profile optimization, city pages, and review request systems.',
+        table: {
+          caption: 'Aurevane Digital Published Packages & Add-Ons (from /packages)',
+          headers: ['Package / Option', 'Price', 'Delivery / Terms', 'Included Scope'],
+          rows: [
+            ...PACKAGES_PAGE_TIERS.map((tier) => [
+              tier.badge ? `${tier.name} (${tier.badge})` : tier.name,
+              tier.price,
+              tier.subline || (tier.delivery ? `Delivery: ${tier.delivery}` : tier.subtitleTag),
+              tier.includes.join(', '),
+            ]),
+            ...PACKAGES_ADDONS.map((addon) => [
+              `Add-On: ${addon.name}`,
+              addon.price,
+              'Optional add-on',
+              addon.description,
+            ]),
+            [
+              WEBSITE_CARE_PLAN_CARD.name,
+              WEBSITE_CARE_PLAN_CARD.price,
+              WEBSITE_CARE_PLAN_CARD.availability,
+              `Includes ${WEBSITE_CARE_PLAN_CARD.includes}`,
             ],
-          },
+          ],
+        },
+      },
+      {
+        h2: 'Choosing Between One-Time Builds and Growth Partner',
+        paragraphs: [
+          'Single-truck or newer hauling operators focused on launching fast can choose Essential (From $1,000 one-time, 7-10 business days delivery) for a custom-coded single-page or 3-page mobile-first site with click-to-call, quote form, and source code ownership. Larger operators expanding across multiple services often pick Professional (From $1,500 one-time, 2-3 weeks delivery) for a custom multi-page website, quote/lead forms, local SEO schema, and 100% source code ownership.',
+          'Operators who want their custom-coded website paired with active Google Business Profile optimization, monthly local SEO work, and a monthly performance report choose Growth Partner ($750 upfront + $350/month, 3-month minimum, then month-to-month). Multi-location fleets needing custom CRM routing and multi-location architecture can scope Enterprise & Multi-Unit (Custom quote, 4-6 weeks delivery).',
+        ],
+        bullets: [
+          PACKAGES_PAYMENT_NOTE,
+          'Add Local SEO Expansion (+$450) anytime for five additional city or service-area pages',
+          'Add Interactive Project Estimator (from +$550) or Premium Brand Messaging & Copywriting (+$400) as needed',
+          'Optional Website Care Plan ($150/month) available on Essential and Professional builds',
         ],
       },
       {
-        h2: 'How Hauling Owners Evaluate Website ROI Without Guesswork',
+        h2: 'Hidden Costs and Ownership Pitfalls to Avoid',
         paragraphs: [
-          'Treat your website as a truck-filling asset rather than an expense line. Because junk removal jobs yield substantial per-load margins—especially full-truck garage cleanouts, estate clearings, and contractor debris pulls—capturing just a handful of direct homeowner bookings without paying middleman lead brokers recovers the cost of a one-time custom website quickly.',
-          'Just as importantly, transparent pricing guides, real truck photos, and smooth smartphone photo uploads reduce wasted estimating trips and turn price shoppers into scheduled stops. Read our guide on [choosing the best junk removal web design agency](/blog/best-website-design-for-junk-removal-companies), see our [feature checklist and page examples](/blog/what-should-a-junk-removal-website-include), or request a [complimentary website quote and mockup](/contact) before making any financial commitment.',
+          'Before signing any website agreement, confirm three straightforward facts: who controls the domain name registrar, whether you receive 100% source code ownership, and what happens if you pause monthly services.',
+          'On Essential and Professional one-time builds, you own your code with no mandatory monthly retainer. If you already run a slow template site that locks you in, a clean [website redesign for service businesses](/website-redesign) moves your domain to fast custom code without losing your existing search equity.',
+        ],
+      },
+      {
+        h2: 'How Hauling Owners Evaluate Website Value',
+        paragraphs: [
+          'Treat your website as a direct dispatch tool rather than a passive brochure. Clear truck-load pricing context, fast cellular loading, click-to-call buttons, and mobile photo quote forms reduce phone tag and help homeowners book with confidence.',
+          'Review our [best junk removal website design agency checklist](/blog/best-website-design-for-junk-removal-companies), inspect our [junk removal website feature checklist and Junk Bolt example](/blog/what-should-a-junk-removal-website-include), or request your free homepage mockup on our [contact page](/contact) before paying a deposit.',
         ],
       },
     ],
     checklistBox: {
       title: 'Questions to Ask Before Paying for a Junk Removal Website',
       items: [
-        'Do I receive 100% ownership of the domain name, custom source code, and project photos?',
-        'Is website development a clear one-time project fee or locked inside a multi-year agency retainer?',
-        'Does the build include mobile tap-to-call triggers, photo upload capability, and fast cellular loading?',
-        'Are local service-area pages and valid Service / BreadcrumbList JSON-LD schema included?',
-        'Can I see a custom design direction or mockup before paying the full balance?',
+        'Can I see my custom homepage design before paying any deposit?',
+        'Do I receive 100% source code ownership on one-time website builds?',
+        'Are package prices, timelines, and payment milestones published clearly in writing?',
+        'Does the build load fast on mobile with click-to-call and a quote/photo form?',
+        'Are optional add-ons and ongoing plans clearly separated from the core build?',
       ],
     },
     ctaBox: {
-      heading: 'Compare Transparent Website Packages for Your Hauling Business',
-      body: 'No hidden platform markups and no mandatory retainers. View exact one-time package deliverables or request a free custom mockup today.',
+      heading: 'Compare Real Website Packages for Your Hauling Business',
+      body: 'You see your homepage design before any deposit. Review exact published tiers on our packages page or request a free mockup today.',
       links: [
         { label: 'View Packages & Pricing', to: '/packages' },
         { label: 'Web Design for Junk Removal Companies', to: '/junk-removal-website-design' },
@@ -687,37 +697,23 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'How much does a junk removal website cost at Aurevane Digital?',
-        a: 'Our one-time website packages start at ' +
-          essentialPrice +
-          ' for Essential (' +
-          essentialTurnaround +
-          ') and ' +
-          proPrice +
-          ' for Professional (' +
-          proTurnaround +
-          '), with Growth Partner at $1,000 setup + $600/mo and Enterprise custom builds scoped to project complexity.',
+        a: 'Essential is From $1,000 one-time (7-10 business days delivery), Professional is From $1,500 one-time (2-3 weeks delivery), Growth Partner is $750 upfront + $350/month (3-month minimum, then month-to-month), and Enterprise & Multi-Unit is Custom quote (4-6 weeks delivery).',
       },
       {
-        q: 'Do junk removal websites include photo uploads and volume estimators?',
-        a: 'Yes. Builds support mobile-first inquiry and photo inspection forms so customers can attach pile pictures quickly, with optional custom interactive scope and truck-volume estimators available starting from +$550.',
+        q: 'What add-ons are available if we need extra calculators or city pages?',
+        a: 'Available add-ons include Local SEO Expansion (+$450 for five additional city or service-area pages), Interactive Project Estimator (from +$550), Premium Brand Messaging & Copywriting (+$400), and CRM Integration & Lead Routing (custom quote).',
       },
       {
-        q: 'Are ongoing monthly care or SEO plans required after launch?',
-        a: 'No on Essential and Professional builds. Ongoing ' +
-          carePlan.name +
-          ' (' +
-          carePlan.price +
-          ' ' +
-          carePlan.priceSuffix +
-          ') is completely optional. For operators wanting combined website + ongoing SEO, Growth Partner ($1,000 setup + $600/mo, 3-month minimum) bundles both cleanly.',
+        q: 'Is a monthly plan required after a one-time website build?',
+        a: 'No. Essential and Professional one-time builds include 100% source code ownership with no mandatory monthly fee. An optional Website Care Plan ($150/month) covers hosting, updates, small edits, and uptime monitoring.',
       },
       {
-        q: 'Why do cheap DIY or offshore templates often cost more long-term?',
-        a: 'Low-cost generic templates frequently suffer from sluggish mobile load times, bloated plugins, weak local SEO structure, and poor booking flows. Losing even a few full-truck cleanouts per month to faster local competitors quickly outweighs the initial savings on a bargain template.',
+        q: 'How do payment terms work?',
+        a: 'You see your homepage design before any deposit. Website builds are 50% deposit to begin and 50% before launch with no hidden fees. On Growth Partner, the $350/month plan has a 3-month minimum, then goes month-to-month.',
       },
       {
-        q: 'Do I own my junk removal website, domain, and customer leads?',
-        a: 'Yes. You own 100% of your website domain, source code, written copy, photography assets, and every inbound call or quote lead generated through your website—with zero per-lead charges or restrictive proprietary platform lock-in.',
+        q: 'Do I own my website source code and domain?',
+        a: 'Yes. On one-time builds you receive 100% source code ownership with zero lock-in fees or per-lead charges.',
       },
     ],
     relatedLinks: [

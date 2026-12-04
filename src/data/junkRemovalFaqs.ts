@@ -7,41 +7,45 @@ const proPkg = SERVICE_PACKAGES.find((p) => p.id === 'professional') || SERVICE_
 export const JUNK_REMOVAL_FAQS: ServiceSchemaFaq[] = [
   {
     q: 'How much does a junk removal website cost?',
-    a: `Essential one-time builds start at ${essentialPkg.price}, Professional multi-page builds start at ${proPkg.price}, and Enterprise & Multi-Unit sites are custom quoted—each with 100% source code ownership and no mandatory monthly retainer. For operators wanting a custom site plus ongoing monthly SEO, Growth Partner is $750 upfront plus $350/month (3-month minimum, then month-to-month).`,
+    a: `Essential builds start at ${essentialPkg.price} one-time, Professional multi-page builds start at ${proPkg.price} one-time, and Enterprise & Multi-Unit sites are custom quoted—all with 100% source code ownership and zero hidden fees. For operators wanting a website plus ongoing local SEO, Growth Partner is $750 upfront plus $350/month (3-month minimum, then month-to-month). You see your homepage design before paying any deposit.`,
   },
   {
-    q: 'How long does it take to launch a junk removal website?',
-    a: `Essential builds launch in ${essentialPkg.turnaround.toLowerCase()}, Professional websites launch in ${proPkg.turnaround.toLowerCase()}, and Enterprise & Multi-Unit platforms take 4 to 6 weeks depending on project scope. You see a free custom homepage mockup before paying any deposit.`,
+    q: 'How long does it take to build a junk removal website?',
+    a: `Essential builds launch in 7-10 business days, Professional multi-page builds deliver in 2-3 weeks, and Enterprise & Multi-Unit platforms take 4-6 weeks depending on scope. Payment is split 50% deposit to begin and 50% before launch after you approve your initial homepage mockup.`,
   },
   {
-    q: 'What is included in a junk removal website build?',
-    a: 'Every build includes a mobile-first layout, sticky click-to-call triggers, smartphone photo-upload quote forms, visual truck-load pricing sections, residential and commercial service breakdowns, local SEO schema markup, and full domain and code ownership. Professional builds add multi-city pages, full copywriting, and an interactive scope and volume estimator.',
+    q: 'What pages does a junk removal website need?',
+    a: 'Most hauling sites convert best with dedicated pages or clear sections for residential junk removal, furniture removal, appliance removal, estate cleanouts, construction debris removal, yard waste removal, commercial junk removal, transparent pricing, and your actual service area.',
   },
   {
-    q: 'Does the website include local SEO for junk removal searches?',
-    a: 'Yes. Every website includes clean H1/H2 heading structure, fast mobile load speed, Schema.org Service markup, and Google Business Profile alignment. If you want ongoing monthly local SEO, suburb expansion pages, and review workflows after launch, you can pair your build with our Growth Partner plan or dedicated junk removal SEO services.',
+    q: 'Are your junk removal websites mobile-friendly?',
+    a: 'Yes. Every website is built mobile-first from custom code so it loads fast over cellular connections, places click-to-call buttons on every page, and supports a smartphone photo-based quote form for quick load estimates.',
+  },
+  {
+    q: 'Is SEO included with the website build?',
+    a: 'Every Essential and Professional build includes foundational local SEO structure and schema markup out of the box. If you want five additional city or service-area pages, you can add Local SEO Expansion (+$450), or choose Growth Partner ($750 upfront + $350/month) for Google Business Profile optimization, monthly local SEO work, and monthly performance reporting.',
   },
 ];
 
 export const JUNK_REMOVAL_SEO_FAQS: ServiceSchemaFaq[] = [
   {
     q: 'How does junk removal SEO work alongside website design?',
-    a: `A fast, well-structured website is the foundation of local SEO. Our Professional website package starts at ${proPkg.price} (one-time project fee) and includes multi-city local SEO architecture, Schema.org LocalBusiness markup, and brand positioning—with optional Growth & SEO monthly plans available separately on our packages page.`,
+    a: `A fast, well-structured website is the foundation of local search rankings. Our Professional one-time website build starts at ${proPkg.price} with multi-page structure and local SEO schema, while our Growth Partner plan ($750 upfront + $350/month, 3-month minimum) bundles a custom-coded website with Google Business Profile optimization and ongoing monthly local SEO work.`,
   },
   {
     q: 'How long does it take for a junk removal company to rank on Google Maps?',
-    a: 'Initial improvements from Google Business Profile optimization and technical site speed fixes often appear within three to six weeks. Dominating competitive suburban map packs typically requires two to three months of consistent customer reviews and localized service-area authority.',
+    a: 'Initial improvements from Google Business Profile optimization and technical site speed fixes often appear within several weeks. Building stronger Map Pack visibility in competitive suburbs typically requires consistent customer reviews, accurate service pages, and sustained monthly local SEO work.',
   },
   {
     q: 'Do you create individual pages for every town in our service territory?',
-    a: 'We create structured county and regional suburban hubs tailored to your highest-margin territories. Rather than generating dozens of low-quality doorway pages that search engines penalize, we build substantive, localized pages that genuinely help local homeowners and rank safely.',
+    a: 'We build service-area pages strictly for cities, suburbs, and counties your trucks actually serve—each written with genuinely unique local content. Our Local SEO Expansion add-on (+$450) adds five targeted city or service-area pages without thin duplicate doorway copy.',
   },
   {
     q: 'Can we track how many phone calls and form submissions come from SEO?',
-    a: 'Yes. We implement Google Analytics 4 conversion tracking for all click-to-call buttons, quote forms, and booking tools, and can integrate dedicated call tracking numbers to measure exact phone lead volume.',
+    a: 'Yes. We track quote form submissions, click-to-call taps, and local search performance, and Growth Partner clients receive a monthly performance report showing progress clearly.',
   },
   {
     q: 'Why is website speed so important for local junk removal search rankings?',
-    a: 'Google explicitly incorporates mobile page speed and Core Web Vitals into local rankings. More importantly, urgent junk removal customers frequently abandon websites that take longer than three seconds to load, making speed a direct driver of booked jobs.',
+    a: 'Fast mobile performance supports search usability and keeps urgent homeowners on your site instead of bouncing back to Google Maps when comparing hauling crews on cellular data.',
   },
 ];

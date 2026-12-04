@@ -82,18 +82,130 @@ export const JunkRemovalPage: React.FC = () => {
         {
           title: 'Mobile-First Booking Flow',
           description:
-            'Thumb-calibrated buttons and readable truck-volume tables built specifically for the 85% of haul customers booking on mobile.',
+            'Thumb-calibrated buttons and readable truck-volume guides built for homeowners booking hauling pickups straight from their phone.',
         },
       ]}
+      directAnswerSection={{
+        eyebrow: 'Conversion Essentials',
+        heading: 'What Makes a Good Junk Removal Website',
+        body: 'A good junk removal website loads quickly on cellular connections, explains what you haul and where you work within seconds, and gives visitors an effortless path to call dispatch or request a quote. Most homeowners search from a driveway or garage with clutter in front of them, so high-contrast tap-to-call buttons, clear truck-load pricing context, real job photos, and a simple mobile photo quote form turn visitors into booked pickups.',
+      }}
+      pagesNeededSection={{
+        eyebrow: 'Recommended Site Map',
+        heading: 'Pages a Junk Removal Website Needs',
+        intro:
+          'Separating high-intent hauling jobs into clear, scannable pages helps customers confirm what you pick up and improves local search relevance.',
+        items: [
+          {
+            name: 'Residential junk removal',
+            purpose:
+              'Covers everyday household clutter, garage clear-outs, basement hauls, and attic cleanups for homeowners.',
+          },
+          {
+            name: 'Furniture removal',
+            purpose:
+              'Details careful heavy lifting for sofas, mattresses, dressers, and bulky home items.',
+          },
+          {
+            name: 'Appliance removal',
+            purpose:
+              'Explains pickup and compliant disposal or recycling for refrigerators, washers, dryers, and older appliances.',
+          },
+          {
+            name: 'Estate cleanouts',
+            purpose:
+              'Speaks to families, attorneys, and realtors needing thorough, respectful full-property clearing on schedule.',
+          },
+          {
+            name: 'Construction debris removal',
+            purpose:
+              'Targets contractors and remodelers needing job-site lumber, drywall, tile, and renovation waste cleared fast.',
+          },
+          {
+            name: 'Yard waste removal',
+            purpose:
+              'Covers storm branches, brush piles, bagged leaves, fencing scraps, and outdoor shed debris.',
+          },
+          {
+            name: 'Commercial junk removal',
+            purpose:
+              'Reaches property managers, offices, retail spaces, and warehouses needing cleanouts or recurring pickups.',
+          },
+          {
+            name: 'Pricing',
+            purpose:
+              'Explains volume-based truck-load tiers and minimum pickup rates so callers know what to expect before booking.',
+          },
+          {
+            name: 'Service area',
+            purpose:
+              'Confirms the specific cities and counties your trucks cover so local searchers know you operate nearby.',
+          },
+        ],
+      }}
+      trustSignalsSection={{
+        eyebrow: 'Credibility & Proof',
+        heading: 'Trust Signals That Get the Call',
+        items: [
+          {
+            title: 'Licensing & Insurance',
+            detail:
+              'Show commercial liability coverage and business credentials clearly, noting that hauling licensing requirements vary by state.',
+          },
+          {
+            title: 'Recent Reviews',
+            detail:
+              'Feature fresh, unedited customer reviews near quote buttons so homeowners trust your crew around their property.',
+          },
+          {
+            title: 'Transparent Pricing',
+            detail:
+              'Present minimum pickup rates and fractional truck-load guides upfront so visitors call with realistic expectations.',
+          },
+          {
+            title: 'Same-Day Availability',
+            detail:
+              'Highlight operating hours and same-day or next-day pickup windows for urgent cleanout deadlines.',
+          },
+          {
+            title: 'Recycling & Donation',
+            detail:
+              'Explain how your team sorts reusable furniture for local charities and takes metal or electronics to recycling facilities.',
+          },
+        ],
+      }}
+      builtForPhonesSection={{
+        eyebrow: 'Mobile Experience',
+        heading: 'Built for Phones',
+        intro:
+          'Most hauling searches start on a smartphone standing beside a pile of unwanted items, so the mobile layout does the heavy lifting.',
+        items: [
+          {
+            title: 'Click-to-Call on Every Page',
+            detail:
+              'A prominent tap-to-call button stays reachable across headers and sections so urgent callers dial dispatch in one tap.',
+          },
+          {
+            title: 'Fast Loading',
+            detail:
+              'Lean custom code without heavy visual builders opens quickly on 4G and 5G cellular connections.',
+          },
+          {
+            title: 'Photo-Based Quote Form',
+            detail:
+              'Homeowners upload pile photos straight from their phone camera alongside access notes for faster volume quotes.',
+          },
+        ],
+      }}
       conceptRef={{
         title: 'Junk Bolt',
         subtitle: 'Fleet Dispatch & Volume Estimator',
         description:
-          'Featured in our contractor portfolio showcase, the Junk Bolt concept website demonstrates how specialized web design turns commodity hauling into a structured self-service estimate and booking workflow.',
+          'Featured in our portfolio showcase, Junk Bolt is an Aurevane Digital concept build for a junk removal and hauling crew. It replaces chaotic phone bidding with a clear, conversion-focused self-service estimate and dispatch workflow.',
         challenge:
-          'Hauling companies often run into price shopping and lengthy phone calls while trying to estimate debris volume before sending out a truck.',
+          'Hauling services often experience price shopping and lengthy customer calls while trying to estimate debris volumes before sending out a truck.',
         solution:
-          'Built around an interactive visual truck-bed volume guide (1/4 bed, 1/2 bed, full bed) with upfront pricing context, territory route verification, and one-tap mobile calling.',
+          'Built with clear pricing, one-tap mobile calling, an interactive visual truck-bed volume calculator (1/4 bed, 1/2 bed, full bed), and real-time territory route verification.',
         deliverables: [
           'Interactive 3D/Cubic Truck Volume Calculator',
           'Real-Time Territory Route Verification',
@@ -109,7 +221,7 @@ export const JunkRemovalPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Share your hauling fleet details, service cities, and pricing model. We design a free custom homepage mockup so you can inspect the direction first.',
+            'Share your hauling fleet details, service cities, and pricing model. We design a free custom homepage mockup before you pay anything.',
         },
         {
           step: '02',
@@ -121,10 +233,10 @@ export const JunkRemovalPage: React.FC = () => {
           step: '03',
           title: 'Launch Live',
           description:
-            'Essential junk removal websites go live in 7-10 business days, connecting straight to your dispatch email with full code ownership.',
+            'Essential builds go live in 7-10 business days and Professional builds in 2-3 weeks, with 100% source code ownership.',
         },
       ]}
-      pricingSummary={`Essential junk removal websites start at ${essentialPkg.price} (${(essentialPkg.paymentType || 'One-time project fee').toLowerCase()}) and launch in ${essentialPkg.turnaround.toLowerCase()}. Professional builds start at ${proPkg.price} (${proPkg.turnaround.toLowerCase()}) and add an interactive scope and volume estimator, multi-city local SEO pages, and complete copywriting—with no mandatory monthly retainer.`}
+      pricingSummary={`Essential one-time builds start at ${essentialPkg.price} (7-10 business days delivery), Professional starts at ${proPkg.price} (2-3 weeks delivery), and Enterprise & Multi-Unit is custom quoted (4-6 weeks delivery). For ongoing monthly local SEO, Growth Partner is $750 upfront + $350/month (3-month minimum, then month-to-month). You see your homepage design before any deposit.`}
       showPackagePricingCards
       visibleFaqs
       faqs={JUNK_REMOVAL_FAQS}

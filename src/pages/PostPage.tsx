@@ -226,6 +226,49 @@ export const PostPage: React.FC = () => {
                   </ol>
                 )}
 
+                {section.table && (
+                  <div className="mt-4 overflow-x-auto bg-[#F5EDE2] rounded-sm border border-[#D9D0C3]/80">
+                    <table className="w-full text-left border-collapse">
+                      {section.table.caption && (
+                        <caption className="px-5 pt-4 pb-2 text-left text-[10px] uppercase tracking-[0.2em] text-[#9E5249] font-bold">
+                          {section.table.caption}
+                        </caption>
+                      )}
+                      <thead>
+                        <tr className="border-b border-[#D9D0C3] bg-[#EFE5D7]">
+                          {section.table.headers.map((header, hIdx) => (
+                            <th
+                              key={hIdx}
+                              scope="col"
+                              className="px-4 py-3 text-[11px] uppercase tracking-wider font-semibold text-[#141210]"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#D9D0C3]/60 text-xs md:text-sm">
+                        {section.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="bg-[#FAF6F0]/60">
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-4 py-3 align-top leading-snug ${
+                                  cIdx === 0
+                                    ? 'font-medium text-[#141210]'
+                                    : 'font-light text-[#59544E]'
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
                 {section.bullets && section.bullets.length > 0 && (
                   <ul className="mt-4 space-y-2.5 bg-[#F5EDE2] p-6 rounded-sm border border-[#D9D0C3]/70">
                     {section.bullets.map((bullet, bIdx) => (
