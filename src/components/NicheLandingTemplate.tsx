@@ -35,6 +35,9 @@ export interface NicheConceptRef {
   title: string;
   subtitle: string;
   description: string;
+  challenge?: string;
+  solution?: string;
+  deliverables?: string[];
   image: string;
   imageAlt: string;
 }
@@ -66,6 +69,7 @@ export interface NicheLandingTemplateProps {
   relatedGuides?: Array<{ label: string; to: string }>;
   conceptRef?: NicheConceptRef;
   showPackagePricingCards?: boolean;
+  visibleFaqs?: boolean;
 }
 
 const INCLUDE_ICONS = [
@@ -102,6 +106,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
   relatedGuides,
   conceptRef,
   showPackagePricingCards = false,
+  visibleFaqs = false,
 }) => {
   const seo = getSeo(path);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -301,6 +306,40 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                 <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
                   {conceptRef.description}
                 </p>
+                {(conceptRef.challenge || conceptRef.solution) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#D9D0C3]/60">
+                    {conceptRef.challenge && (
+                      <div>
+                        <span className="text-[10px] uppercase tracking-wider font-bold text-[#9E5249] block mb-1">
+                          Challenge Addressed
+                        </span>
+                        <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                          {conceptRef.challenge}
+                        </p>
+                      </div>
+                    )}
+                    {conceptRef.solution && (
+                      <div>
+                        <span className="text-[10px] uppercase tracking-wider font-bold text-[#9E5249] block mb-1">
+                          Concept Architecture
+                        </span>
+                        <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                          {conceptRef.solution}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                {conceptRef.deliverables && conceptRef.deliverables.length > 0 && (
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    {conceptRef.deliverables.map((item, dIdx) => (
+                      <li key={dIdx} className="flex items-start gap-2 text-xs text-[#141210]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9E5249] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="pt-2">
                   <Link
                     to="/our-work"
@@ -506,6 +545,22 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
 
           <div data-reveal="fade" className="space-y-4">
             {faqs.map((faq, idx) => {
+              if (visibleFaqs) {
+                return (
+                  <div
+                    key={idx}
+                    className="bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm p-6 transition-colors duration-200 hover:border-[#B89255]"
+                  >
+                    <h3 className="font-serif text-base md:text-lg text-[#141210] font-medium mb-2.5">
+                      {faq.q}
+                    </h3>
+                    <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </div>
+                );
+              }
+
               const isOpen = openFaqIndex === idx;
               const qId = `niche-faq-q-${idx}`;
               const aId = `niche-faq-a-${idx}`;

@@ -148,12 +148,12 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
   },
   {
     path: '/junk-removal-website-design',
-    title: 'Junk Removal Website Design | Aurevane Digital',
+    title: 'Website Design for Junk Removal Companies | Aurevane Digital',
     description:
-      'Custom websites for junk removal companies with photo-quote forms, truck-load pricing, and local SEO. Live in 7-10 days from $1,000. Get a free mockup.',
-    h1: 'Web Design for Junk Removal Companies That Books More Pickups',
+      'Custom websites for junk removal companies, built to turn visitors into quote requests. Fast, mobile-first, with packages from $1,000.',
+    h1: 'Website Design for Junk Removal Companies That Books More Pickups',
     intro:
-      'Custom web design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to win higher-margin cleanouts away from national franchises.',
+      'Custom web design and website design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to win higher-margin cleanouts away from national franchises.',
     links: [
       { label: 'SEO for Junk Removal Companies', to: '/junk-removal-seo' },
       { label: 'Industries Hub', to: '/industries' },
@@ -162,24 +162,24 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
       { label: 'Best Website Design for Junk Removal Companies (2026)', to: '/blog/best-website-design-for-junk-removal-companies' },
       { label: 'What Should a Junk Removal Website Include?', to: '/blog/what-should-a-junk-removal-website-include' },
       { label: 'How Much Does a Junk Removal Website Cost?', to: '/blog/how-much-does-a-junk-removal-website-cost' },
-      { label: 'Local SEO for Junk Removal Companies: 2026 Guide', to: '/blog/local-seo-for-junk-removal-companies' },
+      { label: 'Local SEO for Junk Removal Companies: Guide', to: '/blog/local-seo-for-junk-removal-companies' },
       { label: 'Packages', to: '/packages' },
       { label: 'Contact', to: '/contact' },
     ],
   },
   {
     path: '/junk-removal-seo',
-    title: 'Junk Removal SEO Services | Aurevane Digital',
+    title: 'Junk Removal SEO Services for US Companies | Aurevane Digital',
     description:
-      'Local SEO for junk removal companies: Google Business Profile, service-area pages, and review systems that drive calls. Get a free mockup.',
-    h1: 'SEO for Junk Removal Companies That Gets Your Phone Ringing',
+      'SEO built for junk removal companies: service pages, Google Business Profile setup and local rankings that help nearby customers find and book you.',
+    h1: 'Junk Removal SEO Services for US Companies',
     intro:
-      'Independent hauling operators capture their highest-margin estate cleanouts and commercial pulls when customers find them first in Google Maps. Our local SEO systems align your Google Business Profile, neighborhood pages, and review workflows so nearby homeowners call your dispatch line directly.',
+      'Independent hauling operators win their highest-margin estate cleanouts and commercial pulls when nearby customers find them in local search. Our junk removal SEO services align your service pages, Google Business Profile setup, and review workflows to support stronger local rankings so nearby customers find and book your crew directly.',
     links: [
       { label: 'Web Design for Junk Removal Companies', to: '/junk-removal-website-design' },
       { label: 'Website Redesign', to: '/website-redesign' },
       { label: 'Contractor Website Design', to: '/contractor-website-design' },
-      { label: 'Local SEO for Junk Removal Companies: 2026 Guide', to: '/blog/local-seo-for-junk-removal-companies' },
+      { label: 'Local SEO for Junk Removal Companies: Guide', to: '/blog/local-seo-for-junk-removal-companies' },
       { label: 'Best Website Design for Junk Removal Companies (2026)', to: '/blog/best-website-design-for-junk-removal-companies' },
       { label: 'What Should a Junk Removal Website Include?', to: '/blog/what-should-a-junk-removal-website-include' },
       { label: 'How Much Does a Junk Removal Website Cost?', to: '/blog/how-much-does-a-junk-removal-website-cost' },

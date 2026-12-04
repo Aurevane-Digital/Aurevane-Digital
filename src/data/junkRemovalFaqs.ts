@@ -6,20 +6,20 @@ const proPkg = SERVICE_PACKAGES.find((p) => p.id === 'professional') || SERVICE_
 
 export const JUNK_REMOVAL_FAQS: ServiceSchemaFaq[] = [
   {
-    q: 'Can customers upload photos of junk piles from their phones?',
-    a: 'Yes. Every quote form includes a mobile-friendly upload field so homeowners can attach photos from their camera roll, letting your team price cleanouts accurately before rolling a truck.',
+    q: 'How much does a junk removal website cost?',
+    a: `Essential one-time builds start at ${essentialPkg.price}, Professional multi-page builds start at ${proPkg.price}, and Enterprise & Multi-Unit sites are custom quoted—each with 100% source code ownership and no mandatory monthly retainer. For operators wanting a custom site plus ongoing monthly SEO, Growth Partner is $750 upfront plus $350/month (3-month minimum, then month-to-month).`,
   },
   {
-    q: 'How much does a junk removal website cost and how fast does it launch?',
-    a: `Our Essential package starts at ${essentialPkg.price} (${(essentialPkg.paymentType || 'One-time project fee').toLowerCase()}) and launches in ${essentialPkg.turnaround.toLowerCase()}. Professional builds start at ${proPkg.price} (${proPkg.turnaround.toLowerCase()}), and Enterprise projects are custom scoped with no mandatory monthly retainer.`,
+    q: 'How long does it take to launch a junk removal website?',
+    a: `Essential builds launch in ${essentialPkg.turnaround.toLowerCase()}, Professional websites launch in ${proPkg.turnaround.toLowerCase()}, and Enterprise & Multi-Unit platforms take 4 to 6 weeks depending on project scope. You see a free custom homepage mockup before paying any deposit.`,
   },
   {
-    q: 'Can you separate residential pickups from commercial property cleanouts?',
-    a: 'Yes. We create clear pathways for homeowners booking single-item or garage hauls alongside commercial portals highlighting COI compliance, W-9 readiness, and recurring cleanouts.',
+    q: 'What is included in a junk removal website build?',
+    a: 'Every build includes a mobile-first layout, sticky click-to-call triggers, smartphone photo-upload quote forms, visual truck-load pricing sections, residential and commercial service breakdowns, local SEO schema markup, and full domain and code ownership. Professional builds add multi-city pages, full copywriting, and an interactive scope and volume estimator.',
   },
   {
-    q: 'Will we own the website and all incoming hauling leads?',
-    a: 'Yes. You receive 100% ownership of the domain, source code, and every phone call or quote submission with zero per-lead fees or agency lock-in.',
+    q: 'Does the website include local SEO for junk removal searches?',
+    a: 'Yes. Every website includes clean H1/H2 heading structure, fast mobile load speed, Schema.org Service markup, and Google Business Profile alignment. If you want ongoing monthly local SEO, suburb expansion pages, and review workflows after launch, you can pair your build with our Growth Partner plan or dedicated junk removal SEO services.',
   },
 ];
 

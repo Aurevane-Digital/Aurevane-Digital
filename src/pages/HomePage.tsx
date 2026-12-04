@@ -381,7 +381,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                 Services We Build For
               </h2>
               <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-                Explore dedicated web design and local search solutions structured around how each US trade books estimates, dispatch calls, and seasonal projects.
+                Explore dedicated web design and local search solutions—including{' '}
+                <Link
+                  to="/junk-removal-website-design"
+                  className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+                >
+                  custom junk removal website design
+                </Link>{' '}
+                and{' '}
+                <Link
+                  to="/junk-removal-seo"
+                  className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+                >
+                  local SEO for hauling companies
+                </Link>
+                —structured around how each US trade books estimates, dispatch calls, and seasonal projects.
               </p>
             </div>
 

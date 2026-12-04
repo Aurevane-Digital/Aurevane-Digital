@@ -27,13 +27,30 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
     [s.title, s.description]
   );
 
-  const conceptBuilds = [
+  const conceptBuilds: Array<{
+    id: string;
+    num: string;
+    name: string;
+    subtitle: string;
+    desc: React.ReactNode;
+  }> = [
     {
       id: 'junk-bolt',
       num: '01',
       name: 'Junk Bolt',
       subtitle: 'Fleet Dispatch & Volume Estimator',
-      desc: 'A concept fleet dispatch platform engineered for residential junk removal and commercial hauling. The concept tackles price shopping and phone friction by integrating a visual truck bed volume calculator with territory verification, allowing property owners to self-select load sizes and lock in dispatch windows before crews depart.',
+      desc: (
+        <>
+          A concept fleet dispatch platform built around{' '}
+          <Link
+            to="/junk-removal-website-design"
+            className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+          >
+            junk removal website design
+          </Link>{' '}
+          for residential cleanouts and commercial hauling. The concept tackles price shopping and phone friction by integrating a visual truck bed volume calculator with territory verification, allowing property owners to self-select load sizes and lock in dispatch windows before crews depart.
+        </>
+      ),
     },
     {
       id: 'vision-excavation',

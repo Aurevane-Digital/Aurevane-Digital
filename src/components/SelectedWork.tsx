@@ -218,9 +218,6 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectCaseStudy })
         }
       }, 400);
     });
-        }
-      }, 150);
-    });
 
     return () => {
       isCancelled = true;

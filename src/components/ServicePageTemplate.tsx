@@ -39,6 +39,51 @@ export interface ServicePageTemplateProps {
   relatedGuides?: Array<{ label: string; to: string }>;
 }
 
+function renderRichText(text: string): React.ReactNode {
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const to = match[2];
+    if (to.startsWith('/')) {
+      parts.push(
+        <Link
+          key={`${to}-${match.index}`}
+          to={to}
+          className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+        >
+          {label}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a
+          key={`${to}-${match.index}`}
+          href={to}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+        >
+          {label}
+        </a>
+      );
+    }
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts.length > 0 ? parts : text;
+}
+
 export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
   path,
   name,
@@ -207,7 +252,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               <div className="lg:col-span-8 space-y-4">
                 {section.paragraphs.map((p, pIdx) => (
                   <p key={pIdx} className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
-                    {p}
+                    {renderRichText(p)}
                   </p>
                 ))}
 

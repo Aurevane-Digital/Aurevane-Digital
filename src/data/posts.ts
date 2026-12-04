@@ -196,12 +196,12 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'local-seo-for-junk-removal-companies',
-    title: 'Local SEO for Junk Removal: Complete 2026 Guide',
-    fullTitle: 'Local SEO for Junk Removal | Aurevane Digital',
+    title: 'Local SEO for Junk Removal Companies: Guide',
+    fullTitle: 'Local SEO for Junk Removal Companies: Guide | Aurevane Digital',
     description:
-      'Step-by-step local SEO checklist for junk removal companies: Google Business Profile, citations, reviews and service pages.',
+      'How junk removal companies show up in local search: Google Business Profile, service pages, reviews and citations, explained step by step.',
     intro:
-      'Independent hauling operators win their highest-margin garage cleanouts and estate pickups when local homeowners spot them in the Google Map Pack before national franchise call centers. Turning local search into steady dispatch calls comes down to getting your Google Business Profile, territory pages, and post-job review cadence aligned cleanly.',
+      'Independent hauling operators win their highest-margin garage cleanouts and estate pickups when local homeowners spot them in the Google Map Pack before national franchise call centers. Turning local search into steady dispatch calls comes down to getting your Google Business Profile, service pages, reviews, and citations aligned cleanly.',
     datePublished: '2026-11-10',
     dateModified: '2026-11-27',
     readingTime: '9 min read',
@@ -209,7 +209,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h2: 'What Local SEO for Junk Removal Actually Is (and Why Map Pack Visibility Matters)',
         paragraphs: [
-          'Local SEO for junk removal is the practice of organizing your Google Business Profile, website pages, business directory citations, and customer reviews so hauling crews appear when nearby homeowners or property managers search for pickup help. When someone types "junk removal near me" or "furniture hauling" with a city name, Google treats the query as urgent and hyper-local, placing the Google Maps 3-Pack directly above standard organic listings.',
+          'Local SEO for junk removal is the practice of organizing your Google Business Profile, dedicated service pages, business directory citations, and customer reviews so hauling crews appear when nearby homeowners or property managers search for pickup help. When someone types "junk removal near me" or "furniture hauling" with a city name, Google treats the query as urgent and hyper-local, placing the Google Maps 3-Pack directly above standard organic listings.',
           'Unlike national e-commerce brands competing for informational articles, hauling companies generate revenue inside a defined driving radius. Winning consistent visibility across your primary metro and surrounding suburbs ensures buyers call your dispatch line directly instead of clicking national lead-aggregator ads or franchise call centers. Pair strong search visibility with conversion-focused [web design for junk removal companies](/junk-removal-website-design) so every click turns into a booked pickup window.',
         ],
         subsections: [
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             h3: 'Connecting Map Pack Visibility to Your Owned Website',
             paragraphs: [
-              'Your Google Business Profile and your domain reinforce each other continuously. Google crawls your homepage and dedicated service pages to confirm phone numbers, counties covered, and specific items you haul. Operators pairing clean [SEO for junk removal companies](/junk-removal-seo) with fast mobile pages convert urgent map clicks into same-day or next-day truck dispatches without paying per-lead fees.',
+              'Your Google Business Profile and your domain reinforce each other continuously. Google crawls your homepage and dedicated service pages to confirm phone numbers, counties covered, and specific items you haul. Operators pairing [junk removal SEO services](/junk-removal-seo) with fast mobile pages convert urgent map clicks into same-day or next-day truck dispatches without paying per-lead fees.',
             ],
           },
         ],
@@ -427,7 +427,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'The Core Mission: Eliminating Booking Friction for Urgency-Driven Customers',
         paragraphs: [
           'Junk removal is primarily an urgency-driven home service. When a property owner searches for debris hauling, garage cleanouts, or old furniture disposal, they rarely spend days comparing lengthy brochures. Often, they are preparing for a weekend moving truck, finalizing an estate liquidation, or cleaning out a rental unit before incoming tenants arrive. Their mindset is focused on convenience, responsiveness, and clear expectations.',
-          'A successful site built with focused [web design for junk removal companies](/junk-removal-website-design) facilitates rapid action. If a mobile visitor encounters an unreadable layout, missing pricing guidance, or a generic contact form requiring three days for a callback, they tap back to the search results and phone the next hauler on Google Maps.',
+          'A successful site built with conversion-focused [website design for junk haulers](/junk-removal-website-design) facilitates rapid action. If a mobile visitor encounters an unreadable layout, missing pricing guidance, or a generic contact form requiring three days for a callback, they tap back to the search results and phone the next hauler on Google Maps.',
         ],
       },
       {
@@ -622,7 +622,7 @@ export const BLOG_POSTS: BlogPost[] = [
             proPrice +
             ' (delivered in ' +
             proTurnaround +
-            '). Professional includes a multi-page custom layout with city hubs, premium brand copywriting, on-page SEO, and conversion-focused quote workflows—or opt for Growth Partner ($1,000 setup + $600/mo, 3-month minimum billed after launch) for ongoing local SEO and review systems. Pair either build with specialized [web design for junk removal companies](/junk-removal-website-design) and [SEO for junk removal companies](/junk-removal-seo) to maximize map and organic visibility.',
+            '). Professional includes a multi-page custom layout with city hubs, premium brand copywriting, on-page SEO, and conversion-focused quote workflows—or opt for Growth Partner ($1,000 setup + $600/mo, 3-month minimum billed after launch) for ongoing local SEO and review systems. Pair either build with specialized [junk removal website design](/junk-removal-website-design) and [junk removal SEO services](/junk-removal-seo) to strengthen visibility in map and organic search.',
         ],
         bullets: [
           'Growth Partner ($1,000 setup + $600/mo): Website + monthly local SEO, GBP management, city pages, and review system',
@@ -899,11 +899,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'why-contractors-need-a-project-gallery',
     title: 'Why Contractors Need a Project Gallery',
-    fullTitle: 'Contractor Project Gallery Guide | Aurevane Digital',
+    fullTitle: 'Why Contractors Need a Project Gallery | Aurevane Digital',
     description:
-      'Discover how before-and-after project galleries help roofing, fencing, landscaping, and general contractors win bids. See work or get a quote.',
+      'A project gallery builds trust before the first call. See what a contractor gallery should include and how to organize your best work.',
     intro:
-      'Homeowners signing five-figure agreements for a new fence, paver patio, or roof replacement immediately spot generic stock photography. Showing organized before-and-after proof from your real job sites proves craftsmanship in seconds and separates serious crews from low-bid competitors.',
+      'A project gallery builds trust before the first call. Homeowners signing five-figure agreements for a new fence, paver patio, or roof replacement immediately spot generic stock photography—while organized before-and-after proof from your real job sites proves craftsmanship in seconds.',
     datePublished: '2026-11-14',
     dateModified: '2026-11-27',
     readingTime: '5 min read',
@@ -912,13 +912,13 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'Stock Photos Destroy Credibility on Five-Figure Bids',
         paragraphs: [
           'Property owners comparing multiple local quotes for a new roof, backyard paver patio, privacy fence, or mechanical room upgrade immediately recognize sterile stock photography. When a website relies on generic stock smiles and unfamiliar houses, skeptical homeowners assume the business either lacks real experience or outsources work.',
-          'An authentic project gallery showcasing real before-and-after job transformations—a core focus across our [fence company website design](/fence-company-website-design), [landscaping website design](/landscaping-website-design), and [general contractor website design](/general-contractor-website-design) platforms—proves capability visually in ways bulleted claims never can.',
+          'An authentic project gallery showcasing real before-and-after job transformations—a core focus across our [fence company website design](/fence-company-website-design), [landscaping website design](/landscaping-website-design), and [general contractor website design](/general-contractor-website-design) platforms—proves capability visually and builds confidence before a prospect even picks up the phone.',
         ],
       },
       {
-        h2: 'What Makes a Before-and-After Contractor Gallery Convert',
+        h2: 'What a Contractor Gallery Should Include and How to Organize Your Best Work',
         paragraphs: [
-          'Dumping thirty unorganized snapshots into a slow carousel does little to close bids. High-converting contractor galleries organize work by trade category and include brief technical context alongside visual contrast.',
+          'Dumping thirty unorganized snapshots into a slow carousel does little to close bids. Well-structured [contractor website design](/contractor-website-design) organizes your best work by trade category and spells out what a contractor gallery should include alongside brief technical context.',
           'Showing torn-off roof decking alongside finished standing seam panels, a leaning rotted fence next to new board-on-board cedar, or rough timber land transformed through [land clearing](/land-clearing-website-design) explains both job complexity and the value behind your estimate.',
         ],
         bullets: [
@@ -931,7 +931,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h2: 'How Optimized Project Galleries Also Support Local SEO',
         paragraphs: [
-          'Descriptive alt text, compressed modern image formatting, and project summaries mentioning specific cities and installation types provide rich local signals without sacrificing load speed. See live showcase layouts on [our work page](/our-work), check [how much a contractor website costs](/blog/how-much-does-a-contractor-website-cost), or review [packages and pricing](/packages) to include custom galleries on your next build.',
+          'Descriptive alt text, compressed modern image formatting, and project summaries mentioning specific cities and installation types provide rich local signals without sacrificing load speed. See live showcase layouts on our [contractor portfolio showcase](/our-work), check [how much a contractor website costs](/blog/how-much-does-a-contractor-website-cost), or review [packages and pricing](/packages) to include custom galleries on your next build.',
         ],
       },
     ],

@@ -56,8 +56,8 @@ const NICHE_SCHEMA_MAP: Record<
 > = {
   '/junk-removal-website-design': {
     tradeName: 'Junk Removal',
-    serviceName: 'Web Design for Junk Removal Companies',
-    serviceType: 'Web Design for Junk Removal Companies',
+    serviceName: 'Website Design for Junk Removal Companies',
+    serviceType: 'Website Design for Junk Removal Companies',
   },
   '/excavation-company-website-design': {
     tradeName: 'Excavation Contractors',
@@ -110,8 +110,8 @@ const CORE_SERVICE_SCHEMA_MAP: Record<string, { name: string; serviceType: strin
     serviceType: 'General Contractor Website Design',
   },
   '/junk-removal-seo': {
-    name: 'SEO for Junk Removal Companies',
-    serviceType: 'SEO for Junk Removal Companies',
+    name: 'Junk Removal SEO Services',
+    serviceType: 'Junk Removal SEO Services',
   },
   '/website-redesign': {
     name: 'Website Redesign',

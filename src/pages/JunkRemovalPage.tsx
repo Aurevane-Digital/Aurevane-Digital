@@ -11,13 +11,13 @@ export const JunkRemovalPage: React.FC = () => {
     <NicheLandingTemplate
       path="/junk-removal-website-design"
       tradeName="Junk Removal"
-      serviceName="Web Design for Junk Removal Companies"
-      serviceType="Web Design for Junk Removal Companies"
+      serviceName="Website Design for Junk Removal Companies"
+      serviceType="Website Design for Junk Removal Companies"
       eyebrow="Hauling & Cleanouts"
-      h1="Web Design for Junk Removal Companies That Books More Pickups"
-      intro="Custom web design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to win higher-margin cleanouts away from national franchises—live in 7-10 business days from $1,000."
+      h1="Website Design for Junk Removal Companies That Books More Pickups"
+      intro="Custom web design and website design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to turn visitors into quote requests—live in 7-10 business days from $1,000."
       ctaText="Get a Free Junk Removal Mockup"
-      problemsHeading="Problems Web Design for Junk Removal Companies Must Solve"
+      problemsHeading="Problems Junk Removal Web Design Must Solve"
       problemsIntro="When homeowners clear out a garage or property managers face a 48-hour move-out deadline, slow websites and vague pricing force them straight to franchise call centers."
       problems={[
         {
@@ -41,7 +41,7 @@ export const JunkRemovalPage: React.FC = () => {
             'Outdated DIY themes make established dump-truck fleets look amateurish compared to branded national junk removal franchises.',
         },
       ]}
-      includesHeading="What Web Design for Junk Removal Companies Includes"
+      includesHeading="What Junk Removal Website Design Includes"
       includesIntro="Engineered around truck density, fast photo quotes, and effortless mobile dispatch booking."
       includes={[
         {
@@ -89,11 +89,21 @@ export const JunkRemovalPage: React.FC = () => {
         title: 'Junk Bolt',
         subtitle: 'Fleet Dispatch & Volume Estimator',
         description:
-          'Highlighted on our /our-work portfolio, the Junk Bolt concept replaces endless bidding calls with a visual truck-bed volume guide, territory verification, and direct arrival-window booking.',
+          'Featured in our contractor portfolio showcase, the Junk Bolt concept website demonstrates how specialized web design turns commodity hauling into a structured self-service estimate and booking workflow.',
+        challenge:
+          'Hauling companies often run into price shopping and lengthy phone calls while trying to estimate debris volume before sending out a truck.',
+        solution:
+          'Built around an interactive visual truck-bed volume guide (1/4 bed, 1/2 bed, full bed) with upfront pricing context, territory route verification, and one-tap mobile calling.',
+        deliverables: [
+          'Interactive 3D/Cubic Truck Volume Calculator',
+          'Real-Time Territory Route Verification',
+          'Eco-Diversion Certificate Generation',
+          'Automated Crew Routing & SMS Confirmation',
+        ],
         image: getFrameUrl(1),
         imageAlt: 'Junk Bolt junk removal website design concept preview with truck volume estimator',
       }}
-      howItWorksHeading="How We Launch Your Hauling Site"
+      howItWorksHeading="How We Launch Your Hauling Website"
       howItWorksSteps={[
         {
           step: '01',
@@ -116,6 +126,7 @@ export const JunkRemovalPage: React.FC = () => {
       ]}
       pricingSummary={`Essential junk removal websites start at ${essentialPkg.price} (${(essentialPkg.paymentType || 'One-time project fee').toLowerCase()}) and launch in ${essentialPkg.turnaround.toLowerCase()}. Professional builds start at ${proPkg.price} (${proPkg.turnaround.toLowerCase()}) and add an interactive scope and volume estimator, multi-city local SEO pages, and complete copywriting—with no mandatory monthly retainer.`}
       showPackagePricingCards
+      visibleFaqs
       faqs={JUNK_REMOVAL_FAQS}
       relatedIndustries={[
         {
@@ -148,7 +159,7 @@ export const JunkRemovalPage: React.FC = () => {
           to: '/blog/how-much-does-a-junk-removal-website-cost',
         },
         {
-          label: 'Local SEO for Junk Removal Companies: 2026 Guide',
+          label: 'Local SEO for Junk Removal Companies: Guide',
           to: '/blog/local-seo-for-junk-removal-companies',
         },
       ]}

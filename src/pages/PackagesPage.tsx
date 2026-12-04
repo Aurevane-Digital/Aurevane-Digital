@@ -326,7 +326,16 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
-                  <span>Growth Partner ($350/month) has a 3-month minimum, then month-to-month.</span>
+                  <span>
+                    Growth Partner ($350/month) covers ongoing Google Business Profile and local search campaigns—such as our{' '}
+                    <Link
+                      to="/junk-removal-seo"
+                      className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+                    >
+                      junk removal SEO services
+                    </Link>
+                    —with a 3-month minimum, then month-to-month.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
