@@ -111,11 +111,11 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
                 <span>5 Commercial Showcases</span>
               </div>
               <div className="flex items-center gap-2">
-                <Compass className="w-3.5 h-3.5 text-[#B89255]" />
+                <Compass className="w-3.5 h-3.5 text-[#7F6029]" />
                 <span>Scroll-Controlled Interactive 3D Perspective</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#B89255]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#7F6029]" />
                 <span>100% Custom Coded</span>
               </div>
             </div>
@@ -229,7 +229,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
                         <span className="font-mono text-xs text-[#9E5249] font-bold">
                           {build.num}
                         </span>
-                        <span className="text-[10px] uppercase tracking-wider text-[#827C75] font-medium">
+                        <span className="text-[10px] uppercase tracking-wider text-[#6B655E] font-medium">
                           {build.subtitle}
                         </span>
                       </div>

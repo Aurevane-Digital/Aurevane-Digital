@@ -75,7 +75,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#59544E] font-medium">
-                      <Clock className="w-3 h-3 text-[#B89255]" />
+                      <Clock className="w-3 h-3 text-[#7F6029]" />
                       <span>Turnaround: {pkg.turnaround}</span>
                     </div>
                     <p className="text-xs text-[#59544E] mt-3 font-light leading-relaxed">
@@ -88,7 +88,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                       <li key={idx} className="flex items-start gap-2.5">
                         <CheckCircle2
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            isFeatured ? 'text-[#9E5249]' : 'text-[#B89255]'
+                            isFeatured ? 'text-[#9E5249]' : 'text-[#7F6029]'
                           }`}
                         />
                         <span className={idx === 0 && isFeatured ? 'text-[#141210] font-medium' : ''}>
@@ -104,7 +104,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                     onClick={() => onSelectPackage(pkg)}
                     className={`btn-editorial w-full inline-flex items-center justify-center py-3.5 px-4 text-[11px] font-semibold uppercase tracking-widest rounded-sm cursor-pointer ${
                       isFeatured
-                        ? 'bg-[#9E5249] text-white hover:bg-[#BA685E] shadow-xs'
+                        ? 'bg-[#9E5249] text-white hover:bg-[#A55A50] shadow-xs'
                         : 'bg-transparent border border-[#141210] text-[#141210] hover:bg-[#141210] hover:text-white'
                     }`}
                   >

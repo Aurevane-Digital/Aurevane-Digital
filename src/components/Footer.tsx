@@ -2,17 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 interface FooterProps {
-  onOpenPrivacyModal: () => void;
-  onOpenTermsModal: () => void;
+  onOpenPrivacyModal?: () => void;
+  onOpenTermsModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({
-  onOpenPrivacyModal,
-  onOpenTermsModal,
-}) => {
+export const Footer: React.FC<FooterProps> = () => {
   return (
     <footer className="w-full bg-[#F5EDE2] border-t border-[#D9D0C3]/80">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16">
+        <h2 className="sr-only">Site Footer</h2>
         <div data-reveal="fade" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
           {/* Logo & Mission Column */}
           <div className="lg:col-span-4 flex flex-col gap-4">
@@ -232,20 +230,31 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Legal & Copyright Row */}
         <div className="border-t border-[#D9D0C3]/60 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-widest text-[#59544E]">
-          <p>© 2026 Aurevane Digital. Serving Contractors Across the United States.</p>
+          <div className="text-center sm:text-left space-y-1">
+            <p>© 2026 Aurevane Digital. Serving Contractors Across the United States.</p>
+            <p className="normal-case tracking-normal text-[11px] text-[#59544E]">
+              Aurevane Digital •{' '}
+              <a
+                href="mailto:aurevanedigital@gmail.com"
+                className="hover:text-[#141210] underline underline-offset-4 transition-colors"
+              >
+                aurevanedigital@gmail.com
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
-            <button
-              onClick={onOpenPrivacyModal}
+            <Link
+              to="/privacy"
               className="hover:text-[#141210] transition-colors cursor-pointer"
             >
               Privacy Policy
-            </button>
-            <button
-              onClick={onOpenTermsModal}
+            </Link>
+            <Link
+              to="/terms"
               className="hover:text-[#141210] transition-colors cursor-pointer"
             >
-              Terms of Engagement
-            </button>
+              Terms
+            </Link>
           </div>
         </div>
       </div>

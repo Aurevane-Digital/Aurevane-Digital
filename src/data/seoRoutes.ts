@@ -449,6 +449,33 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
       { label: 'Contact', to: '/contact' },
     ],
   },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy | Aurevane Digital',
+    description:
+      'Privacy Policy and cookie consent information for Aurevane Digital, explaining form submissions, analytics consent, and data rights.',
+    h1: 'Privacy Policy',
+    intro:
+      'How Aurevane Digital collects, processes, and protects enquiry data submitted through this website, and how optional analytics consent works.',
+    links: [
+      { label: 'Terms of Engagement', to: '/terms' },
+      { label: 'Contact', to: '/contact' },
+    ],
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Engagement | Aurevane Digital',
+    description:
+      'Terms of Engagement for Aurevane Digital covering website use, project deposits, monthly plan renewals, and cancellation terms.',
+    h1: 'Terms of Engagement',
+    intro:
+      'Website terms of use, project payment schedules, recurring monthly plan cancellation terms, and legal notices for Aurevane Digital.',
+    links: [
+      { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Packages', to: '/packages' },
+      { label: 'Contact', to: '/contact' },
+    ],
+  },
 ];
 
 const blogPostRoutes: SeoRoute[] = BLOG_POSTS.map((post) => ({

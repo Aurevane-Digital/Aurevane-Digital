@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Mail, Instagram, CheckCircle2, ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { WebsiteCheckForm } from '../components/WebsiteCheckForm';
@@ -35,6 +36,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
   });
 
   const [botcheck, setBotcheck] = useState(false);
+  const [consentChecked, setConsentChecked] = useState(false);
+  const [phoneSmsConsent, setPhoneSmsConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedName, setSubmittedName] = useState('');
@@ -43,6 +46,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+
+    if (!consentChecked) {
+      setErrorMessage('Please agree to the Privacy Policy before submitting.');
+      return;
+    }
 
     if (botcheck) {
       return;
@@ -64,6 +72,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
           phone: formState.phone,
           business: formState.business,
           message: formState.message,
+          privacy_policy_consent: consentChecked ? 'Yes' : 'No',
+          phone_sms_consent: phoneSmsConsent ? 'Yes' : 'No',
           subject: 'New website enquiry',
           from_name: 'Aurevane Digital',
           botcheck: '',
@@ -71,7 +81,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
       });
 
       const data = await res.json();
-      console.log(data);
 
       if (data.success === true) {
         setSubmittedName(formState.name);
@@ -83,6 +92,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
           message: '',
         });
         setBotcheck(false);
+        setConsentChecked(false);
+        setPhoneSmsConsent(false);
         setSubmitted(true);
       } else {
         setErrorMessage(data.message || 'Unable to send inquiry. Please try again.');
@@ -145,11 +156,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
 
               <div className="space-y-6 pt-6 border-t border-[#D9D0C3]/60">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-[#F5EDE2] rounded-sm text-[#B89255] border border-[#D9D0C3]">
+                  <div className="p-3 bg-[#F5EDE2] rounded-sm text-[#7F6029] border border-[#D9D0C3]">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#827C75] block font-semibold">
+                    <span className="text-[10px] uppercase tracking-wider text-[#6B655E] block font-semibold">
                       Direct Email
                     </span>
                     <a
@@ -163,11 +174,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-[#F5EDE2] rounded-sm text-[#B89255] border border-[#D9D0C3]">
+                  <div className="p-3 bg-[#F5EDE2] rounded-sm text-[#7F6029] border border-[#D9D0C3]">
                     <Instagram className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#827C75] block font-semibold">
+                    <span className="text-[10px] uppercase tracking-wider text-[#6B655E] block font-semibold">
                       Social &amp; Editorial Archive
                     </span>
                     <a
@@ -244,7 +255,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                     name="botcheck"
                     checked={botcheck}
                     onChange={(e) => setBotcheck(e.target.checked)}
-                    style={{ display: 'none' }}
+                    className="sr-only"
                     tabIndex={-1}
                     aria-hidden="true"
                   />
@@ -278,7 +289,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                         placeholder="First &amp; Last Name"
-                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                       />
                     </div>
 
@@ -295,7 +306,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                         placeholder="email@company.com"
-                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                       />
                     </div>
                   </div>
@@ -313,7 +324,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                         value={formState.phone}
                         onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                         placeholder="(555) 123-4567"
-                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                       />
                     </div>
 
@@ -330,7 +341,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                         value={formState.business}
                         onChange={(e) => setFormState({ ...formState, business: e.target.value })}
                         placeholder="e.g. Apex Electrical Contracting"
-                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                        className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                       />
                     </div>
                   </div>
@@ -347,8 +358,52 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                       placeholder="Describe your current site, business goals, and what transformation you want to achieve..."
-                      className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                      className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                     />
+                  </div>
+
+                  <div className="space-y-3 pt-1">
+                    <div className="flex items-start gap-2.5">
+                      <input
+                        id="direct-contact-consent"
+                        name="consent"
+                        type="checkbox"
+                        required
+                        checked={consentChecked}
+                        onChange={(e) => setConsentChecked(e.target.checked)}
+                        className="mt-1 h-4 w-4 shrink-0 rounded-xs border-[#D9D0C3] accent-[#9E5249] cursor-pointer"
+                      />
+                      <label
+                        htmlFor="direct-contact-consent"
+                        className="text-xs text-[#59544E] font-light leading-relaxed cursor-pointer"
+                      >
+                        I agree to the{' '}
+                        <Link
+                          to="/privacy"
+                          className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                        >
+                          Privacy Policy
+                        </Link>
+                        . *
+                      </label>
+                    </div>
+
+                    <div className="flex items-start gap-2.5">
+                      <input
+                        id="direct-contact-phone-consent"
+                        name="phoneSmsConsent"
+                        type="checkbox"
+                        checked={phoneSmsConsent}
+                        onChange={(e) => setPhoneSmsConsent(e.target.checked)}
+                        className="mt-1 h-4 w-4 shrink-0 rounded-xs border-[#D9D0C3] accent-[#9E5249] cursor-pointer"
+                      />
+                      <label
+                        htmlFor="direct-contact-phone-consent"
+                        className="text-xs text-[#59544E] font-light leading-relaxed cursor-pointer"
+                      >
+                        I agree Aurevane Digital may contact me about my enquiry by phone or text.
+                      </label>
+                    </div>
                   </div>
 
                   <button
@@ -368,6 +423,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onAuditGenerated }) =>
                       </>
                     )}
                   </button>
+
+                  <p className="text-[11px] text-[#59544E] font-light leading-relaxed text-center">
+                    By submitting, you agree to our{' '}
+                    <Link
+                      to="/privacy"
+                      className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                    >
+                      Privacy Policy
+                    </Link>
+                    . Phone or text follow-up only occurs if you opt in above.
+                  </p>
                   </motion.form>
                 )}
               </AnimatePresence>

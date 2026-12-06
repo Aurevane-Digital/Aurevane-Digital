@@ -62,7 +62,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
               Case Study {caseStudy.number}
             </span>
-            <span className="text-[#827C75]">•</span>
+            <span className="text-[#6B655E]">•</span>
             <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-xs bg-[#FAF6F0] text-[#9E5249] border border-[#D9D0C3]">
               Concept Project
             </span>
@@ -136,7 +136,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </div>
 
               <div className="p-4 bg-[#F5EDE2]/60 border border-[#D9D0C3] rounded-sm">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#B89255] block mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#7F6029] block mb-1">
                   Aurevane Solution
                 </span>
                 <p className="text-[#59544E]">{caseStudy.transformationDetails.solution}</p>

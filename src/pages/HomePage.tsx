@@ -78,8 +78,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
         onExploreWork={() => navigate('/our-work')}
         onRequestAudit={() => {
           const el = document.getElementById('website-check');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-          else navigate('/contact#website-check');
+          if (el) {
+            const prefersReduced =
+              typeof window !== 'undefined' &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+          } else {
+            navigate('/contact#website-check');
+          }
         }}
       />
 
@@ -429,7 +435,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                   <span className="text-xs font-medium text-[#141210] group-hover:text-[#9E5249] transition-colors">
                     {service.label}
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#827C75] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#6B655E] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-all shrink-0" />
                 </Link>
               ))}
             </div>
@@ -534,7 +540,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
           >
             {/* Card 1 */}
             <div data-reveal-item className="card-editorial p-8 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249]/60 hover:shadow-md">
-              <Compass className="w-6 h-6 text-[#B89255] mb-4" />
+              <Compass className="w-6 h-6 text-[#7F6029] mb-4" />
               <h3 className="font-serif text-xl text-[#141210] mb-2">Bespoke Trade Positioning</h3>
               <p className="text-xs md:text-sm text-[#59544E] leading-relaxed font-light">
                 Escape interchangeable contractor templates. We position your firm as the regional authority, commanding premium rates from discerning homeowners and commercial buyers.
@@ -543,7 +549,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
 
             {/* Card 2 */}
             <div data-reveal-item className="card-editorial p-8 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249]/60 hover:shadow-md">
-              <Zap className="w-6 h-6 text-[#B89255] mb-4" />
+              <Zap className="w-6 h-6 text-[#7F6029] mb-4" />
               <h3 className="font-serif text-xl text-[#141210] mb-2">Interactive Intake Funnels</h3>
               <p className="text-xs md:text-sm text-[#59544E] leading-relaxed font-light">
                 Custom visual price calculators, volume estimators, and multi-step dispatch intakes that prompt qualified prospects to call and book without hesitation.
@@ -552,7 +558,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
 
             {/* Card 3 */}
             <div data-reveal-item className="card-editorial p-8 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249]/60 hover:shadow-md">
-              <Layers className="w-6 h-6 text-[#B89255] mb-4" />
+              <Layers className="w-6 h-6 text-[#7F6029] mb-4" />
               <h3 className="font-serif text-xl text-[#141210] mb-2">County Geo SEO Architecture</h3>
               <p className="text-xs md:text-sm text-[#59544E] leading-relaxed font-light">
                 Structured localized hub pages engineered to capture high-intent searches in affluent adjacent suburbs and target commercial postal codes.
@@ -610,7 +616,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                   <h3 className="font-serif text-lg text-[#141210] group-hover:text-[#9E5249] transition-colors leading-tight mb-1">
                     {proj.title}
                   </h3>
-                  <span className="text-[10px] uppercase tracking-wider text-[#827C75] block mb-3">
+                  <span className="text-[10px] uppercase tracking-wider text-[#6B655E] block mb-3">
                     {proj.trade}
                   </span>
                   <p className="text-xs text-[#59544E] font-light leading-relaxed">
@@ -688,8 +694,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                     {step.desc}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#D9D0C3]/50 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#827C75]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B89255]" />
+                <div className="mt-6 pt-4 border-t border-[#D9D0C3]/50 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#6B655E]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#7F6029]" />
                   <span>Defined Deliverable</span>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { X, ArrowRight, Loader2 } from 'lucide-react';
 import { ServicePackage } from '../types';
@@ -155,7 +156,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
               Engagement Intake
             </span>
-            <span className="text-[#827C75]">•</span>
+            <span className="text-[#6B655E]">•</span>
             <h2 id="booking-modal-title" className="text-xs font-semibold text-[#141210]">Reserve Studio Capacity</h2>
           </div>
           <button
@@ -394,6 +395,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </>
             )}
           </button>
+          <p className="text-[11px] text-[#59544E] font-light text-center">
+            By submitting, you agree to our{' '}
+            <Link
+              to="/privacy"
+              onClick={onClose}
+              className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </form>
       </motion.div>
     </motion.div>

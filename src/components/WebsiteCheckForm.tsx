@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ShieldCheck, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { AuditFormState, AuditReportData } from '../types';
@@ -206,7 +207,7 @@ export const WebsiteCheckForm: React.FC<WebsiteCheckFormProps> = ({ onAuditGener
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Marcus Vance"
-                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                 />
               </div>
 
@@ -223,7 +224,7 @@ export const WebsiteCheckForm: React.FC<WebsiteCheckFormProps> = ({ onAuditGener
                   value={formData.businessName}
                   onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                   placeholder="e.g. Vance Builders LLC"
-                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                 />
               </div>
             </div>
@@ -242,7 +243,7 @@ export const WebsiteCheckForm: React.FC<WebsiteCheckFormProps> = ({ onAuditGener
                   value={formData.websiteUrl}
                   onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })}
                   placeholder="https://yourwebsite.com"
-                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                 />
               </div>
 
@@ -259,7 +260,7 @@ export const WebsiteCheckForm: React.FC<WebsiteCheckFormProps> = ({ onAuditGener
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="marcus@vancebuilders.com"
-                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                  className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                 />
               </div>
             </div>
@@ -316,7 +317,7 @@ export const WebsiteCheckForm: React.FC<WebsiteCheckFormProps> = ({ onAuditGener
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 placeholder="Tell us about your conversion rates, lead quality, or specific issues you are facing..."
-                className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
               />
             </div>
 
@@ -342,6 +343,16 @@ export const WebsiteCheckForm: React.FC<WebsiteCheckFormProps> = ({ onAuditGener
               </MagneticWrap>
               <p className="text-[10px] text-[#59544E] tracking-wider uppercase mt-3">
                 Strictly confidential • 24 to 48 hr manual turnaround • Instant preliminary preview
+              </p>
+              <p className="text-[11px] text-[#59544E] font-light mt-1.5">
+                By submitting, you agree to our{' '}
+                <Link
+                  to="/privacy"
+                  className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                >
+                  Privacy Policy
+                </Link>
+                .
               </p>
             </div>
             </motion.form>

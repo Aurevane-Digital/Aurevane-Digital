@@ -141,7 +141,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
 
                       {tier.delivery && (
                         <div className="flex items-center gap-1.5 mt-2.5 text-[11px] text-[#59544E] font-medium">
-                          <Clock className="w-3.5 h-3.5 text-[#B89255] shrink-0" />
+                          <Clock className="w-3.5 h-3.5 text-[#7F6029] shrink-0" />
                           <span>Delivery: {tier.delivery}</span>
                         </div>
                       )}
@@ -152,7 +152,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                         <li key={idx} className="flex items-start gap-2.5">
                           <CheckCircle2
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              isFeatured ? 'text-[#9E5249]' : 'text-[#B89255]'
+                              isFeatured ? 'text-[#9E5249]' : 'text-[#7F6029]'
                             }`}
                           />
                           <span
@@ -172,13 +172,34 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                       to={tier.ctaTo}
                       className={`btn-editorial w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-[11px] font-semibold uppercase tracking-widest rounded-sm group ${
                         isFeatured
-                          ? 'bg-[#9E5249] text-white hover:bg-[#BA685E] shadow-xs'
+                          ? 'bg-[#9E5249] text-white hover:bg-[#A55A50] shadow-xs'
                           : 'bg-[#141210] text-[#FAF6F0] hover:bg-[#34302D]'
                       }`}
                     >
                       <span>{tier.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
                     </Link>
+
+                    <p className="mt-3 text-[11px] text-[#59544E] font-light leading-relaxed">
+                      {tier.id === 'growth-partner' ? (
+                        <>
+                          $750 upfront setup (50% deposit to begin, 50% before launch) + $350/month billed monthly after launch. You can cancel anytime by emailing{' '}
+                          <a
+                            href="mailto:aurevanedigital@gmail.com"
+                            className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                          >
+                            aurevanedigital@gmail.com
+                          </a>{' '}
+                          at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect.
+                        </>
+                      ) : tier.id === 'professional' ? (
+                        'From $1,500 one-time. Payment terms: 50% deposit to begin, 50% before launch.'
+                      ) : tier.id === 'essential' ? (
+                        'From $1,000 one-time. Payment terms: 50% deposit to begin, 50% before launch.'
+                      ) : (
+                        'Custom one-time quote. Payment terms: 50% deposit to begin, 50% before launch.'
+                      )}
+                    </p>
                   </div>
                 </div>
               );
@@ -234,6 +255,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
               ))}
             </div>
 
+            <p className="mt-4 text-[11px] text-[#59544E] font-light leading-relaxed">
+              Add-ons are one-time additions following our 50% deposit, 50% before launch schedule. Any optional monthly maintenance or SEO plan renews monthly until cancelled by emailing{' '}
+              <a
+                href="mailto:aurevanedigital@gmail.com"
+                className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+              >
+                aurevanedigital@gmail.com
+              </a>
+              .
+            </p>
+
             {/* WEBSITE CARE PLAN CARD UNDER ADD-ONS */}
             <div
               data-reveal="fade"
@@ -253,6 +285,16 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 </div>
                 <p className="text-xs md:text-sm text-[#59544E] font-light">
                   Includes {WEBSITE_CARE_PLAN_CARD.includes}.
+                </p>
+                <p className="text-[11px] text-[#59544E] font-light leading-relaxed">
+                  $150/month billed monthly; renews monthly until cancelled. You can cancel anytime by emailing{' '}
+                  <a
+                    href="mailto:aurevanedigital@gmail.com"
+                    className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                  >
+                    aurevanedigital@gmail.com
+                  </a>{' '}
+                  at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect.
                 </p>
               </div>
               <Link
@@ -295,15 +337,15 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
               </div>
               <ul className="space-y-2.5 text-xs md:text-sm text-[#59544E] font-light">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                   <span>50% deposit to begin, 50% before launch. No hidden fees.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                   <span>Applies to Essential, Professional, Enterprise, and Growth Partner upfront fees.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                   <span>Final scope and deliverables confirmed in writing before work starts.</span>
                 </li>
               </ul>
@@ -321,11 +363,11 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
               </div>
               <ul className="space-y-2.5 text-xs md:text-sm text-[#59544E] font-light">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                   <span>Monthly plan billed after launch.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                   <span>
                     Growth Partner ($350/month) covers ongoing Google Business Profile and local search campaigns—such as our{' '}
                     <Link
@@ -338,14 +380,32 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                   <span>
-                    Optional Website Care Plan ($150/month) covers hosting, updates, small edits, and uptime monitoring.
+                    Optional Website Care Plan ($150/month) covers hosting, updates, small edits, and uptime monitoring, renewing monthly until cancelled by emailing{' '}
+                    <a
+                      href="mailto:aurevanedigital@gmail.com"
+                      className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                    >
+                      aurevanedigital@gmail.com
+                    </a>
+                    .
                   </span>
                 </li>
               </ul>
             </div>
           </div>
+
+          <p className="mt-6 text-xs text-[#59544E] font-light leading-relaxed">
+            Payment &amp; Guarantee Notice: One-time builds require 50% deposit to begin and 50% before launch. Monthly plans ($350/month Growth Partner after a 3-month minimum, and $150/month Website Care Plan) are billed monthly and renew automatically until cancelled. You can cancel anytime by emailing{' '}
+            <a
+              href="mailto:aurevanedigital@gmail.com"
+              className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+            >
+              aurevanedigital@gmail.com
+            </a>{' '}
+            at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect. We do not guarantee specific Google rankings or a set volume of leads. A booked enquiry is a genuine request from a real potential customer of your business, received through your website contact form, phone call, or booking tool, asking for a quote, estimate, or appointment. Spam, duplicates, test submissions, and enquiries from your own staff, family, or competitors do not count.
+          </p>
         </div>
       </section>
 
@@ -477,7 +537,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             <MagneticWrap className="w-full sm:w-auto">
               <Link
                 to="/contact"
-                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-[#9E5249] text-white hover:bg-[#BA685E] text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
+                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-[#9E5249] text-white hover:bg-[#A55A50] text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
               >
                 Start Growing
               </Link>

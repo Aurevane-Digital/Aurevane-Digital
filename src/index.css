@@ -12,11 +12,11 @@
   --color-primary: #141210;
   --color-on-primary: #FFFFFF;
   --color-secondary: #9E5249;
-  --color-secondary-light: #BA685E;
+  --color-secondary-light: #A55A50;
   --color-tertiary: #B89255;
   --color-on-surface: #1A1715;
   --color-on-surface-variant: #59544E;
-  --color-outline: #827C75;
+  --color-outline: #6B655E;
   --color-outline-variant: #D9D0C3;
 }
 
@@ -24,6 +24,16 @@ body {
   background-color: #FAF6F0;
   color: #1A1715;
   font-family: var(--font-sans);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #9E5249;
+  outline-offset: 2px;
 }
 
 /* Custom smooth scrollbar */

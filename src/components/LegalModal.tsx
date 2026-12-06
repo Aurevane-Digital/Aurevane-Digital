@@ -55,7 +55,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
             {type === 'privacy' ? (
               <Shield className="w-4 h-4 text-[#9E5249]" />
             ) : (
-              <FileText className="w-4 h-4 text-[#B89255]" />
+              <FileText className="w-4 h-4 text-[#7F6029]" />
             )}
             <h2 id="legal-modal-title" className="text-xs uppercase tracking-widest font-bold text-[#141210]">
               {type === 'privacy' ? 'Privacy & Data Governance' : 'Terms of Engagement'}

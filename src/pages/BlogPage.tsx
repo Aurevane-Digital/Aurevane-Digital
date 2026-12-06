@@ -81,14 +81,14 @@ export const BlogPage: React.FC = () => {
               >
                 <div>
                   {/* Meta Tags */}
-                  <div className="flex items-center gap-4 text-[10px] uppercase tracking-wider text-[#827C75] mb-4">
+                  <div className="flex items-center gap-4 text-[10px] uppercase tracking-wider text-[#6B655E] mb-4">
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#B89255]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#7F6029]" />
                       <span>{post.dateModified || post.datePublished}</span>
                     </span>
                     <span className="w-1 h-1 rounded-full bg-[#D9D0C3]" />
                     <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#B89255]" />
+                      <Clock className="w-3.5 h-3.5 text-[#7F6029]" />
                       <span>{post.readingTime}</span>
                     </span>
                   </div>
@@ -115,7 +115,7 @@ export const BlogPage: React.FC = () => {
                     <span>Read {post.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
                   </Link>
-                  <BookOpen className="w-4 h-4 text-[#827C75]/60 shrink-0 ml-2" />
+                  <BookOpen className="w-4 h-4 text-[#6B655E] shrink-0 ml-2" />
                 </div>
               </article>
             ))}

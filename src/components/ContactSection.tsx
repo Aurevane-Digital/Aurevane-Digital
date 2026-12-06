@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Mail, Instagram, CheckCircle2, ArrowRight, Loader2 } from 'lucide-react';
 import { submitToWeb3Forms } from '../services/formService';
@@ -63,7 +64,7 @@ export const ContactSection: React.FC = () => {
 
             <div className="space-y-4 pt-6 border-t border-[#D9D0C3]/60">
               <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-[#B89255]" />
+                <Mail className="w-5 h-5 text-[#7F6029]" />
                 <a
                   className="text-sm font-medium text-[#141210] hover:text-[#9E5249] transition-colors"
                   href="mailto:aurevanedigital@gmail.com"
@@ -73,7 +74,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3">
-                <Instagram className="w-5 h-5 text-[#B89255]" />
+                <Instagram className="w-5 h-5 text-[#7F6029]" />
                 <a
                   href="https://www.instagram.com/aurevanedigital/"
                   target="_blank"
@@ -155,7 +156,7 @@ export const ContactSection: React.FC = () => {
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="First &amp; Last Name"
-                      className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                      className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                     />
                   </div>
 
@@ -172,7 +173,7 @@ export const ContactSection: React.FC = () => {
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="email@company.com"
-                      className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                      className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                     />
                   </div>
                 </div>
@@ -190,7 +191,7 @@ export const ContactSection: React.FC = () => {
                     value={formState.business}
                     onChange={(e) => setFormState({ ...formState, business: e.target.value })}
                     placeholder="e.g. Apex Electrical Contracting"
-                    className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                    className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                   />
                 </div>
 
@@ -206,7 +207,7 @@ export const ContactSection: React.FC = () => {
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Describe your current site, business goals, and what transformation you want to achieve..."
-                    className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#59544E]/50 focus:outline-none focus:border-[#141210]"
+                    className="w-full px-4 py-2.5 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm text-sm text-[#141210] placeholder:text-[#706A63] focus:outline-none focus:border-[#141210]"
                   />
                 </div>
 
@@ -227,6 +228,16 @@ export const ContactSection: React.FC = () => {
                     </>
                   )}
                 </button>
+                <p className="text-[11px] text-[#59544E] font-light text-center">
+                  By submitting, you agree to our{' '}
+                  <Link
+                    to="/privacy"
+                    className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
                 </motion.form>
               )}
             </AnimatePresence>

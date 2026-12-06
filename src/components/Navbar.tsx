@@ -177,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuditModal }) => {
               >
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-colors duration-200 ${
-                    servicesOpen ? 'text-[#9E5249]' : 'text-[#827C75]'
+                    servicesOpen ? 'text-[#9E5249]' : 'text-[#6B655E]'
                   }`}
                   aria-hidden="true"
                 />
@@ -364,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuditModal }) => {
                     >
                       <ChevronDown
                         className={`w-4 h-4 ${
-                          mobileServicesOpen ? 'text-[#9E5249]' : 'text-[#827C75]'
+                          mobileServicesOpen ? 'text-[#9E5249]' : 'text-[#6B655E]'
                         }`}
                         aria-hidden="true"
                       />

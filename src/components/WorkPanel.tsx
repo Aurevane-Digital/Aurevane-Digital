@@ -42,7 +42,7 @@ export const WorkPanel: React.FC<WorkPanelProps> = ({
   if (isStatic) {
     return (
       <article className="w-full py-8 border-b border-[#D9D0C3]/60 last:border-b-0 flex flex-col items-start text-left">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B08A5B] tabular-nums mb-2">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7F6029] tabular-nums mb-2">
           {site.counter}
         </span>
 
@@ -62,7 +62,7 @@ export const WorkPanel: React.FC<WorkPanelProps> = ({
           href={site.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#1D1A17] text-[#FFF8F1] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E2924] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08A5B]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#1D1A17] text-[#FFF8F1] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E2924] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7F6029]"
         >
           <span>Visit Site</span>
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -92,7 +92,7 @@ export const WorkPanel: React.FC<WorkPanelProps> = ({
         }}
         aria-hidden="true"
       >
-        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B08A5B] tabular-nums mb-2 md:mb-2.5">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7F6029] tabular-nums mb-2 md:mb-2.5">
           {site.counter}
         </span>
 
@@ -112,7 +112,7 @@ export const WorkPanel: React.FC<WorkPanelProps> = ({
           href={site.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#1D1A17] text-[#FFF8F1] px-6 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E2924] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08A5B]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#1D1A17] text-[#FFF8F1] px-6 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E2924] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7F6029]"
         >
           <span>Visit Site</span>
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

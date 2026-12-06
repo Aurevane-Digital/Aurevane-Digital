@@ -182,7 +182,7 @@ export const AboutPage: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-[#9E5249]">
                         PILLAR {pillar.num}
                       </span>
-                      <Icon className="w-5 h-5 text-[#B89255]" />
+                      <Icon className="w-5 h-5 text-[#7F6029]" />
                     </div>
                     <h3 className="font-serif text-xl text-[#141210] mb-3">
                       {pillar.title}

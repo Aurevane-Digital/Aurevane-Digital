@@ -133,7 +133,7 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
                       className={`text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-xs ${
                         metric.status === 'critical'
                           ? 'bg-[#ffdad6] text-[#ba1a1a]'
-                          : 'bg-[#ffeed9] text-[#a27e43]'
+                          : 'bg-[#ffeed9] text-[#6F5528]'
                       }`}
                     >
                       {metric.title}
@@ -166,7 +166,7 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
                 onClose();
                 onBookCure();
               }}
-              className="btn-editorial px-6 py-2.5 bg-[#9E5249] text-white text-[11px] font-semibold uppercase tracking-widest rounded-sm hover:bg-[#BA685E] cursor-pointer flex items-center gap-2 group"
+              className="btn-editorial px-6 py-2.5 bg-[#9E5249] text-white text-[11px] font-semibold uppercase tracking-widest rounded-sm hover:bg-[#A55A50] cursor-pointer flex items-center gap-2 group"
             >
               <span>Schedule Fix Consultation</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />

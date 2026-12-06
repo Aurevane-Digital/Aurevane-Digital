@@ -101,7 +101,7 @@ export const IndustriesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#827C75] mb-6"
+            className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#6B655E] mb-6"
           >
             <Link to="/" className="hover:text-[#141210] transition-colors">
               Home
@@ -180,7 +180,7 @@ export const IndustriesPage: React.FC = () => {
                     <span className="font-mono text-xs text-[#9E5249] font-bold">
                       {item.number}
                     </span>
-                    <span className="text-[10px] uppercase tracking-wider text-[#827C75] font-medium">
+                    <span className="text-[10px] uppercase tracking-wider text-[#6B655E] font-medium">
                       {item.tagline}
                     </span>
                   </div>
@@ -213,7 +213,7 @@ export const IndustriesPage: React.FC = () => {
                   <span className="text-xs md:text-sm font-medium text-[#141210] group-hover:text-[#9E5249] transition-colors">
                     {platform.label}
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#827C75] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-transform shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#6B655E] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-transform shrink-0" />
                 </Link>
               ))}
             </div>

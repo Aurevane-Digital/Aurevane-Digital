@@ -172,7 +172,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
         <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#827C75] mb-6"
+            className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#6B655E] mb-6"
           >
             <Link to="/" className="hover:text-[#141210] transition-colors">
               Home
@@ -735,7 +735,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                       >
                         <ChevronDown
                           className={`w-4 h-4 transition-colors duration-200 ${
-                            isOpen ? 'text-[#9E5249]' : 'text-[#827C75]'
+                            isOpen ? 'text-[#9E5249]' : 'text-[#6B655E]'
                           }`}
                         />
                       </motion.span>
@@ -854,7 +854,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                     <span className="text-xs md:text-sm font-medium text-[#141210] group-hover:text-[#9E5249] transition-colors">
                       {guide.label}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#827C75] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-all shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#6B655E] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-all shrink-0" />
                   </Link>
                 ))}
               </div>

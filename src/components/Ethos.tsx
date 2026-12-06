@@ -45,7 +45,7 @@ export const Ethos: React.FC = () => {
                 <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
                   Pillar 01
                 </span>
-                <Compass className="w-5 h-5 text-[#B89255]" />
+                <Compass className="w-5 h-5 text-[#7F6029]" />
               </div>
               <h3 className="font-serif text-xl text-[#141210] mb-1.5">
                 Strategic Trade Positioning
@@ -61,7 +61,7 @@ export const Ethos: React.FC = () => {
                 <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
                   Pillar 02
                 </span>
-                <Sparkles className="w-5 h-5 text-[#B89255]" />
+                <Sparkles className="w-5 h-5 text-[#7F6029]" />
               </div>
               <h3 className="font-serif text-xl text-[#141210] mb-1.5">
                 Quiet Editorial Aesthetics
@@ -77,7 +77,7 @@ export const Ethos: React.FC = () => {
                 <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
                   Pillar 03
                 </span>
-                <Zap className="w-5 h-5 text-[#B89255]" />
+                <Zap className="w-5 h-5 text-[#7F6029]" />
               </div>
               <h3 className="font-serif text-xl text-[#141210] mb-1.5">
                 Frictionless Conversion Funnels
@@ -94,7 +94,7 @@ export const Ethos: React.FC = () => {
                   <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
                     Pillar 04
                   </span>
-                  <Gauge className="w-5 h-5 text-[#B89255]" />
+                  <Gauge className="w-5 h-5 text-[#7F6029]" />
                 </div>
                 <h3 className="font-serif text-lg text-[#141210] mb-1.5">
                   Fast by Design
@@ -109,7 +109,7 @@ export const Ethos: React.FC = () => {
                   <span className="text-[10px] tracking-widest uppercase font-bold text-[#9E5249]">
                     Pillar 05
                   </span>
-                  <Building2 className="w-5 h-5 text-[#B89255]" />
+                  <Building2 className="w-5 h-5 text-[#7F6029]" />
                 </div>
                 <h3 className="font-serif text-lg text-[#141210] mb-1.5">
                   High-Ticket Contractor Focus

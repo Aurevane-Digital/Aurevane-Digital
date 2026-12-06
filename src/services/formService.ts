@@ -42,7 +42,6 @@ export async function submitToWeb3Forms(
     });
 
     const data = await response.json();
-    console.log(data);
     return {
       success: data.success === true,
       message: data.message || (data.success ? 'Form submitted successfully' : 'Submission failed'),

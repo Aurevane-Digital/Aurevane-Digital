@@ -62,7 +62,7 @@ export const NotFoundPage: React.FC = () => {
               className="card-editorial p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
-                <Home className="w-5 h-5 text-[#B89255] mb-3" />
+                <Home className="w-5 h-5 text-[#7F6029] mb-3" />
                 <h3 className="font-serif text-lg text-[#141210] group-hover:text-[#9E5249] transition-colors mb-1">
                   Home
                 </h3>
@@ -83,7 +83,7 @@ export const NotFoundPage: React.FC = () => {
               className="card-editorial p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
-                <Compass className="w-5 h-5 text-[#B89255] mb-3" />
+                <Compass className="w-5 h-5 text-[#7F6029] mb-3" />
                 <h3 className="font-serif text-lg text-[#141210] group-hover:text-[#9E5249] transition-colors mb-1">
                   Our Work
                 </h3>
@@ -104,7 +104,7 @@ export const NotFoundPage: React.FC = () => {
               className="card-editorial p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
-                <Package className="w-5 h-5 text-[#B89255] mb-3" />
+                <Package className="w-5 h-5 text-[#7F6029] mb-3" />
                 <h3 className="font-serif text-lg text-[#141210] group-hover:text-[#9E5249] transition-colors mb-1">
                   Packages
                 </h3>
@@ -125,7 +125,7 @@ export const NotFoundPage: React.FC = () => {
               className="card-editorial p-6 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-md group flex flex-col justify-between"
             >
               <div>
-                <Mail className="w-5 h-5 text-[#B89255] mb-3" />
+                <Mail className="w-5 h-5 text-[#7F6029] mb-3" />
                 <h3 className="font-serif text-lg text-[#141210] group-hover:text-[#9E5249] transition-colors mb-1">
                   Contact
                 </h3>

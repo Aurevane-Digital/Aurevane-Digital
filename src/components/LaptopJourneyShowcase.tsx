@@ -42,7 +42,7 @@ export const PROJECTS: JourneyProject[] = [
     stack: 'React · TypeScript · GSAP ScrollTrigger',
     screenshot: excavationScreenshot,
     liveUrl: '/excavation-company-website-design',
-    accent: '#B89255',
+    accent: '#7F6029',
   },
   {
     id: 'apex-roofing',
@@ -816,7 +816,7 @@ export const LaptopJourneyShowcase: React.FC = () => {
                         </span>
                       ))}
                     </div>
-                    <p className="text-xs font-mono text-[#827C75] pt-1">{project.stack}</p>
+                    <p className="text-xs font-mono text-[#6B655E] pt-1">{project.stack}</p>
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <LiveSiteButton project={project} />
                       <Link
@@ -1045,7 +1045,7 @@ export const LaptopJourneyShowcase: React.FC = () => {
                   ))}
                 </div>
 
-                <p data-panel-line className="text-xs font-mono text-[#827C75] pt-0.5">
+                <p data-panel-line className="text-xs font-mono text-[#6B655E] pt-0.5">
                   {project.stack}
                 </p>
 
@@ -1117,7 +1117,7 @@ export const LaptopJourneyShowcase: React.FC = () => {
                     ))}
                   </div>
 
-                  <p data-panel-line className="text-[11px] font-mono text-[#827C75]">
+                  <p data-panel-line className="text-[11px] font-mono text-[#6B655E]">
                     {project.stack}
                   </p>
 

@@ -102,7 +102,7 @@ export const PostPage: React.FC = () => {
           <div data-reveal="heading" className="max-w-4xl mx-auto">
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center flex-wrap gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#827C75]">
+              <ol className="flex items-center flex-wrap gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#6B655E]">
                 <li>
                   <Link to="/" className="hover:text-[#141210] transition-colors">
                     Home
@@ -126,9 +126,9 @@ export const PostPage: React.FC = () => {
             </nav>
 
             {/* Meta Pill */}
-            <div className="flex items-center flex-wrap gap-4 text-[11px] uppercase tracking-wider text-[#827C75] mb-4">
+            <div className="flex items-center flex-wrap gap-4 text-[11px] uppercase tracking-wider text-[#6B655E] mb-4">
               <span className="flex items-center gap-1.5 font-medium">
-                <Calendar className="w-3.5 h-3.5 text-[#B89255]" />
+                <Calendar className="w-3.5 h-3.5 text-[#7F6029]" />
                 <time dateTime={post.datePublished}>{post.datePublished}</time>
               </span>
               {post.dateModified && post.dateModified !== post.datePublished && (
@@ -141,7 +141,7 @@ export const PostPage: React.FC = () => {
               )}
               <span className="w-1 h-1 rounded-full bg-[#D9D0C3]" />
               <span className="flex items-center gap-1.5 font-medium">
-                <Clock className="w-3.5 h-3.5 text-[#B89255]" />
+                <Clock className="w-3.5 h-3.5 text-[#7F6029]" />
                 <span>{post.readingTime}</span>
               </span>
             </div>
@@ -199,7 +199,7 @@ export const PostPage: React.FC = () => {
                                 key={sbIdx}
                                 className="flex items-start gap-2.5 text-xs md:text-sm text-[#141210]"
                               >
-                                <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                                <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                                 <span className="leading-snug">{renderRichText(sb)}</span>
                               </li>
                             ))}
@@ -276,7 +276,7 @@ export const PostPage: React.FC = () => {
                         key={bIdx}
                         className="flex items-start gap-3 text-xs md:text-sm text-[#141210]"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#B89255] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
                         <span className="leading-snug">{renderRichText(bullet)}</span>
                       </li>
                     ))}
@@ -381,7 +381,7 @@ export const PostPage: React.FC = () => {
                           >
                             <ChevronDown
                               className={`w-4 h-4 transition-colors duration-200 ${
-                                isOpen ? 'text-[#9E5249]' : 'text-[#827C75]'
+                                isOpen ? 'text-[#9E5249]' : 'text-[#6B655E]'
                               }`}
                             />
                           </motion.span>
@@ -430,14 +430,14 @@ export const PostPage: React.FC = () => {
                     className="card-editorial p-5 bg-[#F5EDE2] rounded-sm border border-[#D9D0C3] hover:border-[#9E5249] hover:shadow-sm group flex items-center justify-between"
                   >
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#827C75] block mb-1">
+                      <span className="text-[10px] uppercase tracking-wider text-[#6B655E] block mb-1">
                         Recommended
                       </span>
                       <span className="font-serif text-base text-[#141210] group-hover:text-[#9E5249] transition-colors">
                         {link.label}
                       </span>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#827C75] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[#6B655E] group-hover:text-[#9E5249] group-hover:translate-x-1 transition-transform" />
                   </Link>
                 ))}
               </div>

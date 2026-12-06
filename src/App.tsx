@@ -29,6 +29,8 @@ import { LandClearingPage } from './pages/LandClearingPage';
 import { FenceCompanyPage } from './pages/FenceCompanyPage';
 import { BlogPage } from './pages/BlogPage';
 import { PostPage } from './pages/PostPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { TermsPage } from './pages/TermsPage';
 import { CaseStudy, ServicePackage, AuditReportData } from './types';
 import { SERVICE_PACKAGES } from './data/packages';
 import { ArrowUp } from 'lucide-react';
@@ -38,6 +40,7 @@ import { CaseStudyModal } from './components/CaseStudyModal';
 import { AuditReportModal } from './components/AuditReportModal';
 import { BookingModal } from './components/BookingModal';
 import { LegalModal } from './components/LegalModal';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 function AppShell() {
   const location = useLocation();
@@ -75,7 +78,10 @@ function AppShell() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (
@@ -93,7 +99,10 @@ function AppShell() {
         onOpenAuditModal={() => {
           const checkEl = document.getElementById('website-check');
           if (checkEl) {
-            checkEl.scrollIntoView({ behavior: 'smooth' });
+            const prefersReduced =
+              typeof window !== 'undefined' &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            checkEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
           } else {
             navigate('/contact#website-check');
           }
@@ -142,6 +151,8 @@ function AppShell() {
           <Route path="/fence-company-website-design" element={<FenceCompanyPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<PostPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
@@ -151,6 +162,8 @@ function AppShell() {
         onOpenPrivacyModal={() => setLegalModal('privacy')}
         onOpenTermsModal={() => setLegalModal('terms')}
       />
+
+      <CookieConsentBanner />
 
       {/* Minimal Floating Scroll-to-Top Button */}
       <div className="fixed bottom-6 right-6 z-40">
