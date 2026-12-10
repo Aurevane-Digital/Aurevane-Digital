@@ -244,54 +244,72 @@ export function buildArticleSchema({
   description,
   datePublished,
   dateModified = datePublished,
+  faqs,
 }: ArticleSchemaParams): Record<string, unknown> {
   const pageUrl = `https://aurevanedigital.vercel.app/blog/${slug}`;
 
+  const graph: Array<Record<string, unknown>> = [
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline,
+      description,
+      url: pageUrl,
+      datePublished,
+      dateModified,
+      inLanguage: 'en-US',
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+      },
+      image: OG_IMAGE_OBJECT,
+      author: ARTICLE_AUTHOR,
+      publisher: ARTICLE_PUBLISHER,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_URL,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: 'https://aurevanedigital.vercel.app/blog',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: headline,
+          item: pageUrl,
+        },
+      ],
+    },
+  ];
+
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        '@id': `${pageUrl}#article`,
-        headline,
-        description,
-        url: pageUrl,
-        datePublished,
-        dateModified,
-        inLanguage: 'en-US',
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': pageUrl,
-        },
-        image: OG_IMAGE_OBJECT,
-        author: ARTICLE_AUTHOR,
-        publisher: ARTICLE_PUBLISHER,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: SITE_URL,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog',
-            item: 'https://aurevanedigital.vercel.app/blog',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: headline,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
+    '@graph': graph,
   };
 }
 

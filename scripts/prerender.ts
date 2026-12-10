@@ -181,6 +181,7 @@ function getRouteJsonLd(route: SeoRoute): Record<string, unknown> {
         description: post.description,
         datePublished: post.datePublished,
         dateModified: post.dateModified || post.datePublished,
+        faqs: post.faqs,
       });
     }
   }

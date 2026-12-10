@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
 import { SERVICE_PACKAGES } from '../data/packages';
 import { JUNK_REMOVAL_FAQS } from '../data/junkRemovalFaqs';
@@ -88,7 +89,18 @@ export const JunkRemovalPage: React.FC = () => {
       directAnswerSection={{
         eyebrow: 'Conversion Essentials',
         heading: 'What Makes a Good Junk Removal Website',
-        body: 'A good junk removal website loads quickly on cellular connections, explains what you haul and where you work within seconds, and gives visitors an effortless path to call dispatch or request a quote. Most homeowners search from a driveway or garage with clutter in front of them, so high-contrast tap-to-call buttons, clear truck-load pricing context, real job photos, and a simple mobile photo quote form turn visitors into booked pickups.',
+        body: (
+          <>
+            A good junk removal website loads quickly on cellular connections, explains what you haul and where you work within seconds, and gives visitors an effortless path to call dispatch or request a quote. Most homeowners search from a driveway or garage with clutter in front of them, so high-contrast tap-to-call buttons, clear truck-load pricing context, real job photos, and a simple mobile photo quote form turn visitors into booked pickups. To pair that site structure with Google Business Profile setup, service-area pages, and reviews, read our guide on{' '}
+            <Link
+              to="/blog/local-seo-for-junk-removal-companies"
+              className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+            >
+              SEO for junk removal companies
+            </Link>
+            .
+          </>
+        ),
       }}
       pagesNeededSection={{
         eyebrow: 'Recommended Site Map',

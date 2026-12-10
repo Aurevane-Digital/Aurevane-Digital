@@ -506,7 +506,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                   Local SEO and Google Business Profile Support
                 </h2>
                 <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-                  Dominate Google Maps and local search results across your target service counties and suburbs. We optimize profile categories, implement localized schema, and structure multi-county landing hubs.
+                  Dominate Google Maps and local search results across your target service counties and suburbs. We optimize profile categories, implement localized schema, and structure multi-county landing hubs. Hauling crews can also explore our guide to{' '}
+                  <Link
+                    to="/blog/local-seo-for-junk-removal-companies"
+                    className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+                  >
+                    local SEO for junk removal companies
+                  </Link>
+                  .
                 </p>
               </div>
             </div>

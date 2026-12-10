@@ -376,7 +376,14 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                     >
                       junk removal SEO services
                     </Link>
-                    —with a 3-month minimum, then month-to-month.
+                    —with a 3-month minimum, then month-to-month. Hauling operators can also read our guide on{' '}
+                    <Link
+                      to="/blog/local-seo-for-junk-removal-companies"
+                      className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
+                    >
+                      local SEO for junk removal
+                    </Link>
+                    .
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">

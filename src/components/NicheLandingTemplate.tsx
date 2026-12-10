@@ -75,7 +75,7 @@ export interface NicheLandingTemplateProps {
   directAnswerSection?: {
     eyebrow: string;
     heading: string;
-    body: string;
+    body: React.ReactNode;
   };
   pagesNeededSection?: {
     eyebrow: string;

@@ -210,15 +210,15 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'local-seo-for-junk-removal-companies',
-    title: 'Local SEO for Junk Removal Companies: Guide',
-    fullTitle: 'Local SEO for Junk Removal Companies: Guide | Aurevane Digital',
+    title: 'Local SEO for Junk Removal Companies',
+    fullTitle: 'Local SEO for Junk Removal Companies | Aurevane Digital',
     description:
-      'How junk removal companies show up in local search: Google Business Profile, service pages, reviews and citations, explained step by step.',
+      'Step-by-step junk removal SEO guide on Google Business Profile, service pages, reviews, and citations—plus local SEO services from Aurevane Digital.',
     intro:
       'Independent hauling operators win their highest-margin garage cleanouts and estate pickups when local homeowners spot them in the Google Map Pack before national franchise call centers. Turning local search into steady dispatch calls comes down to getting your Google Business Profile, service pages, reviews, and citations aligned cleanly.',
     datePublished: '2026-11-10',
-    dateModified: '2026-11-27',
-    readingTime: '9 min read',
+    dateModified: '2026-12-10',
+    readingTime: '10 min read',
     sections: [
       {
         h2: 'What Local SEO for Junk Removal Actually Is (and Why Map Pack Visibility Matters)',
@@ -371,6 +371,21 @@ export const BLOG_POSTS: BlogPost[] = [
           },
         ],
       },
+      {
+        h2: 'Our SEO Services for Junk Removal Companies',
+        paragraphs: [
+          'If you want hands-on help instead of managing local search yourself, Aurevane Digital offers SEO services for a junk removal company through our Growth Partner plan ($750 upfront + $350/month; 3-month minimum, then month-to-month) and our Local SEO Expansion add-on (+$450).',
+          'Review full deliverables on our [packages page](/packages) or [contact Aurevane Digital](/contact) to see your homepage design before paying any deposit.',
+        ],
+        bullets: [
+          'Growth Partner ($750 upfront + $350/month; 3-month minimum, then month-to-month): Custom-coded website, Google Business Profile optimization, monthly local SEO work, and monthly performance report.',
+          'Local SEO Expansion (+$450 one-time add-on): Five additional city or service-area pages with structured local SEO and internal linking.',
+          'Professional one-time build (From $1,500 one-time, 2-3 weeks delivery): Custom multi-page website, quote/lead forms, local SEO schema, mobile-first build, and 100% source code ownership.',
+          'Payment terms: $750 upfront setup and one-time builds follow 50% deposit to begin, 50% before launch, with no hidden fees and source code ownership.',
+          'Cancellation: You can cancel anytime by emailing aurevanedigital@gmail.com at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect.',
+          'Guarantees & booked enquiries: We do not guarantee specific Google rankings or a set volume of leads. A booked enquiry is a genuine request from a real potential customer of your business, received through your website contact form, phone call, or booking tool, asking for a quote, estimate, or appointment. Spam, duplicates, test submissions, and enquiries from your own staff, family, or competitors do not count.',
+        ],
+      },
     ],
     checklistBox: {
       title: 'Quick Local SEO Checklist for Junk Removal Companies',
@@ -415,6 +430,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         q: 'Should junk removal companies use separate pages for each service or one list?',
         a: 'Separating major services onto focused pages works much better than lumping everything onto a single bulleted list. Dedicated pages for estate cleanouts, construction debris, hot tub removal, and furniture hauling help search engines match specific homeowner searches and give visitors clearer booking information.',
+      },
+      {
+        q: 'How much does junk removal SEO cost?',
+        a: 'At Aurevane Digital, Growth Partner (custom-coded website, Google Business Profile optimization, monthly local SEO work, and a monthly performance report) is $750 upfront + $350/month with a 3-month minimum, then month-to-month. You can also add Local SEO Expansion (five additional city or service-area pages with structured local SEO and internal linking) to a one-time build for +$450.',
+      },
+      {
+        q: 'Do I need a website for local SEO?',
+        a: 'You can claim a Google Business Profile without a website, but a fast website helps you compete in local search and turn clicks into booked pickups. Dedicated service pages, city pages, local SEO schema, click-to-call buttons, and quote forms reinforce what your trucks haul and give customers a direct way to reach you.',
       },
     ],
     relatedLinks: [
