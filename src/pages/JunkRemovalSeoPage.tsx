@@ -9,7 +9,7 @@ export const JunkRemovalSeoPage: React.FC = () => {
       h2: 'Google Business Profile & Map Pack Visibility',
       paragraphs: [
         'Effective junk removal SEO starts with your Google Business Profile because the Map Pack sits above standard organic listings for urgent local searches. When a homeowner needs a garage cleared or an old sofa hauled away today, they check nearby map listings first for verified service hours, fleet photos, and clear service details.',
-        'We set accurate primary and secondary categories, define realistic truck dispatch boundaries, upload real crew and haul photography, and align profile details with your website schema. Under our Growth Partner package ($750 upfront + $350/month, 3-month minimum then month-to-month), Google Business Profile optimization is paired directly with your custom-coded website and monthly local SEO work.',
+        'We set accurate primary and secondary categories, define realistic truck dispatch boundaries, upload real crew and haul photography, and align profile details with your website schema. Under our Growth subscription ($497/month, 3-month minimum with the first month split 50% to start and 50% before launch), Google Business Profile optimisation is paired directly with your custom website up to 10 pages, ongoing monthly local SEO work, and monthly performance and SEO reporting.',
       ],
       bullets: [
         'Primary and secondary GBP category calibration for hauling intent',
@@ -47,14 +47,14 @@ export const JunkRemovalSeoPage: React.FC = () => {
     {
       h2: 'Service-Area Pages Only for Areas You Actually Serve',
       paragraphs: [
-        'We only build service-area pages for cities, suburbs, and counties where a client actually dispatches trucks. Creating dozens of automated doorway pages for towns you do not serve adds zero value for homeowners and hurts search trust.',
-        'Each city or county page features genuinely unique content—covering neighborhood scheduling expectations, local bulky-pickup context, transfer-station or donation drop-off notes, and direct route confirmation. On our [packages page](/packages), you can add five unique city or service-area pages anytime with the Local SEO Expansion add-on (+$450), or grow local search coverage steadily through Growth Partner ($750 upfront + $350/month).',
+        'We only build service-area pages for cities, suburbs, and counties where a client actually dispatches trucks. Creating filler doorway pages for towns you do not serve adds zero value for homeowners and hurts search trust.',
+        'Each city or county page features genuinely unique content—covering neighborhood scheduling expectations, local bulky-pickup context, transfer-station or donation drop-off notes, and direct route confirmation. Dedicated location or service-area pages are included in Growth ($497/month for up to 10 total pages), while multi-location territory expansions beyond 10 pages are scoped via a Custom quote on our [packages page](/packages).',
       ],
       bullets: [
         'Pages created strictly for genuine, active truck dispatch areas',
         'Unique local copy on every page with zero duplicate doorway boilerplate',
-        'Available as Local SEO Expansion (+$450 for 5 area pages) or via Growth Partner',
-        'Clean internal linking back to core hauling services and quote forms',
+        'Dedicated location or service-area pages included in Growth ($497/month)',
+        'Multi-location territory architectures scoped via Custom quote',
       ],
     },
     {

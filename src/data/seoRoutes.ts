@@ -58,12 +58,12 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
   },
   {
     path: '/packages',
-    title: 'Home Service Website Design Packages & Pricing | Aurevane',
+    title: 'Managed Website Subscriptions & Pricing | Aurevane',
     description:
-      'Website design packages and pricing for home service businesses: Growth Partner ($750 + $350/mo), Professional from $1,500, and Essential from $1,000.',
-    h1: 'Home Service Website Design Packages & Pricing',
+      'Managed website subscriptions for contractors and home service businesses: Essential ($297/month), Growth ($497/month), and Custom quotes.',
+    h1: 'Managed Website Subscriptions & Pricing',
     intro:
-      'Growth Partner ($750 upfront + $350/month), Professional from $1,500, Essential from $1,000, Enterprise & Multi-Unit (custom quote), and optional Website Care Plan ($150/month).',
+      'Essential ($297/month), Growth ($497/month), and Custom managed website subscriptions with hosting, copywriting, maintenance, and monthly edits included.',
     links: [
       { label: 'Our Work', to: '/our-work' },
       { label: 'Contact', to: '/contact' },
@@ -100,7 +100,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/contractor-website-design',
     title: 'Contractor Website Design | Aurevane Digital',
     description:
-      'Custom contractor website design for roofers, remodelers, excavators, and builders across the US. Built to win bids from $1,000. Get a free mockup.',
+      'Custom contractor website design for roofers, remodelers, excavators, and builders across the US. Managed plans from $297/month. Get a free mockup.',
     h1: 'Contractor Website Design Built to Win More Bids',
     intro:
       'Aurevane Digital designs custom, high-converting websites for trade contractors across the United States. We build digital platforms engineered to showcase craftsmanship, eliminate bidding friction, and capture commercial and residential contracts.',
@@ -126,7 +126,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/home-services-website-design',
     title: 'Home Services Website Design | Aurevane Digital',
     description:
-      'Mobile-first websites for plumbers, HVAC, electricians, and landscapers that turn visits into booked calls. Live in 7-10 days. Get a free mockup.',
+      'Mobile-first websites for plumbers, HVAC, electricians, and landscapers that turn visits into booked calls. Plans from $297/month. Free mockup.',
     h1: 'Home Services Website Design That Fills Your Calendar',
     intro:
       'Custom digital platforms built for home service and trade companies across the United States. Designed to turn mobile visitors into immediate phone calls, qualified quote requests, and booked service appointments.',
@@ -150,7 +150,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/junk-removal-website-design',
     title: 'Website Design for Junk Removal Companies | Aurevane Digital',
     description:
-      'Custom websites for junk removal companies, built to turn visitors into quote requests. Fast, mobile-first, with packages from $1,000.',
+      'Custom websites for junk removal companies, built to turn visitors into quote requests. Fast, mobile-first, with managed plans from $297/month.',
     h1: 'Website Design for Junk Removal Companies That Books More Pickups',
     intro:
       'Custom web design and website design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to win higher-margin cleanouts away from national franchises.',
@@ -191,7 +191,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/website-redesign',
     title: 'Service Website Redesign | Aurevane Digital',
     description:
-      'Upgrade your contractor or junk removal website into a fast, mobile-first build without losing Google rankings. From $1,000. Get a free mockup.',
+      'Upgrade your contractor or junk removal website into a fast, mobile-first build without losing Google rankings. From $297/month. Free mockup.',
     h1: 'Website Redesign for Service Businesses',
     intro:
       'Outdated templates and slow plugin stacks quietly push urgent mobile homeowners straight toward local competitors. We rebuild contractor, home-service, and hauling websites from clean custom code—mapping 301 redirects and preserving hard-earned rankings while transforming mobile speed and quote conversion.',
@@ -212,7 +212,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/excavation-company-website-design',
     title: 'Excavation Website Design | Aurevane Digital',
     description:
-      'Custom websites for excavation contractors that bring in more bid requests and calls. Live in 7-10 business days, from $1,000. Get a free mockup.',
+      'Custom websites for excavation contractors that bring in more bid requests and calls. Managed website plans from $297/month. Get a free mockup.',
     h1: 'Excavation Company Website Design Built to Win More Bid Requests',
     intro:
       'Custom excavation company website design for grading, trenching, foundation prep, and site-work contractors across the United States. Built to prove machine capacity, accept civil plans online, and convert commercial estimators into qualified bid calls.',
@@ -231,7 +231,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/electrical-contractor-website-design',
     title: 'Electrical Contractor Web Design | Aurevane Digital',
     description:
-      'Licensed-and-insured trust design, emergency call buttons and service pages built for electrical contractors. From $1,000. Get a free mockup.',
+      'Licensed-and-insured trust design, emergency call buttons and service pages built for electrical contractors. From $297/month. Free mockup.',
     h1: 'Electrical Contractor Website Design That Brings In Service Calls',
     intro:
       'High-trust electrical contractor website design built for licensed residential electricians and commercial MEP teams across the United States. Combine state license credentials, 24/7 emergency call triggers, and structured panel or commercial RFP forms.',
@@ -250,7 +250,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/general-contractor-website-design',
     title: 'General Contractor Web Design | Aurevane Digital',
     description:
-      'Custom websites for general contractors, builders, and design-build remodelers focused on project proof and bids. From $1,000. Get a free mockup.',
+      'Custom websites for general contractors, builders, and design-build remodelers focused on project proof and bids. From $297/month. Free mockup.',
     h1: 'General Contractor Website Design That Wins More Projects',
     intro:
       'Custom websites for general contractors, builders, remodelers and design-build firms across the United States, engineered around architectural project case studies, pre-qualified estimate forms, and verifiable licensing trust.',
@@ -273,7 +273,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/mobile-detailing-website-design',
     title: 'Mobile Detailing Website Design | Aurevane Digital',
     description:
-      'Booking-ready websites for mobile detailers with package pricing, before/after galleries and service areas. From $1,000. Get a free mockup.',
+      'Booking-ready websites for mobile detailers with package pricing, before/after galleries and service areas. From $297/month. Get a free mockup.',
     h1: 'Mobile Detailing Website Design With Package Booking Built In',
     intro:
       'Booking-ready mobile detailing website design for independent detail vans, paint correction specialists, and ceramic coating studios across the United States, showcasing vehicle pricing tiers and ZIP-code route zones.',
@@ -291,7 +291,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/roofing-website-design',
     title: 'Roofing Website Design | Aurevane Digital',
     description:
-      'Roofing websites built for storm season: inspection booking, insurance-claim pages and project galleries. From $1,000. Get a free mockup.',
+      'Roofing websites built for storm season: inspection booking, insurance-claim pages and project galleries. From $297/month. Get a free mockup.',
     h1: 'Roofing Website Design Built for Storm Calls and Full Replacements',
     intro:
       'High-converting roofing website design engineered for residential and commercial roofers across the United States. Combine storm-season inspection booking, insurance-claim guides, and urgent leak tap-to-call triggers.',
@@ -313,7 +313,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
       'Explore custom website design for excavation, junk removal, septic, land clearing, fence, detailing, electrical, and roofing. Get a free mockup.',
     h1: 'Website Design Built Around Each Blue-Collar Industry',
     intro:
-      'Explore custom website design across our eight core blue-collar and contractor trades—built for phone calls, qualified quotes, and 7-10 business day launch.',
+      'Explore custom website design across our eight core blue-collar and contractor trades—built for phone calls, qualified quotes, and managed monthly care.',
     links: [
       { label: 'Excavation Company Website Design', to: '/excavation-company-website-design' },
       { label: 'Web Design for Junk Removal Companies', to: '/junk-removal-website-design' },
@@ -339,7 +339,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/septic-contractor-website-design',
     title: 'Septic Contractor Web Design | Aurevane Digital',
     description:
-      'Websites for septic pumping, inspection and installation companies that turn emergency searches into calls. From $1,000. Get a free mockup.',
+      'Websites for septic pumping, inspection and installation companies that turn emergency searches into calls. From $297/month. Get a free mockup.',
     h1: 'Septic Contractor Website Design Built to Capture Emergency Calls',
     intro:
       'Conversion-driven septic contractor website design for septic pumping, tank inspection, drain-field repair, and new system installation companies across the United States.',
@@ -357,7 +357,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/land-clearing-website-design',
     title: 'Land Clearing Website Design | Aurevane Digital',
     description:
-      'Custom websites for land clearing and forestry mulching companies with project galleries and quote requests. From $1,000. Get a free mockup.',
+      'Custom websites for land clearing and forestry mulching companies with project galleries and quote requests. From $297/month. Get a free mockup.',
     h1: 'Land Clearing Website Design That Brings In Acreage Quote Requests',
     intro:
       'Bespoke land clearing website design for forestry mulching, brush clearing, lot preparation, and right-of-way crews across the United States.',
@@ -375,7 +375,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/fence-company-website-design',
     title: 'Fence Company Website Design | Aurevane Digital',
     description:
-      'Websites for fence installers with material galleries, estimate forms and local service pages. Live in 7-10 business days. Get a free mockup.',
+      'Websites for fence installers with material galleries, estimate forms and local service pages. Managed plans from $297/month. Get a free mockup.',
     h1: 'Fence Company Website Design Built to Turn Yard Searches Into Estimates',
     intro:
       'Custom mobile-first fence company website design for wood privacy, vinyl, ornamental aluminum, chain-link, and commercial gate installers—built with emergency repair tap-to-call triggers, linear-footage quote forms, and material project galleries.',
@@ -394,7 +394,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/landscaping-website-design',
     title: 'Landscaping Website Design | Aurevane Digital',
     description:
-      'Mobile-first landscaping and hardscape contractor websites with urgent call paths, quote funnels, and local SEO. From $1,000. Get a free mockup.',
+      'Mobile-first landscaping and hardscape contractor websites with urgent call paths, quote funnels, and local SEO. From $297/month. Free mockup.',
     h1: 'Landscaping Website Design Built for Design-Build and Hardscape Leads',
     intro:
       'Mobile-first websites for landscaping, hardscaping, and drainage contractors across the United States—combining urgent tap-to-call dispatch, planned project quote funnels, before-and-after yard galleries, and local SEO structure.',
@@ -413,7 +413,7 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/plumbing-hvac-website-design',
     title: 'Plumbing & HVAC Website Design | Aurevane Digital',
     description:
-      'Mobile-first plumbing and HVAC websites with emergency dispatch calls, quote funnels, and local SEO built in. From $1,000. Get a free mockup.',
+      'Mobile-first plumbing and HVAC websites with emergency dispatch calls, quote funnels, and local SEO built in. From $297/month. Free mockup.',
     h1: 'Plumbing & HVAC Website Design Built for Urgent Dispatch and Replacements',
     intro:
       'Mobile-first websites for plumbing, heating, and cooling contractors across the United States—combining emergency tap-to-call paths, planned system quote funnels, before-and-after installation galleries, and local SEO structure.',
@@ -453,10 +453,10 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/privacy',
     title: 'Privacy Policy | Aurevane Digital',
     description:
-      'Privacy Policy and cookie consent information for Aurevane Digital, explaining form submissions, analytics consent, and data rights.',
+      'Privacy Policy for Aurevane Digital explaining form submissions, analytics opt-out controls, Global Privacy Control, and your data rights.',
     h1: 'Privacy Policy',
     intro:
-      'How Aurevane Digital collects, processes, and protects enquiry data submitted through this website, and how optional analytics consent works.',
+      'How Aurevane Digital collects, processes, and protects enquiry data submitted through this website, and how analytics opt-out and Global Privacy Control work.',
     links: [
       { label: 'Terms of Engagement', to: '/terms' },
       { label: 'Contact', to: '/contact' },
@@ -466,10 +466,10 @@ const BASE_SEO_ROUTES: SeoRoute[] = [
     path: '/terms',
     title: 'Terms of Engagement | Aurevane Digital',
     description:
-      'Terms of Engagement for Aurevane Digital covering website use, project deposits, monthly plan renewals, and cancellation terms.',
+      'Terms of Engagement for Aurevane Digital covering website use, managed subscription billing, 3-month minimum, and cancellation terms.',
     h1: 'Terms of Engagement',
     intro:
-      'Website terms of use, project payment schedules, recurring monthly plan cancellation terms, and legal notices for Aurevane Digital.',
+      'Website terms of use, managed website subscription billing, 3-month minimum, email cancellation terms, and legal notices for Aurevane Digital.',
     links: [
       { label: 'Privacy Policy', to: '/privacy' },
       { label: 'Packages', to: '/packages' },

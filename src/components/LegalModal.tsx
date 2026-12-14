@@ -83,22 +83,22 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               </p>
               <h3 className="font-serif text-lg text-[#141210] pt-2">Analytics &amp; Cookies</h3>
               <p>
-                Our web properties utilize strictly minimal privacy-first analytics to monitor page performance, response latency, and technical reliability.
+                Google Tag Manager and Google Analytics load by default to measure site usage and use cookies or similar identifiers. You can turn analytics off on our Privacy Policy page, and we honour Global Privacy Control signals.
               </p>
             </>
           ) : (
             <>
-              <h3 className="font-serif text-lg text-[#141210]">Engagement &amp; Payment Terms</h3>
+              <h3 className="font-serif text-lg text-[#141210]">Subscription &amp; Billing Terms</h3>
               <p>
-                Every Aurevane website commission operates with a clear scope, transparent schedule, and defined completion milestone. Website projects start with a 50% deposit, with the remaining 50% due before final launch and handover. Optional monthly care and SEO plans are billed monthly in advance under a separate scope agreement.
+                Aurevane Digital offers Essential ($297/month), Growth ($497/month), and Custom managed website subscriptions. Essential and Growth carry a 3-month minimum commitment, with your first month split 50% to start and 50% before launch, followed by monthly billing until cancelled with 7 days&apos; email notice to aurevanedigital@gmail.com.
               </p>
-              <h3 className="font-serif text-lg text-[#141210] pt-2">Client Ownership &amp; Code Handover</h3>
+              <h3 className="font-serif text-lg text-[#141210] pt-2">Client Rights &amp; Managed Scope</h3>
               <p>
-                Upon project completion and final settlement, 100% of bespoke code, graphic assets, typography licenses, and domain configurations transfer entirely to the client. We do not lock businesses into proprietary website builders.
+                You retain full rights to your domain, business content, photos, and customer leads. Website code, templates, and proprietary components remain managed by Aurevane Digital while your subscription is active.
               </p>
               <h3 className="font-serif text-lg text-[#141210] pt-2">Performance Standards</h3>
               <p>
-                Every bespoke platform is engineered to deliver fast, reliable load times on modern networks and comply with responsive mobile standards.
+                Every platform is engineered for clean load speeds, mobile responsiveness, and structured lead conversion without making guarantees on rankings or lead volume.
               </p>
             </>
           )}

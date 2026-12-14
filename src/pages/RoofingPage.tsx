@@ -11,7 +11,7 @@ export const RoofingPage: React.FC = () => {
       serviceType="Roofing Website Design"
       eyebrow="Storm Season & Replacements"
       h1="Roofing Website Design Built for Storm Calls and Full Replacements"
-      intro="High-converting roofing website design engineered for residential and commercial roofers across the United States. Combine storm-season inspection booking, clear insurance-claim restoration pages, before-and-after roof galleries, and urgent leak tap-to-call triggers—live in 7-10 business days starting at $1,000."
+      intro="High-converting roofing website design engineered for residential and commercial roofers across the United States. Combine storm-season inspection booking, clear insurance-claim restoration pages, before-and-after roof galleries, and urgent leak tap-to-call triggers—managed plans from $297/month."
       ctaText="Get a Free Roofing Website Mockup"
       problemsHeading="Problems Your Roofing Website Must Solve"
       problemsIntro="After hailstorms and high winds roll through a county, storm-chasing aggregators flood Google. Established local roofers win by proving neighborhood credibility and fast inspection scheduling."
@@ -95,22 +95,22 @@ export const RoofingPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Share your roofing specialties, manufacturer credentials, and service counties. We create a custom homepage mockup free upfront.',
+            'Share your roofing specialties, manufacturer credentials, and service counties. We create a custom homepage mockup upfront so you can review it first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We build your insurance-claim guides, inspection booking forms, material galleries, leak call bars, and local SEO pages cleanly.',
+            'We build your insurance-claim guides, inspection booking forms, material galleries, leak call bars, copywriting, and local SEO pages cleanly.',
         },
         {
           step: '03',
-          title: 'Launch in 7-10 Days',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential roofing websites launch in 7-10 business days, ready to convert storm inspections and planned replacements with 100% ownership.',
+            'Your roofing website launches on managed hosting with SSL, security maintenance, monthly reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary="Essential roofing contractor websites start at $1,000 one-time and go live in 7-10 business days. Professional packages start at $1,500 and add multi-city local SEO pages, full copywriting, and custom inspection qualification tools."
+      pricingSummary="Essential roofing contractor websites are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch."
       faqs={[
         {
           q: 'How can a roofing website convert both emergency leaks and planned replacements?',
@@ -118,15 +118,15 @@ export const RoofingPage: React.FC = () => {
         },
         {
           q: 'Do you include dedicated storm inspection and insurance-claim pages?',
-          a: 'Yes. We organize clear step-by-step storm restoration sections explaining hail documentation, adjuster coordination, and code upgrades without pushy storm-chaser clichés.',
+          a: 'Yes. We organize clear step-by-step storm restoration sections explaining hail documentation, adjuster coordination, and code upgrades without pushy clichés.',
         },
         {
-          q: 'How much does a custom roofing website cost and when can it launch?',
-          a: 'Our one-time Essential package starts at $1,000 and launches in 7-10 business days. Our Professional package starts at $1,500 and deploys in 2-3 weeks.',
+          q: 'How much does a custom roofing website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits), both with a 3-month minimum and 50% to start / 50% before launch first-month split. Multi-location builds use a Custom quote.',
         },
         {
-          q: 'Do we own the domain, roof gallery photos, and every lead?',
-          a: 'Yes, 100%. You retain full control over your domain, custom code, and incoming inspection calls or quote forms with zero ongoing agency lock-in.',
+          q: 'What rights do we keep over our domain, roof gallery photos, and leads?',
+          a: 'You retain full rights to your registered domain name, supplied business content, project photos, and every incoming inspection call or quote lead. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
         },
       ]}
       relatedIndustries={[

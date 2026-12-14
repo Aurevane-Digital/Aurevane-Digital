@@ -1,12 +1,12 @@
 import React from 'react';
 import { ServicePageTemplate, ServiceSection } from '../components/ServicePageTemplate';
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 
 export const PlumbingHvacPage: React.FC = () => {
-  const essentialPrice = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.price || '$1,000';
-  const proPrice = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.price || '$1,500';
-  const essentialTime = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.turnaround || '7 to 10 Business Days';
-  const proTime = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.turnaround || '2 to 3 Weeks';
+  const essentialPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+  const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+  const essentialRate = `${essentialPlan.priceLabel}${essentialPlan.period}`;
+  const growthRate = `${growthPlan.priceLabel}${growthPlan.period}`;
 
   const sections: ServiceSection[] = [
     {
@@ -73,12 +73,12 @@ export const PlumbingHvacPage: React.FC = () => {
       a: 'Clean copper manifolds, straight venting, neat condensate drainage, and tidy mechanical rooms visually prove workmanship in ways generic manufacturer logos cannot—helping convert homeowners comparing higher-ticket system replacement bids.',
     },
     {
-      q: 'What is the investment and timeline for a plumbing and HVAC contractor website?',
-      a: `Every project uses one-time pricing with no mandatory monthly retainer. Our Essential build starts at ${essentialPrice} (${essentialTime.toLowerCase()}), and our flagship Professional build starts at ${proPrice} (${proTime.toLowerCase()}) including multi-city local SEO structure, custom quote intake tools, and copywriting.`,
+      q: 'What is the pricing structure for a plumbing and HVAC contractor website?',
+      a: `Our managed website subscriptions start at ${essentialRate} for Essential (up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, and 5 small monthly edits) and ${growthRate} for Growth (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both have a 3-month minimum with the first month split 50% to start and 50% before launch. Multi-location or CRM-integrated sites are scoped under a Custom quote.`,
     },
     {
-      q: 'Do we keep complete ownership of our domain, codebase, and customer leads?',
-      a: 'Yes. You own 100% of your website domain, source code, content, and every inbound call or quote lead without lock-in contracts or proprietary platform fees.',
+      q: 'What rights do we keep over our domain, content, and customer leads?',
+      a: 'You keep full rights to your registered domain, business content, photos, and every inbound call or quote lead. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
     },
   ];
 

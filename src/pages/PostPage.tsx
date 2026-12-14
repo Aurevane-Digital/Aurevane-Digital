@@ -455,7 +455,7 @@ export const PostPage: React.FC = () => {
               Ready to win more bids with a high-converting website?
             </h2>
             <p className="text-xs sm:text-sm text-[#D9D0C3] font-light leading-relaxed max-w-xl mx-auto">
-              We engineer custom, lead-generating websites for contractors and junk hauling companies with transparent milestone pricing and 100% code ownership.
+              We build and manage custom, lead-generating websites for contractors and junk hauling companies with clear monthly subscriptions starting at $297/month.
             </p>
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <MagneticWrap className="w-full sm:w-auto">

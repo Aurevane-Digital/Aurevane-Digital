@@ -215,7 +215,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
             data-hero-subtitle
             className="font-serif italic text-xl sm:text-3xl md:text-4xl font-normal leading-[1.18] tracking-tight text-[#9E5249]"
           >
-            Websites that turn visitors into quote requests. Live in as little as 7-10 business days.
+            Websites that turn local visitors into qualified calls and quote requests.
           </p>
         </div>
       </div>
@@ -269,7 +269,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onRequestAudit }) => 
       </div>
 
       <p data-hero-cta className="mt-3 text-xs text-[#59544E] font-normal">
-        See your homepage design before you pay anything.
+        Preview your homepage concept before billing starts.
       </p>
 
       {/* Qualitative Metrics Row - No Invented Stats */}

@@ -1,12 +1,12 @@
 import React from 'react';
 import { ServicePageTemplate, ServiceSection } from '../components/ServicePageTemplate';
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 
 export const LandscapingPage: React.FC = () => {
-  const essentialPrice = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.price || '$1,000';
-  const proPrice = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.price || '$1,500';
-  const essentialTime = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.turnaround || '7 to 10 Business Days';
-  const proTime = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.turnaround || '2 to 3 Weeks';
+  const essentialPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+  const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+  const essentialRate = `${essentialPlan.priceLabel}${essentialPlan.period}`;
+  const growthRate = `${growthPlan.priceLabel}${growthPlan.period}`;
 
   const sections: ServiceSection[] = [
     {
@@ -73,12 +73,12 @@ export const LandscapingPage: React.FC = () => {
       a: 'Yes. Tap-to-call triggers serve property owners dealing with urgent irrigation breaks, storm debris, or flooded yards, while structured quote forms capture planned patio, grading, and commercial maintenance inquiries comfortably after hours.',
     },
     {
-      q: 'How much does custom landscaping website design cost and how fast is launch?',
-      a: `We work on transparent one-time project fees with no mandatory monthly retainer. Our Essential package starts at ${essentialPrice} (${essentialTime.toLowerCase()}), and our Professional package starts at ${proPrice} (${proTime.toLowerCase()}) with interactive scope qualifiers, project galleries, and multi-city local SEO pages.`,
+      q: 'How much does custom landscaping website design cost?',
+      a: `We offer managed website subscriptions starting with Essential at ${essentialRate} (up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, and 5 small monthly edits) and Growth at ${growthRate} (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch.`,
     },
     {
-      q: 'Do we keep full ownership of the landscaping website after launch?',
-      a: 'Yes. You retain 100% ownership of your website domain, source code, project photography, and incoming customer leads with zero lock-in contracts.',
+      q: 'What rights do we keep over our landscaping domain, photos, and leads?',
+      a: 'You retain full rights to your registered domain name, business content, project photography, and incoming customer leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
     },
   ];
 

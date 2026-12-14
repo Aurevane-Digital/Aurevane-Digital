@@ -2,40 +2,37 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
+  Check,
+  Minus,
   CheckCircle2,
-  Clock,
-  Plus,
   ShieldCheck,
   HelpCircle,
   ChevronDown,
   ArrowRight,
-  CreditCard,
   Layers,
 } from 'lucide-react';
 import {
-  PACKAGES_PAGE_TIERS,
-  PACKAGES_PAYMENT_NOTE,
-  PACKAGES_ADDONS,
-  WEBSITE_CARE_PLAN_CARD,
+  SUBSCRIPTION_PLANS,
+  SUBSCRIPTION_TERMS,
+  PLAN_COMPARISON,
   PACKAGES_FAQS,
 } from '../data/packages';
-import { ServicePackage } from '../types';
+import { SubscriptionPlan } from '../types';
 import { SEO } from '../components/SEO';
 import { MagneticWrap } from '../components/MagneticButton';
 import { getSeo } from '../data/seoRoutes';
 import { buildPackagesSchema } from '../utils/schema';
 
 interface PackagesPageProps {
-  onSelectPackage?: (pkg: ServicePackage) => void;
+  onSelectPackage?: (pkg: SubscriptionPlan) => void;
 }
 
-export const PackagesPage: React.FC<PackagesPageProps> = ({
-  onSelectPackage: _onSelectPackage,
-}) => {
+export const PackagesPage: React.FC<PackagesPageProps> = ({ onSelectPackage }) => {
   const s = getSeo('/packages');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const faqs = PACKAGES_FAQS;
+  const customPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'custom') || SUBSCRIPTION_PLANS[2];
 
   const jsonLd = useMemo(
     () => buildPackagesSchema(s.description, faqs),
@@ -61,7 +58,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
           <div data-reveal="heading" className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
-                Transparent Investment
+                Managed Website Subscriptions
               </span>
               <div data-reveal="line" className="h-px w-10 bg-[#9E5249]/40" />
             </div>
@@ -71,352 +68,308 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             </h1>
 
             <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
-              Clear website design packages and monthly local growth plans for home service businesses, with deliverables and payment terms defined before we start.
+              Predictable monthly plans that cover your custom website, copywriting, hosting, SSL, and ongoing updates—built for contractors, home-service operators, and hauling fleets.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. PACKAGE CARDS + PAYMENT NOTE + ADD-ONS + CARE PLAN */}
+      {/* 2. 3 SUBSCRIPTION PLAN CARDS + 4-COLUMN TERMS STRIP */}
       <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
         <div className="max-w-7xl mx-auto">
-          {/* 4 TIERS */}
           <div
             data-reveal="stagger-group"
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch"
+            className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch"
           >
-            {PACKAGES_PAGE_TIERS.map((tier) => {
-              const isFeatured = Boolean(tier.featured);
+            {SUBSCRIPTION_PLANS.map((plan) => {
+              const isFeatured = plan.featured;
+              const isCustom = plan.id === 'custom';
 
               return (
                 <div
-                  key={tier.id}
+                  key={plan.id}
                   data-reveal-item
-                  className={`card-editorial p-7 rounded-sm flex flex-col justify-between relative ${
+                  className={`card-editorial p-7 md:p-8 rounded-sm flex flex-col justify-between relative ${
                     isFeatured
-                      ? 'border-2 border-[#9E5249] shadow-[0_18px_45px_-16px_rgba(158,82,73,0.35)] ring-1 ring-[#9E5249]/25 bg-[#FAF6F0]'
-                      : 'bg-[#F5EDE2] border border-[#D9D0C3] hover:border-[#9E5249]/60 hover:shadow-md'
+                      ? 'bg-[#141210] text-[#FAF6F0] border border-[#B89255]/55 ring-1 ring-[#B89255]/25 shadow-[0_22px_50px_-18px_rgba(20,18,16,0.45)]'
+                      : 'bg-[#F5EDE2] text-[#141210] border border-[#D9D0C3] hover:border-[#9E5249]/60 hover:shadow-md'
                   }`}
                 >
-                  {tier.badge && (
-                    <div
-                      className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold rounded-full shadow-xs whitespace-nowrap ${
-                        isFeatured
-                          ? 'bg-[#9E5249] text-white'
-                          : 'bg-[#141210] text-[#FAF6F0]'
-                      }`}
-                    >
-                      {tier.badge}
+                  {isFeatured && (
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold rounded-full shadow-xs whitespace-nowrap bg-[#B89255] text-[#141210]">
+                      Recommended for growth
                     </div>
                   )}
 
                   <div>
-                    <div className="flex flex-col gap-1 pb-4 border-b border-[#D9D0C3]/70">
+                    <div
+                      className={`pb-5 border-b ${
+                        isFeatured ? 'border-[#D9D0C3]/20' : 'border-[#D9D0C3]/70'
+                      }`}
+                    >
                       <h2
-                        className={`text-xs uppercase tracking-widest font-bold ${
-                          isFeatured ? 'text-[#9E5249]' : 'text-[#141210]'
+                        className={`text-xs uppercase tracking-[0.2em] font-bold ${
+                          isFeatured ? 'text-[#B89255]' : 'text-[#9E5249]'
                         }`}
                       >
-                        {tier.name}
+                        {plan.name}
                       </h2>
-                      <span
-                        className={`text-[10px] uppercase tracking-wider font-semibold ${
-                          isFeatured ? 'text-[#9E5249]' : 'text-[#59544E]'
-                        }`}
-                      >
-                        {tier.subtitleTag}
-                      </span>
-                    </div>
 
-                    <div className="my-5">
-                      <div className="font-serif text-2xl md:text-[1.75rem] text-[#141210] font-normal leading-snug">
-                        {tier.price}
+                      <div
+                        className="mt-4 flex items-baseline gap-1.5"
+                        aria-label={
+                          plan.price !== null
+                            ? `${plan.priceLabel} per month`
+                            : plan.priceLabel
+                        }
+                      >
+                        <span
+                          className={`font-serif text-4xl font-normal ${
+                            isFeatured ? 'text-white' : 'text-[#141210]'
+                          }`}
+                        >
+                          {plan.priceLabel}
+                        </span>
+                        {plan.period && (
+                          <span
+                            className={`text-sm font-light ${
+                              isFeatured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
+                            }`}
+                          >
+                            {plan.period}
+                          </span>
+                        )}
                       </div>
 
-                      {tier.subline && (
-                        <p className="text-xs text-[#9E5249] mt-2 font-medium leading-relaxed">
-                          {tier.subline}
+                      <p
+                        className={`mt-2 text-[11px] font-medium ${
+                          isFeatured ? 'text-[#B89255]' : 'text-[#7F6029]'
+                        }`}
+                      >
+                        {isCustom
+                          ? 'Scoped to your locations and integrations'
+                          : '3-month minimum · 50% to start, 50% before launch (first month)'}
+                      </p>
+
+                      <p
+                        className={`mt-3 text-xs leading-relaxed font-light ${
+                          isFeatured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
+                        }`}
+                      >
+                        {plan.positioning}
+                      </p>
+                    </div>
+
+                    <div className="my-6">
+                      {isFeatured && (
+                        <p className="text-[11px] uppercase tracking-wider font-semibold text-[#B89255] mb-3.5">
+                          Everything in Essential, plus:
                         </p>
                       )}
 
-                      {tier.delivery && (
-                        <div className="flex items-center gap-1.5 mt-2.5 text-[11px] text-[#59544E] font-medium">
-                          <Clock className="w-3.5 h-3.5 text-[#7F6029] shrink-0" />
-                          <span>Delivery: {tier.delivery}</span>
-                        </div>
-                      )}
+                      <ul
+                        className={`flex flex-col gap-2.5 text-xs ${
+                          isFeatured ? 'text-[#FAF6F0]/90' : 'text-[#59544E]'
+                        }`}
+                      >
+                        {plan.features.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5">
+                            <CheckCircle2
+                              className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                isFeatured ? 'text-[#B89255]' : 'text-[#7F6029]'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <ul className="flex flex-col gap-2.5 my-5 text-xs text-[#59544E] border-t border-[#D9D0C3]/50 pt-5">
-                      {tier.includes.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <CheckCircle2
-                            className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              isFeatured ? 'text-[#9E5249]' : 'text-[#7F6029]'
-                            }`}
-                          />
-                          <span
-                            className={
-                              idx === 0 && isFeatured ? 'text-[#141210] font-medium' : ''
-                            }
-                          >
-                            {item}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
                   <div className="pt-4">
-                    <Link
-                      to={tier.ctaTo}
-                      className={`btn-editorial w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-[11px] font-semibold uppercase tracking-widest rounded-sm group ${
+                    <button
+                      type="button"
+                      onClick={() => onSelectPackage?.(plan)}
+                      className={`btn-editorial w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-[11px] font-semibold uppercase tracking-widest rounded-sm cursor-pointer group ${
                         isFeatured
                           ? 'bg-[#9E5249] text-white hover:bg-[#A55A50] shadow-xs'
                           : 'bg-[#141210] text-[#FAF6F0] hover:bg-[#34302D]'
                       }`}
                     >
-                      <span>{tier.ctaLabel}</span>
+                      <span>{plan.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-                    </Link>
-
-                    <p className="mt-3 text-[11px] text-[#59544E] font-light leading-relaxed">
-                      {tier.id === 'growth-partner' ? (
-                        <>
-                          $750 upfront setup (50% deposit to begin, 50% before launch) + $350/month billed monthly after launch. You can cancel anytime by emailing{' '}
-                          <a
-                            href="mailto:aurevanedigital@gmail.com"
-                            className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
-                          >
-                            aurevanedigital@gmail.com
-                          </a>{' '}
-                          at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect.
-                        </>
-                      ) : tier.id === 'professional' ? (
-                        'From $1,500 one-time. Payment terms: 50% deposit to begin, 50% before launch.'
-                      ) : tier.id === 'essential' ? (
-                        'From $1,000 one-time. Payment terms: 50% deposit to begin, 50% before launch.'
-                      ) : (
-                        'Custom one-time quote. Payment terms: 50% deposit to begin, 50% before launch.'
-                      )}
-                    </p>
+                    </button>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* PAYMENT NOTE DIRECTLY UNDER TIERS */}
-          <p
-            data-reveal="fade"
-            className="mt-6 text-center text-xs text-[#59544E] font-light tracking-wide"
+          {/* 4-COLUMN SUBSCRIPTION TERMS STRIP */}
+          <div
+            data-reveal="stagger-group"
+            className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8 border-t border-[#D9D0C3]/70"
           >
-            {PACKAGES_PAYMENT_NOTE}
-          </p>
-
-          {/* ADD-ONS ROW (4 COMPACT CARDS) */}
-          <div className="mt-16 pt-12 border-t border-[#D9D0C3]/70">
-            <div data-reveal="heading" className="mb-8">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
-                Optional Enhancements
-              </span>
-              <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal mt-1.5">
-                Add-Ons
-              </h2>
+            <div
+              data-reveal-item
+              className="p-5 bg-[#F5EDE2] border border-[#D9D0C3] rounded-sm space-y-2"
+            >
+              <h3 className="text-xs uppercase tracking-wider font-bold text-[#141210]">
+                {SUBSCRIPTION_TERMS.billingSetup.title}
+              </h3>
+              <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                {SUBSCRIPTION_TERMS.billingSetup.summary}
+              </p>
             </div>
 
             <div
-              data-reveal="stagger-group"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+              data-reveal-item
+              className="p-5 bg-[#F5EDE2] border border-[#D9D0C3] rounded-sm space-y-2"
             >
-              {PACKAGES_ADDONS.map((addon) => (
-                <div
-                  key={addon.id}
-                  data-reveal-item
-                  className="card-editorial p-5 bg-[#F5EDE2] border border-[#D9D0C3] hover:border-[#9E5249]/60 rounded-sm flex flex-col justify-between gap-3"
+              <h3 className="text-xs uppercase tracking-wider font-bold text-[#141210]">
+                {SUBSCRIPTION_TERMS.cancellation.title}
+              </h3>
+              <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                Email{' '}
+                <a
+                  href="mailto:aurevanedigital@gmail.com"
+                  className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div className="flex items-start gap-2">
-                        <Plus className="w-3.5 h-3.5 text-[#9E5249] shrink-0 mt-1" />
-                        <h3 className="font-serif text-base text-[#141210] font-normal leading-snug">
-                          {addon.name}
-                        </h3>
-                      </div>
-                    </div>
-                    <p className="text-xs text-[#59544E] font-light leading-relaxed">
-                      {addon.description}
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-[#D9D0C3]/60 text-xs font-mono font-semibold text-[#9E5249]">
-                    {addon.price}
-                  </div>
-                </div>
-              ))}
+                  aurevanedigital@gmail.com
+                </a>{' '}
+                at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period or the end of the 3-month minimum, whichever is later, with no further charges after it takes effect.
+              </p>
             </div>
 
-            <p className="mt-4 text-[11px] text-[#59544E] font-light leading-relaxed">
-              Add-ons are one-time additions following our 50% deposit, 50% before launch schedule. Any optional monthly maintenance or SEO plan renews monthly until cancelled by emailing{' '}
-              <a
-                href="mailto:aurevanedigital@gmail.com"
-                className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
-              >
-                aurevanedigital@gmail.com
-              </a>
-              .
-            </p>
-
-            {/* WEBSITE CARE PLAN CARD UNDER ADD-ONS */}
             <div
-              data-reveal="fade"
-              className="mt-6 p-6 md:p-7 bg-[#F5EDE2] border border-[#D9D0C3] hover:border-[#9E5249]/60 rounded-sm flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+              data-reveal-item
+              className="p-5 bg-[#F5EDE2] border border-[#D9D0C3] rounded-sm space-y-2"
             >
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-serif text-xl text-[#141210] font-normal">
-                    {WEBSITE_CARE_PLAN_CARD.name}
-                  </h3>
-                  <span className="font-mono text-sm font-semibold text-[#9E5249]">
-                    {WEBSITE_CARE_PLAN_CARD.price}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 bg-[#FAF6F0] border border-[#D9D0C3] text-[#59544E] rounded-xs">
-                    {WEBSITE_CARE_PLAN_CARD.availability}
-                  </span>
-                </div>
-                <p className="text-xs md:text-sm text-[#59544E] font-light">
-                  Includes {WEBSITE_CARE_PLAN_CARD.includes}.
-                </p>
-                <p className="text-[11px] text-[#59544E] font-light leading-relaxed">
-                  $150/month billed monthly; renews monthly until cancelled. You can cancel anytime by emailing{' '}
-                  <a
-                    href="mailto:aurevanedigital@gmail.com"
-                    className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
-                  >
-                    aurevanedigital@gmail.com
-                  </a>{' '}
-                  at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect.
-                </p>
-              </div>
-              <Link
-                to={WEBSITE_CARE_PLAN_CARD.ctaTo}
-                className="btn-editorial shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#141210] text-[#FAF6F0] hover:bg-[#34302D] text-[11px] font-semibold uppercase tracking-widest rounded-sm group"
-              >
-                <span>{WEBSITE_CARE_PLAN_CARD.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-              </Link>
+              <h3 className="text-xs uppercase tracking-wider font-bold text-[#141210]">
+                {SUBSCRIPTION_TERMS.rightsScope.title}
+              </h3>
+              <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                {SUBSCRIPTION_TERMS.rightsScope.summary}
+              </p>
+            </div>
+
+            <div
+              data-reveal-item
+              className="p-5 bg-[#F5EDE2] border border-[#D9D0C3] rounded-sm space-y-2"
+            >
+              <h3 className="text-xs uppercase tracking-wider font-bold text-[#141210]">
+                {SUBSCRIPTION_TERMS.noGuarantees.title}
+              </h3>
+              <p className="text-xs text-[#59544E] font-light leading-relaxed">
+                {SUBSCRIPTION_TERMS.noGuarantees.summary}
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. PAYMENT TERMS */}
-      <section className="w-full py-16 px-6 md:px-12 lg:px-16 bg-[#F5EDE2] border-b border-[#D9D0C3]/60">
-        <div className="max-w-7xl mx-auto">
-          <div data-reveal="heading" className="max-w-2xl mb-10">
+      {/* 3. COMPARE THE PLANS TABLE (ESSENTIAL VS GROWTH) */}
+      <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#F5EDE2] border-b border-[#D9D0C3]/60">
+        <div className="max-w-5xl mx-auto">
+          <div data-reveal="heading" className="mb-10">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
-              Payment Structure
+              Side-by-Side Breakdown
             </span>
-            <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal mt-2">
-              How Billing Works
+            <h2 className="font-serif text-2xl md:text-4xl text-[#141210] font-normal mt-2">
+              Compare the plans
             </h2>
+            <p className="text-xs md:text-sm text-[#59544E] font-light mt-2">
+              See what separates Essential ($297/month) and Growth ($497/month) across pages, local SEO, and monthly support.
+            </p>
           </div>
 
           <div
-            data-reveal="stagger-group"
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            data-reveal="fade"
+            className="overflow-x-auto bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm shadow-xs"
           >
-            <div
-              data-reveal-item
-              className="card-editorial p-7 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm hover:border-[#9E5249]/60"
-            >
-              <div className="flex items-center gap-2.5 mb-4">
-                <Layers className="w-5 h-5 text-[#9E5249]" />
-                <h3 className="font-serif text-xl text-[#141210] font-normal">
-                  Website Builds &amp; Setup
-                </h3>
-              </div>
-              <ul className="space-y-2.5 text-xs md:text-sm text-[#59544E] font-light">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
-                  <span>50% deposit to begin, 50% before launch. No hidden fees.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
-                  <span>Applies to Essential, Professional, Enterprise, and Growth Partner upfront fees.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
-                  <span>Final scope and deliverables confirmed in writing before work starts.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div
-              data-reveal-item
-              className="card-editorial p-7 bg-[#FAF6F0] border border-[#D9D0C3] rounded-sm hover:border-[#9E5249]/60"
-            >
-              <div className="flex items-center gap-2.5 mb-4">
-                <CreditCard className="w-5 h-5 text-[#9E5249]" />
-                <h3 className="font-serif text-xl text-[#141210] font-normal">
-                  Growth Partner &amp; Care Plan
-                </h3>
-              </div>
-              <ul className="space-y-2.5 text-xs md:text-sm text-[#59544E] font-light">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
-                  <span>Monthly plan billed after launch.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
-                  <span>
-                    Growth Partner ($350/month) covers ongoing Google Business Profile and local search campaigns—such as our{' '}
-                    <Link
-                      to="/junk-removal-seo"
-                      className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
-                    >
-                      junk removal SEO services
-                    </Link>
-                    —with a 3-month minimum, then month-to-month. Hauling operators can also read our guide on{' '}
-                    <Link
-                      to="/blog/local-seo-for-junk-removal-companies"
-                      className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 transition-colors"
-                    >
-                      local SEO for junk removal
-                    </Link>
-                    .
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7F6029] shrink-0 mt-0.5" />
-                  <span>
-                    Optional Website Care Plan ($150/month) covers hosting, updates, small edits, and uptime monitoring, renewing monthly until cancelled by emailing{' '}
-                    <a
-                      href="mailto:aurevanedigital@gmail.com"
-                      className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
-                    >
-                      aurevanedigital@gmail.com
-                    </a>
-                    .
-                  </span>
-                </li>
-              </ul>
-            </div>
+            <table className="w-full min-w-[540px] border-collapse text-left">
+              <caption className="sr-only">
+                Feature comparison between Essential and Growth managed website subscription plans
+              </caption>
+              <thead>
+                <tr className="border-b border-[#D9D0C3] bg-[#F5EDE2]">
+                  <th
+                    scope="col"
+                    className="py-4 px-5 text-xs uppercase tracking-wider font-bold text-[#141210]"
+                  >
+                    Included Deliverable
+                  </th>
+                  <th
+                    scope="col"
+                    className="py-4 px-5 text-xs uppercase tracking-wider font-bold text-[#141210] w-[28%]"
+                  >
+                    Essential <span className="block font-normal text-[#59544E] normal-case mt-0.5">$297/month</span>
+                  </th>
+                  <th
+                    scope="col"
+                    className="py-4 px-5 text-xs uppercase tracking-wider font-bold text-[#9E5249] bg-[#ECE2D3]/60 w-[30%]"
+                  >
+                    Growth <span className="block font-normal text-[#141210] normal-case mt-0.5">$497/month</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#D9D0C3]/60 text-xs md:text-sm">
+                {PLAN_COMPARISON.map((row) => (
+                  <tr key={row.feature} className="hover:bg-[#F5EDE2]/50 transition-colors">
+                    <th scope="row" className="py-3.5 px-5 font-medium text-[#141210]">
+                      {row.feature}
+                    </th>
+                    <td className="py-3.5 px-5 text-[#59544E]">
+                      {row.essential === true ? (
+                        <span className="inline-flex items-center gap-1.5 text-[#141210]">
+                          <Check className="w-4 h-4 text-[#7F6029]" aria-hidden="true" />
+                          <span className="sr-only">Included</span>
+                        </span>
+                      ) : row.essential === false ? (
+                        <span className="inline-flex items-center text-[#59544E]/60">
+                          <Minus className="w-4 h-4" aria-hidden="true" />
+                          <span className="sr-only">Not included</span>
+                        </span>
+                      ) : (
+                        <span>{row.essential}</span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-5 text-[#141210] font-medium bg-[#ECE2D3]/35">
+                      {row.growth === true ? (
+                        <span className="inline-flex items-center gap-1.5 text-[#9E5249]">
+                          <Check className="w-4 h-4" aria-hidden="true" />
+                          <span className="sr-only">Included</span>
+                        </span>
+                      ) : row.growth === false ? (
+                        <span className="inline-flex items-center text-[#59544E]/60">
+                          <Minus className="w-4 h-4" aria-hidden="true" />
+                          <span className="sr-only">Not included</span>
+                        </span>
+                      ) : (
+                        <span>{row.growth}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
-          <p className="mt-6 text-xs text-[#59544E] font-light leading-relaxed">
-            Payment &amp; Guarantee Notice: One-time builds require 50% deposit to begin and 50% before launch. Monthly plans ($350/month Growth Partner after a 3-month minimum, and $150/month Website Care Plan) are billed monthly and renew automatically until cancelled. You can cancel anytime by emailing{' '}
-            <a
-              href="mailto:aurevanedigital@gmail.com"
-              className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
+          <p className="mt-5 text-xs md:text-sm text-[#59544E] font-light text-center">
+            Need more?{' '}
+            <button
+              type="button"
+              onClick={() => onSelectPackage?.(customPlan)}
+              className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4 cursor-pointer"
             >
-              aurevanedigital@gmail.com
-            </a>{' '}
-            at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect. We do not guarantee specific Google rankings or a set volume of leads. A booked enquiry is a genuine request from a real potential customer of your business, received through your website contact form, phone call, or booking tool, asking for a quote, estimate, or appointment. Spam, duplicates, test submissions, and enquiries from your own staff, family, or competitors do not count.
+              Ask us for a custom quote.
+            </button>
           </p>
         </div>
       </section>
 
-      {/* 4. TRUST TRIO */}
+      {/* 4. 3-CARD TRUST STRIP */}
       <section className="w-full py-16 px-6 md:px-12 lg:px-16 bg-[#FAF6F0] border-b border-[#D9D0C3]/60">
         <div className="max-w-7xl mx-auto">
           <div
@@ -426,19 +379,19 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             <div data-reveal-item className="flex items-start gap-4">
               <ShieldCheck className="w-6 h-6 text-[#9E5249] shrink-0 mt-1" />
               <div>
-                <h3 className="font-serif text-lg text-[#141210] mb-1">100% Code Ownership</h3>
+                <h3 className="font-serif text-lg text-[#141210] mb-1">Fully managed</h3>
                 <p className="text-xs text-[#59544E] leading-relaxed font-light">
-                  You own all design files, production code, and domains upon final payment. No lock-in or proprietary agency platforms.
+                  Hosting, SSL, security updates, and monthly edits stay handled for you while your subscription is active.
                 </p>
               </div>
             </div>
 
             <div data-reveal-item className="flex items-start gap-4">
-              <Clock className="w-6 h-6 text-[#9E5249] shrink-0 mt-1" />
+              <Layers className="w-6 h-6 text-[#9E5249] shrink-0 mt-1" />
               <div>
-                <h3 className="font-serif text-lg text-[#141210] mb-1">Milestone Accountability</h3>
+                <h3 className="font-serif text-lg text-[#141210] mb-1">Clear monthly scope</h3>
                 <p className="text-xs text-[#59544E] leading-relaxed font-light">
-                  Clear delivery timelines backed by structured progress reviews and staging access before launch.
+                  Every deliverable—page count, edits per month, SEO work, and reporting—is defined clearly from day one.
                 </p>
               </div>
             </div>
@@ -446,9 +399,23 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             <div data-reveal-item className="flex items-start gap-4">
               <HelpCircle className="w-6 h-6 text-[#9E5249] shrink-0 mt-1" />
               <div>
-                <h3 className="font-serif text-lg text-[#141210] mb-1">Questions on Scope?</h3>
+                <h3 className="font-serif text-lg text-[#141210] mb-1">Questions on scope?</h3>
                 <p className="text-xs text-[#59544E] leading-relaxed font-light">
-                  Reach out for a direct consultation to confirm exactly which package aligns with your target service area.
+                  Email us or check our{' '}
+                  <Link
+                    to="/junk-removal-seo"
+                    className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4"
+                  >
+                    junk removal SEO services
+                  </Link>{' '}
+                  or{' '}
+                  <Link
+                    to="/contact"
+                    className="font-medium text-[#9E5249] hover:text-[#141210] underline underline-offset-4"
+                  >
+                    contact page
+                  </Link>{' '}
+                  before getting started.
                 </p>
               </div>
             </div>
@@ -464,10 +431,10 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
               Common Questions
             </span>
             <h2 className="font-serif text-3xl md:text-4xl text-[#141210] font-normal mt-2 mb-3">
-              Packages &amp; Pricing FAQ
+              Subscription &amp; Billing FAQ
             </h2>
             <p className="text-xs md:text-sm text-[#59544E] font-light">
-              Clear answers on Growth Partner, one-time packages, Care Plan maintenance, and billing terms.
+              Answers on Essential, Growth, Custom quotes, monthly edits, and cancellation terms.
             </p>
           </div>
 
@@ -528,17 +495,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
         </div>
       </section>
 
-      {/* 6. FINAL CTA BAND */}
+      {/* 6. BOTTOM DARK CTA BAND */}
       <section className="w-full py-20 px-6 md:px-12 lg:px-16 bg-[#141210] text-[#FAF6F0] text-center">
         <div data-reveal="fade" className="max-w-3xl mx-auto space-y-6">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
-            Start Your Project
+            Get Started
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal text-white leading-tight">
-            Ready to build a stronger website for your business?
+            Not sure which plan fits?
           </h2>
           <p className="text-xs sm:text-sm text-[#D9D0C3] font-light leading-relaxed max-w-xl mx-auto">
-            Tell us about your trade, service area, and timeline to get started or request a custom quote.
+            Share your trade, service territory, and website goals, and we will help you pick between Essential, Growth, or a scoped Custom build.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <MagneticWrap className="w-full sm:w-auto">
@@ -546,15 +513,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 to="/contact"
                 className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-[#9E5249] text-white hover:bg-[#A55A50] text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
               >
-                Start Growing
-              </Link>
-            </MagneticWrap>
-            <MagneticWrap className="w-full sm:w-auto">
-              <Link
-                to="/contact"
-                className="btn-editorial block w-full sm:w-auto px-8 py-3.5 bg-transparent border border-[#FAF6F0]/40 text-[#FAF6F0] hover:bg-[#FAF6F0]/10 text-xs font-semibold uppercase tracking-[0.2em] rounded-sm cursor-pointer"
-              >
-                Request a Quote
+                Talk to Us
               </Link>
             </MagneticWrap>
           </div>

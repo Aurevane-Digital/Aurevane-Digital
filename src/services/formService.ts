@@ -7,7 +7,7 @@
 export const WEB3FORMS_ACCESS_KEY = '5997eddf-c01e-4be8-b0e2-3e3638e28b10';
 
 export interface SubmitFormOptions {
-  formType: 'Website Check / Audit' | 'Direct Contact Inquiry' | 'Package Booking Reservation';
+  formType: 'Website Check / Audit' | 'Direct Contact Inquiry' | 'Plan Enquiry';
   subject: string;
   name: string;
   email: string;

@@ -18,8 +18,8 @@ const ARCHITECTURAL_PROOF = [
     detail: 'Structured licensing, OSHA/safety compliance, and equipment galleries built for buyers.',
   },
   {
-    title: 'Clean 100% Ownership',
-    detail: 'Hand-coded React + Tailwind architecture with zero proprietary platform lock-in.',
+    title: 'Clean Custom Codebase',
+    detail: 'Hand-coded React + Tailwind architecture managed for speed, uptime, and mobile conversion.',
   },
 ];
 

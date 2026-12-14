@@ -2,35 +2,35 @@ import { ServiceSchemaFaq } from '../utils/schema';
 
 export const HOME_FAQS: ServiceSchemaFaq[] = [
   {
-    q: 'How long does it take to design and launch a home-service website?',
-    a: 'Essential 3-page builds launch in 7 to 10 business days after kickoff and content alignment. Professional multi-page platforms with custom estimators take 2 to 3 weeks, and Enterprise multi-location builds take 4 to 6 weeks depending on scope.',
+    q: 'What is included in a managed website subscription?',
+    a: 'Every subscription covers custom mobile-responsive website design, copywriting, managed hosting and SSL, domain connection, contact and quote forms, click-to-call functionality, Google Analytics and Search Console setup, ongoing maintenance and security, and monthly edits and reporting.',
   },
   {
-    q: 'What is included in a custom contractor website build?',
-    a: 'Every site is custom-coded with mobile-first responsive layouts, click-to-call and quote intake flows, clean semantic HTML, foundational local SEO structure with schema.org markup, SSL deployment, and full testing across desktop and phone viewports.',
+    q: 'What is the difference between Essential ($297/month) and Growth ($497/month)?',
+    a: 'Essential ($297/month) covers up to 5 custom pages, professional copywriting, basic on-page SEO, and 5 small edits per month. Growth ($497/month) expands to up to 10 pages with full conversion messaging, Google Business Profile optimisation, ongoing monthly local SEO, dedicated location or service-area pages, call and form conversion tracking, backups, and 10 small edits per month.',
   },
   {
-    q: 'Do I own 100% of my website, domain, and code after launch?',
-    a: 'Yes. Once your project completes final payment, you receive 100% ownership of the custom codebase, domain configuration, and production assets. We never lock trades into proprietary site builders or lease agreements.',
+    q: 'How do billing, the 3-month minimum, and the first month work?',
+    a: 'Both Essential and Growth carry a 3-month minimum commitment. Your first month is split 50% to start work and 50% before launch, followed by monthly billing on your regular cycle until cancelled.',
   },
   {
-    q: 'How is website hosting handled?',
-    a: 'Your site deploys on fast, global cloud infrastructure with SSL security configured around your domain. You can manage hosting directly in your own account or include hosting management, uptime monitoring, and backups in our optional Website Care plan.',
+    q: 'Who retains rights to my domain, business content, photos, and website code?',
+    a: 'You retain full rights to your domain name (registered under your own account), supplied business content, photos, and customer leads. Website code, design templates, and proprietary components remain managed by Aurevane Digital while your subscription is active.',
   },
   {
-    q: 'How do you structure local SEO so homeowners in my service area find us?',
-    a: 'We organize pages around the specific trades you run and the cities or counties you actually dispatch crews to, paired with clean metadata, fast mobile load times, internal linking, and LocalBusiness / Service structured data.',
+    q: 'Are hosting, SSL, and domain registration included?',
+    a: 'Managed hosting, SSL security, and connecting your domain are included in both Essential and Growth. Domain registration with your registrar and any paid third-party tools you choose to use are billed separately.',
   },
   {
-    q: 'How do revisions work during design and development?',
-    a: 'Before writing production code, we share a custom strategy mockup so you approve direction early. During staging review, included revision rounds cover copy polish, imagery swaps, and layout refinements within the agreed project scope.',
+    q: 'How do monthly edits and ongoing updates work?',
+    a: 'Essential includes 5 small edits per month and Growth includes 10 small edits per month (up to 30 minutes each)—for photo swaps, service text adjustments, seasonal promotions, or contact updates. Larger additions outside plan scope are quoted separately.',
   },
   {
-    q: 'What are the payment terms for a website project?',
-    a: 'Website projects follow a clear two-milestone split: 50% deposit to reserve studio capacity and initiate the build, with the remaining 50% due before final launch and full code handover. Optional monthly plans are billed separately.',
+    q: 'How do I cancel my subscription if I decide to stop?',
+    a: 'To cancel, email aurevanedigital@gmail.com at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period or at the end of the 3-month minimum, whichever is later, with no charges after it takes effect.',
   },
   {
-    q: 'What happens after the website launches?',
-    a: 'After handover, your website runs cleanly with zero mandatory monthly retainer. If you want ongoing updates, security monitoring, or continuous local SEO expansion, you can add our optional Website Care ($150/month) or Growth & SEO ($300/month) plan anytime.',
+    q: 'When should I ask for a Custom quote, and do you promise search rankings?',
+    a: 'Request a Custom quote if you manage multiple locations, need CRM or dispatch integrations, or want more than 10 pages. We do not promise specific Google rankings or a fixed volume of leads—we focus on clean execution, local SEO deliverables, and clear reporting.',
   },
 ];

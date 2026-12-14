@@ -109,7 +109,7 @@ export const NotFoundPage: React.FC = () => {
                   Packages
                 </h3>
                 <p className="text-xs text-[#59544E] font-light leading-relaxed">
-                  Transparent milestone pricing and trade add-on options.
+                  Managed website subscriptions starting at $297/month.
                 </p>
               </div>
               <div className="mt-6 pt-3 border-t border-[#D9D0C3]/60 flex items-center justify-between text-[11px] font-semibold text-[#141210] group-hover:text-[#9E5249]">

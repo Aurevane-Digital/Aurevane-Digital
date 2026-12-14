@@ -116,7 +116,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onSelectCaseStudy }) => {
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#7F6029]" />
-                <span>100% Custom Coded</span>
+                <span>Custom Coded From Scratch</span>
               </div>
             </div>
           </div>

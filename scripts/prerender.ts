@@ -7,6 +7,7 @@ import { StaticRouter } from 'react-router-dom';
 import { AppRoot } from '../src/App';
 import { SEO_ROUTES, SeoRoute } from '../src/data/seoRoutes';
 import { BLOG_POSTS } from '../src/data/posts';
+import { PACKAGES_FAQS } from '../src/data/packages';
 import {
   buildArticleSchema,
   buildHomeSchema,
@@ -147,7 +148,7 @@ function getRouteJsonLd(route: SeoRoute): Record<string, unknown> {
   }
 
   if (route.path === '/packages') {
-    return buildPackagesSchema(route.description);
+    return buildPackagesSchema(route.description, PACKAGES_FAQS);
   }
 
   const nicheCfg = NICHE_SCHEMA_MAP[route.path];

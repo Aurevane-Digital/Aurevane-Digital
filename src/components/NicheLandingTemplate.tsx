@@ -19,9 +19,8 @@ import { SEO } from './SEO';
 import { MagneticWrap } from './MagneticButton';
 import { getSeo } from '../data/seoRoutes';
 import {
-  PACKAGES_PAGE_TIERS,
-  WEBSITE_CARE_PLAN_CARD,
-  PACKAGES_PAYMENT_NOTE,
+  SUBSCRIPTION_PLANS,
+  SUBSCRIPTION_SUMMARY,
 } from '../data/packages';
 import { buildNicheIndustrySchema, ServiceSchemaFaq } from '../utils/schema';
 
@@ -553,10 +552,10 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-3">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#9E5249] font-bold">
-                  Transparent One-Time Pricing
+                  Managed Website Subscriptions
                 </span>
                 <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal">
-                  Essential From $1,000 &amp; Professional From $1,500
+                  Essential $297/month &amp; Growth $497/month
                 </h2>
                 <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
                   {pricingSummary}
@@ -567,7 +566,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                   to="/packages"
                   className="btn-editorial px-6 py-3.5 bg-[#141210] text-white hover:bg-[#34302D] text-[11px] font-semibold uppercase tracking-[0.18em] rounded-sm text-center inline-flex items-center justify-center gap-2"
                 >
-                  <span>Compare Packages</span>
+                  <span>Compare Plans</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
@@ -581,13 +580,13 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
 
             {showPackagePricingCards && (
               <div className="mt-10 pt-8 border-t border-[#D9D0C3] space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-                  {PACKAGES_PAGE_TIERS.map((tier) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {SUBSCRIPTION_PLANS.filter((plan) => plan.id !== 'custom').map((plan) => (
                     <div
-                      key={tier.id}
-                      className={`p-6 rounded-sm border flex flex-col justify-between ${
-                        tier.featured
-                          ? 'bg-[#141210] text-[#FAF6F0] border-[#141210]'
+                      key={plan.id}
+                      className={`p-6 md:p-7 rounded-sm border flex flex-col justify-between ${
+                        plan.featured
+                          ? 'bg-[#141210] text-[#FAF6F0] border-[#B89255]/50'
                           : 'bg-[#FAF6F0] text-[#141210] border-[#D9D0C3]'
                       }`}
                     >
@@ -595,43 +594,51 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span
                             className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
-                              tier.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
+                              plan.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
                             }`}
                           >
-                            {tier.subtitleTag}
+                            {plan.featured ? 'Local SEO & Growth' : 'Managed Foundation'}
                           </span>
-                          {tier.badge && (
-                            <span
-                              className={`text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-xs ${
-                                tier.featured
-                                  ? 'bg-[#FAF6F0]/15 text-[#FAF6F0]'
-                                  : 'bg-[#141210] text-[#FAF6F0]'
-                              }`}
-                            >
-                              {tier.badge}
+                          {plan.featured && (
+                            <span className="text-[9px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-[#B89255] text-[#141210]">
+                              Recommended for growth
                             </span>
                           )}
                         </div>
-                        <h3 className="font-serif text-2xl font-normal mb-2">{tier.name}</h3>
-                        <div className="font-serif text-2xl font-normal mb-1">{tier.price}</div>
+                        <h3 className="font-serif text-2xl font-normal mb-1">{plan.name}</h3>
+                        <div className="font-serif text-3xl font-normal mb-1">
+                          {plan.priceLabel}
+                          <span
+                            className={`text-sm font-sans font-light ${
+                              plan.featured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
+                            }`}
+                          >
+                            {plan.period}
+                          </span>
+                        </div>
                         <p
                           className={`text-[11px] mb-4 ${
-                            tier.featured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
+                            plan.featured ? 'text-[#D9D0C3]' : 'text-[#59544E]'
                           }`}
                         >
-                          {tier.subline || (tier.delivery ? `Delivery: ${tier.delivery}` : '')}
+                          3-month minimum · 50% to start, 50% before launch (first month)
                         </p>
+                        {plan.featured && (
+                          <p className="text-[11px] uppercase tracking-wider font-semibold text-[#B89255] mb-2.5">
+                            Everything in Essential, plus:
+                          </p>
+                        )}
                         <ul className="space-y-2 mb-6">
-                          {tier.includes.map((feat, fIdx) => (
+                          {plan.features.slice(0, 6).map((feat, fIdx) => (
                             <li
                               key={fIdx}
                               className={`flex items-start gap-2 text-xs leading-snug ${
-                                tier.featured ? 'text-[#FAF6F0]/90' : 'text-[#59544E]'
+                                plan.featured ? 'text-[#FAF6F0]/90' : 'text-[#59544E]'
                               }`}
                             >
                               <CheckCircle2
                                 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                  tier.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
+                                  plan.featured ? 'text-[#B89255]' : 'text-[#9E5249]'
                                 }`}
                               />
                               <span>{feat}</span>
@@ -642,12 +649,12 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                       <Link
                         to="/packages"
                         className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] rounded-sm transition-colors ${
-                          tier.featured
-                            ? 'bg-[#FAF6F0] text-[#141210] hover:bg-white'
+                          plan.featured
+                            ? 'bg-[#9E5249] text-white hover:bg-[#A55A50]'
                             : 'bg-[#141210] text-white hover:bg-[#34302D]'
                         }`}
                       >
-                        <span>{tier.ctaLabel}</span>
+                        <span>{plan.ctaLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -657,20 +664,18 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                 <div className="p-5 bg-[#FAF6F0] rounded-sm border border-[#D9D0C3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] uppercase tracking-[0.18em] text-[#9E5249] font-bold block">
-                      {WEBSITE_CARE_PLAN_CARD.availability}
+                      Custom Scope
                     </span>
-                    <p className="font-serif text-lg text-[#141210]">
-                      {WEBSITE_CARE_PLAN_CARD.name}
-                    </p>
                     <p className="text-xs text-[#59544E] font-light">
-                      Includes {WEBSITE_CARE_PLAN_CARD.includes}. {PACKAGES_PAYMENT_NOTE}
+                      {SUBSCRIPTION_SUMMARY} Need multi-location architecture or CRM integrations?
                     </p>
                   </div>
-                  <div className="shrink-0 text-left sm:text-right">
-                    <span className="font-serif text-xl text-[#141210]">
-                      {WEBSITE_CARE_PLAN_CARD.price}
-                    </span>
-                  </div>
+                  <Link
+                    to="/packages"
+                    className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-[#9E5249] hover:text-[#141210] underline underline-offset-4"
+                  >
+                    Ask us for a custom quote
+                  </Link>
                 </div>
               </div>
             )}
@@ -819,7 +824,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
                 Website Packages
               </span>
               <span className="text-[11px] text-[#59544E] mt-1 inline-flex items-center justify-between">
-                <span>From $1,000 USD</span>
+                <span>From $297/month</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </span>
             </Link>
@@ -872,13 +877,13 @@ export const NicheLandingTemplate: React.FC<NicheLandingTemplateProps> = ({
           >
             <div className="space-y-3 max-w-2xl">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
-                Start With Zero Risk
+                Get Started
               </span>
               <h2 className="font-serif text-3xl md:text-4xl text-white font-normal leading-tight">
-                See Your {tradeName} Website Mockup Before Paying a Dollar
+                See Your {tradeName} Website Concept Before Starting
               </h2>
               <p className="text-xs md:text-sm text-[#D9D0C3] font-light leading-relaxed">
-                Essential builds launch in 7-10 business days starting at $1,000, with 100% code ownership and no mandatory monthly retainer.
+                Managed website subscriptions start at $297/month (Essential) and $497/month (Growth), covering custom design, copywriting, hosting, SSL, and ongoing monthly edits.
               </p>
             </div>
 

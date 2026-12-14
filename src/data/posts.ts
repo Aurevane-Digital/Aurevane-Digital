@@ -1,11 +1,4 @@
-import {
-  SERVICE_PACKAGES,
-  MONTHLY_RETAINERS,
-  PACKAGES_PAGE_TIERS,
-  PACKAGES_ADDONS,
-  WEBSITE_CARE_PLAN_CARD,
-  PACKAGES_PAYMENT_NOTE,
-} from './packages';
+import { SUBSCRIPTION_PLANS, SUBSCRIPTION_TERMS } from './packages';
 
 export interface PostSubsection {
   h3: string;
@@ -65,26 +58,15 @@ export interface BlogPost {
   relatedLinks: RelatedLink[];
 }
 
-const essentialPkg = SERVICE_PACKAGES.find((p) => p.id === 'starter');
-const essentialPrice = essentialPkg ? essentialPkg.price : '$1,000';
-const essentialTurnaround = essentialPkg
-  ? essentialPkg.turnaround.toLowerCase()
-  : '7 to 10 business days';
-
-const proPkg = SERVICE_PACKAGES.find((p) => p.id === 'professional');
-const proPrice = proPkg ? proPkg.price : '$1,500';
-const proTurnaround = proPkg ? proPkg.turnaround.toLowerCase() : '2 to 3 weeks';
-
-const enterprisePkg = SERVICE_PACKAGES.find((p) => p.id === 'custom');
-const enterprisePrice = enterprisePkg ? enterprisePkg.price : "Let's Discuss";
-const enterpriseTurnaround = enterprisePkg
-  ? enterprisePkg.turnaround.toLowerCase()
-  : '4 to 6 weeks (subject to project scope)';
-
-const carePlan =
-  MONTHLY_RETAINERS.find((r) => r.id === 'website-care') || MONTHLY_RETAINERS[0];
+const essentialPlan =
+  SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
 const growthPlan =
-  MONTHLY_RETAINERS.find((r) => r.id === 'growth-seo') || MONTHLY_RETAINERS[1];
+  SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+const customPlan =
+  SUBSCRIPTION_PLANS.find((p) => p.id === 'custom') || SUBSCRIPTION_PLANS[2];
+
+const essentialRate = `${essentialPlan.priceLabel}${essentialPlan.period}`;
+const growthRate = `${growthPlan.priceLabel}${growthPlan.period}`;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -96,7 +78,7 @@ export const BLOG_POSTS: BlogPost[] = [
     intro:
       "Most junk removal jobs are decided in minutes: a homeowner staring at a full garage wants a straightforward price and a reliable pickup window. Your website's only job is to turn that urgent search into a direct phone call or photo quote. Here is what to look for—and what to avoid—when hiring a designer or agency.",
     datePublished: '2026-11-27',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-13',
     readingTime: '6 min read',
     sections: [
       {
@@ -117,36 +99,34 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h2: '8-point checklist for judging any web design agency',
         paragraphs: [
-          'Before putting down a deposit or signing an agreement, run every prospective designer or marketing agency through these eight practical questions.',
+          'Before signing an agreement or starting a build, run every prospective designer or marketing agency through these eight practical questions.',
         ],
         orderedBullets: [
           'Do they build for junk removal or home services specifically?',
           'Can you see live examples or concept builds on mobile?',
-          'Do you own the code and domain?',
+          'Are your rights to the domain name, content, photos, and leads clearly yours?',
           'Is pricing published or quoted in writing?',
-          'Is there a mandatory monthly contract?',
-          'Do they build local SEO structure (schema, service-area pages) in, not as an upsell?',
+          'What is the minimum term, and how does cancellation notice work?',
+          'Do they build local SEO structure (schema, service-area pages) cleanly?',
           'Is page speed measured and shown?',
-          'Will they show a free mockup before you pay?',
+          'Will they show a custom homepage mockup before you start?',
         ],
       },
       {
-        h2: 'Typical website pricing for junk removal companies in the US',
+        h2: 'Typical website pricing models for junk removal companies in the US',
         paragraphs: [
-          'US pricing for a hauling website varies widely by page count, interactive quote tools, copywriting, and whether you own the finished site. The ranges below reflect typical market options and vary by project scope:',
-          'At Aurevane Digital, our Essential package starts at ' +
-            essentialPrice +
-            ' (' +
-            essentialTurnaround +
-            ') and Professional starts at ' +
-            proPrice +
-            ', one-time, with no mandatory retainer. Full deliverables are listed on our [service packages page](/packages).',
+          'US pricing for a hauling website varies widely depending on page count, copywriting, ongoing maintenance, and local SEO support. Across the market, operators usually choose between four models:',
+          'At Aurevane Digital, we offer managed website subscriptions: Essential is ' +
+            essentialRate +
+            ' (custom website up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is ' +
+            growthRate +
+            ' (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch, while multi-location builds use a Custom quote on our [packages page](/packages).',
         ],
         bullets: [
-          'DIY builders (low monthly fee, you do the work)',
-          'Low-cost monthly template plans (around $100/month, often rented not owned)',
-          'Custom one-time builds (commonly about $1,000 to $5,000+)',
-          'Full marketing retainers (SEO and ads, billed monthly, often $1,000+/month)',
+          'DIY builders (low monthly fee, you write, build, and maintain the site yourself)',
+          'Unmanaged low-cost templates (generic layouts with limited local structure and support)',
+          'Large upfront agency builds (custom builds quoted up front plus separate hosting and maintenance)',
+          'Managed website subscriptions (custom design, copywriting, hosting, security, and ongoing SEO bundled monthly)',
         ],
       },
       {
@@ -155,8 +135,8 @@ export const BLOG_POSTS: BlogPost[] = [
           'Knowing what to walk away from saves months of lost dispatch calls and painful site migrations. Watch closely for these warning signs when evaluating proposals:',
         ],
         bullets: [
-          'Long lock-in contracts',
-          "You don't own your site",
+          'Unclear minimum terms or hidden cancellation penalties',
+          'Agencies registering your domain under their own company name',
           'Heavy WordPress plugin bloat slowing mobile',
           'No mobile examples',
           'Promising #1 rankings',
@@ -166,13 +146,13 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h2: 'Where Aurevane fits',
         paragraphs: [
-          'Aurevane Digital builds fast, custom sites for junk removal and home-service businesses across the US, with a free homepage mockup first and full code ownership. Explore our dedicated [junk removal website design service](/junk-removal-website-design), compare transparent one-time tiers on our [packages page](/packages), or inspect the Junk Bolt build on [our work showcase](/our-work).',
+          'Aurevane Digital builds fast, custom sites for junk removal and home-service businesses across the US under clear managed subscriptions where you keep full rights to your domain, content, photos, and customer leads. Explore our dedicated [junk removal website design service](/junk-removal-website-design), compare Essential and Growth on our [packages page](/packages), or inspect the Junk Bolt build on [our work showcase](/our-work).',
         ],
       },
     ],
     ctaBox: {
       heading: 'See Your Junk Removal Website Mockup First',
-      body: 'Want to review a custom homepage layout for your hauling fleet before paying a dollar? Compare packages or explore the Junk Bolt showcase.',
+      body: 'Want to review a custom homepage layout for your hauling fleet upfront? Compare managed plans or explore the Junk Bolt showcase.',
       links: [
         { label: 'Junk Removal Website Design', to: '/junk-removal-website-design' },
         { label: 'View Packages & Pricing', to: '/packages' },
@@ -181,23 +161,23 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'How much should a junk removal website cost?',
-        a: "Custom one-time builds commonly run about $1,000 to $5,000+, depending on pages, features and copywriting. Monthly template plans cost less upfront but you usually don't own the site.",
+        a: `Costs depend on whether you build it yourself, pay a large upfront agency fee, or use a managed subscription. At Aurevane Digital, Essential is ${essentialRate} and Growth is ${growthRate} (3-month minimum, first month split 50% to start and 50% before launch), covering custom design, copywriting, hosting, SSL, maintenance, and monthly edits.`,
       },
       {
         q: 'Do I need separate pages for each town I serve?',
-        a: 'Only for areas you actually serve, each with genuinely local content. Avoid thin duplicate pages.',
+        a: 'Only for areas you actually serve, each with genuinely local content. Growth ($497/month) includes dedicated location or service-area pages within a 10-page custom build.',
       },
       {
         q: 'What should be above the fold on a junk removal site?',
         a: 'Your phone number, a photo-quote button, your service area and a trust signal like reviews.',
       },
       {
-        q: 'How long does a new site take?',
-        a: 'Essential builds go live in 7-10 business days, Professional in 2-3 weeks.',
+        q: 'How does the launch timeline work?',
+        a: 'After you review your homepage mockup and provide your fleet details and job-site photos, we build out your pages, quote forms, and local SEO structure based on plan scope and content readiness.',
       },
       {
-        q: 'Can I see a design before paying?',
-        a: 'Aurevane builds a free homepage mockup first so you can approve the direction.',
+        q: 'Can I see a design before starting?',
+        a: 'Yes. Aurevane builds a custom homepage mockup upfront so you can approve the direction before starting.',
       },
     ],
     relatedLinks: [
@@ -217,7 +197,7 @@ export const BLOG_POSTS: BlogPost[] = [
     intro:
       'Independent hauling operators win their highest-margin garage cleanouts and estate pickups when local homeowners spot them in the Google Map Pack before national franchise call centers. Turning local search into steady dispatch calls comes down to getting your Google Business Profile, service pages, reviews, and citations aligned cleanly.',
     datePublished: '2026-11-10',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-13',
     readingTime: '10 min read',
     sections: [
       {
@@ -374,16 +354,16 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h2: 'Our SEO Services for Junk Removal Companies',
         paragraphs: [
-          'If you want hands-on help instead of managing local search yourself, Aurevane Digital offers SEO services for a junk removal company through our Growth Partner plan ($750 upfront + $350/month; 3-month minimum, then month-to-month) and our Local SEO Expansion add-on (+$450).',
-          'Review full deliverables on our [packages page](/packages) or [contact Aurevane Digital](/contact) to see your homepage design before paying any deposit.',
+          `If you want hands-on help instead of managing local search yourself, Aurevane Digital offers managed website and local SEO subscriptions for junk removal companies through Growth (${growthRate}) and Essential (${essentialRate}), plus Custom quotes for multi-location operators.`,
+          'Review every plan feature and billing detail on our [packages page](/packages) or [contact Aurevane Digital](/contact) to request your custom homepage mockup upfront.',
         ],
         bullets: [
-          'Growth Partner ($750 upfront + $350/month; 3-month minimum, then month-to-month): Custom-coded website, Google Business Profile optimization, monthly local SEO work, and monthly performance report.',
-          'Local SEO Expansion (+$450 one-time add-on): Five additional city or service-area pages with structured local SEO and internal linking.',
-          'Professional one-time build (From $1,500 one-time, 2-3 weeks delivery): Custom multi-page website, quote/lead forms, local SEO schema, mobile-first build, and 100% source code ownership.',
-          'Payment terms: $750 upfront setup and one-time builds follow 50% deposit to begin, 50% before launch, with no hidden fees and source code ownership.',
-          'Cancellation: You can cancel anytime by emailing aurevanedigital@gmail.com at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period, or the end of the 3-month minimum if that is later. You will not be charged for any period after cancellation takes effect.',
-          'Guarantees & booked enquiries: We do not guarantee specific Google rankings or a set volume of leads. A booked enquiry is a genuine request from a real potential customer of your business, received through your website contact form, phone call, or booking tool, asking for a quote, estimate, or appointment. Spam, duplicates, test submissions, and enquiries from your own staff, family, or competitors do not count.',
+          `Essential (${essentialRate}): Custom website up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, Google Analytics and Search Console setup, 5 small website edits per month (up to 30 minutes each), and a monthly performance report.`,
+          `Growth (${growthRate}): Custom website up to 10 pages, full website copywriting and conversion-focused messaging, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated location or service-area pages, monthly content and SEO updates, call and form conversion tracking, 10 small website edits per month (up to 30 minutes each), monthly performance and SEO report, and priority email support.`,
+          'Custom (Custom quote): Multi-location architecture and territory pages, CRM/dispatch/lead-routing integrations, custom interactive estimators, and bespoke page counts.',
+          'Billing & 3-month minimum: Essential and Growth carry a 3-month minimum commitment, with the first month split 50% to start and 50% before launch, then billed monthly until cancelled.',
+          'Cancellation: Email aurevanedigital@gmail.com at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period or the end of the 3-month minimum, whichever is later, with no further charges after it takes effect.',
+          'Rights & expectations: You keep full rights to your domain, business content, photos, and customer leads while website code and templates remain managed by Aurevane Digital during your active subscription. We do not promise specific Google rankings or a fixed volume of leads.',
         ],
       },
     ],
@@ -433,7 +413,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'How much does junk removal SEO cost?',
-        a: 'At Aurevane Digital, Growth Partner (custom-coded website, Google Business Profile optimization, monthly local SEO work, and a monthly performance report) is $750 upfront + $350/month with a 3-month minimum, then month-to-month. You can also add Local SEO Expansion (five additional city or service-area pages with structured local SEO and internal linking) to a one-time build for +$450.',
+        a: `At Aurevane Digital, Growth is ${growthRate} (3-month minimum; first month split 50% to start and 50% before launch) and includes a custom website up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated location or service-area pages, monthly content and SEO updates, call/form tracking, 10 small monthly edits, and monthly performance and SEO reporting. Essential (${essentialRate}) covers up to 5 pages with basic on-page SEO, and multi-location builds use a Custom quote.`,
       },
       {
         q: 'Do I need a website for local SEO?',
@@ -453,11 +433,11 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'What Should a Junk Removal Website Include?',
     fullTitle: 'Junk Removal Website Checklist | Aurevane Digital',
     description:
-      'Essential checklist of junk removal website features: photo quote forms, truck volume guides, reviews, and fast mobile speed. See packages today.',
+      'Essential checklist of junk removal website features: photo quote forms, truck volume guides, reviews, and fast mobile speed. Compare managed plans.',
     intro:
       'When a homeowner needs a garage cleared before moving day or a contractor needs demolition debris hauled off site, your site has seconds to answer three questions: what you take, where you roll trucks, and how to book. Here is the complete conversion checklist along with concrete page examples.',
     datePublished: '2026-11-10',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-13',
     readingTime: '8 min read',
     sections: [
       {
@@ -471,7 +451,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'Junk Bolt Example: What a Conversion-Focused Junk Removal Site Looks Like',
         paragraphs: [
           'Browse local hauling websites across any US metro and a sharp divide appears immediately. Low-converting sites open with oversized generic stock photos, vague taglines about "friendly service," and a buried phone number tucked behind a crowded menu.',
-          'Featured in our portfolio showcase, our [Junk Bolt concept on Our Work](/our-work) demonstrates the opposite approach. Built specifically for residential cleanouts and commercial hauling, Junk Bolt replaces chaotic phone bidding with an above-the-fold layout focused on clear pricing, one-tap mobile calling, an interactive visual truck-bed volume calculator (1/4 bed, 1/2 bed, full bed), real-time territory route verification, eco-diversion certificate generation, and automated crew routing with SMS confirmation.',
+          'Featured in our portfolio showcase, our [Junk Bolt concept on Our Work](/our-work) demonstrates the opposite approach. Built specifically for residential cleanouts and commercial hauling, Junk Bolt replaces chaotic phone bidding with an above-the-fold layout focused on clear pricing, one-tap mobile calling, an interactive visual truck-bed volume calculator (1/4 bed, 1/2 bed, full bed), real-time territory route verification, eco-diversion certificate generation, and streamlined crew routing with SMS confirmation.',
         ],
         subsections: [
           {
@@ -504,7 +484,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Direct camera access for instantaneous snapshot submissions inside a 4-to-5 field quote form',
           'Interactive truck volume estimators showing fractional truckload tiers (quarter, half, full)',
           'Clear itemized checkboxes for heavy items like hot tubs, mattresses, concrete, and pianos',
-          'Automatic notifications alerting dispatchers the instant photos arrive',
+          'Instant notifications alerting dispatchers the instant photos arrive',
         ],
       },
       {
@@ -515,7 +495,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         bullets: [
           'Two-hour arrival window selection aligned with real crew availability',
-          'Automated confirmation notifications sent instantly via email and SMS',
+          'Instant confirmation notifications sent via email and SMS',
           'Optional webhook integration with compatible field service management platforms',
           'Clear ZIP code or city confirmation to avoid out-of-territory bookings',
         ],
@@ -537,7 +517,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'Detailed Service-Area Hubs and Fast Mobile Performance',
         paragraphs: [
           'Homeowners need immediate assurance that your trucks serve their exact township, subdivision, or county. Dedicated service-area hubs paired with fast cellular load times and clean analytics tracking ensure mobile visitors convert smoothly without bouncing back to Google.',
-          'Before hiring any agency or purchasing a pre-made template, test portfolio sites on your smartphone over cellular data and verify 100% code ownership. Explore our [website redesign for service businesses](/website-redesign), read our [8-point guide to choosing a junk removal web design agency](/blog/best-website-design-for-junk-removal-companies), review our [junk removal website cost breakdown](/blog/how-much-does-a-junk-removal-website-cost), or request a complimentary audit via our [contact page](/contact).',
+          'Before hiring any agency or purchasing a pre-made template, test portfolio sites on your smartphone over cellular data and confirm full rights to your domain, content, photos, and customer leads. Explore our [website redesign for service businesses](/website-redesign), read our [8-point guide to choosing a junk removal web design agency](/blog/best-website-design-for-junk-removal-companies), review our [junk removal website cost breakdown](/blog/how-much-does-a-junk-removal-website-cost), or request a complimentary audit via our [contact page](/contact).',
         ],
         bullets: [
           'Granular suburb directories listing target zip codes and regional municipalities',
@@ -559,7 +539,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     ctaBox: {
       heading: 'See a Custom Mockup Tailored to Your Hauling Fleet',
-      body: 'Want a clean, fast junk removal website designed around your service areas and pricing tiers? Inspect transparent packages or request a custom homepage preview first.',
+      body: 'Want a clean, fast junk removal website designed around your service areas and pricing tiers? Compare Essential and Growth plans or request a custom homepage preview first.',
       links: [
         { label: 'Web Design for Junk Removal Companies', to: '/junk-removal-website-design' },
         { label: 'View Packages & Pricing', to: '/packages' },
@@ -600,118 +580,105 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How Much Does a Junk Removal Website Cost?',
     fullTitle: 'Junk Removal Website Cost Guide | Aurevane Digital',
     description:
-      'See what drives junk removal website cost and compare our real packages and add-ons from $1,000 one-time or $750 upfront + $350/month.',
+      'Compare Essential ($297/month), Growth ($497/month), and Custom managed website subscriptions for junk removal companies.',
     intro:
-      'Quotes for a junk removal website vary widely depending on scope, features, and whether you own the finished site. Knowing what actually drives development cost—and seeing published package rates up front—helps hauling owners choose the right setup without guesswork or hidden retainers.',
+      'Quotes for a junk removal website vary widely depending on scope, ongoing support, and local SEO depth. Knowing what actually drives website cost—and seeing published managed subscription rates up front—helps hauling owners choose the right plan without guesswork.',
     datePublished: '2026-11-14',
-    dateModified: '2026-12-03',
+    dateModified: '2026-12-13',
     readingTime: '7 min read',
     sections: [
       {
         h2: 'What Drives the Cost of a Junk Removal Website',
         paragraphs: [
-          'Not every junk removal operator needs the exact same technical build on day one. Four practical factors determine whether a website fits a streamlined starter tier or requires a broader custom build:',
-          'Understanding those drivers lets you buy only what your crew will actually use, rather than paying monthly rent on bloated templates or unnecessary agency extras.',
+          'Not every junk removal operator needs the exact same technical build on day one. Four practical factors determine whether a website fits our Essential plan or calls for Growth or a Custom scope:',
+          'Understanding those drivers lets you choose only what your crew will actually use, rather than paying separately for fragmented hosting, security tools, and SEO vendors.',
         ],
         subsections: [
           {
             h3: 'Page Count and Service-Area Structure',
             paragraphs: [
-              'A single-page or 3-page website covering your core offer, service details, and quote form takes less writing and engineering time than a multi-page website with individual pages for furniture removal, appliance removal, estate cleanouts, construction debris, and surrounding cities.',
+              'A focused 5-page website covering your core offer, service details, and quote form takes less copywriting and engineering scope than a 10-page build with dedicated pages for furniture removal, appliance removal, estate cleanouts, construction debris, and surrounding locations.',
             ],
           },
           {
             h3: 'Quote Forms, Custom Volume Estimators, and Dispatch Routing',
             paragraphs: [
-              'Standard quote and click-to-call forms come included in starter builds, whereas custom interactive price or truck-volume calculators configured around your pricing rules and direct CRM lead routing add engineering scope.',
+              'Contact and quote request forms with click-to-call come included on Essential, while Growth calibrates quote and job intake forms specifically to your trade. Custom interactive estimators, scope calculators, and CRM or dispatch integrations are scoped under a Custom quote.',
             ],
           },
           {
             h3: 'Copywriting, Messaging, and Ongoing Local SEO',
             paragraphs: [
-              'Whether you provide rough notes for a streamlined launch or need dedicated trade messaging plus ongoing Google Business Profile optimization, monthly local SEO work, and performance reporting directly changes the package structure.',
+              'Essential includes website copywriting and basic on-page SEO alongside 5 small website edits per month. Growth expands into full website copywriting and conversion-focused messaging, Google Business Profile optimisation, ongoing monthly local SEO work, monthly content and SEO updates, call/form conversion tracking, and 10 small monthly edits.',
             ],
           },
         ],
         bullets: [
-          'Number of service and unique city/service-area pages included',
-          'Standard quote/photo intake vs. custom interactive calculators or CRM routing',
-          'Full brand messaging and conversion copywriting scope',
-          'One-time build ownership vs. bundled monthly local SEO management',
+          'Total page count (up to 5 pages in Essential vs. up to 10 pages in Growth vs. bespoke scope in Custom)',
+          'Basic on-page SEO vs. ongoing monthly local SEO work and Google Business Profile optimisation',
+          'Standard quote forms vs. trade-calibrated intake or custom CRM and estimator integrations',
+          '5 small monthly edits (up to 30 minutes each) vs. 10 small monthly edits and priority email support',
         ],
       },
       {
-        h2: 'Our Real Packages, Add-Ons, and Pricing Table',
+        h2: 'Our Managed Website Subscriptions and Pricing Table',
         paragraphs: [
-          'Below are our exact published packages, optional add-ons, and optional maintenance plan copied straight from our [packages and pricing page](/packages)—with zero invented market-average estimates. On every build, you see your homepage design before paying any deposit, and website builds follow 50% deposit to begin, 50% before launch with no hidden fees and source code ownership.',
-          'Whether you start with a custom one-time build for your [junk removal website design](/junk-removal-website-design) or combine your site with monthly local search support via [junk removal SEO services](/junk-removal-seo), every deliverable and rate is defined in writing up front.',
+          'Below are our exact published plans from our [packages and pricing page](/packages)—with hosting, SSL, security, and monthly edits included in the monthly rate. Essential ($297/month) and Growth ($497/month) carry a 3-month minimum, with the first month split 50% to start and 50% before launch.',
+          'Whether you start with a streamlined foundation for your [junk removal website design](/junk-removal-website-design) or pair your build with ongoing local search coverage via [junk removal SEO services](/junk-removal-seo), every deliverable and billing rule is written up front.',
         ],
         table: {
-          caption: 'Aurevane Digital Published Packages & Add-Ons (from /packages)',
-          headers: ['Package / Option', 'Price', 'Delivery / Terms', 'Included Scope'],
-          rows: [
-            ...PACKAGES_PAGE_TIERS.map((tier) => [
-              tier.badge ? `${tier.name} (${tier.badge})` : tier.name,
-              tier.price,
-              tier.subline || (tier.delivery ? `Delivery: ${tier.delivery}` : tier.subtitleTag),
-              tier.includes.join(', '),
-            ]),
-            ...PACKAGES_ADDONS.map((addon) => [
-              `Add-On: ${addon.name}`,
-              addon.price,
-              'Optional add-on',
-              addon.description,
-            ]),
-            [
-              WEBSITE_CARE_PLAN_CARD.name,
-              WEBSITE_CARE_PLAN_CARD.price,
-              WEBSITE_CARE_PLAN_CARD.availability,
-              `Includes ${WEBSITE_CARE_PLAN_CARD.includes}`,
-            ],
-          ],
+          caption: 'Aurevane Digital Managed Website Subscriptions (from /packages)',
+          headers: ['Plan', 'Monthly Rate', 'Billing Terms', 'Included Scope'],
+          rows: SUBSCRIPTION_PLANS.map((plan) => [
+            plan.featured ? `${plan.name} (Recommended for growth)` : plan.name,
+            `${plan.priceLabel}${plan.period}`,
+            plan.price === null
+              ? 'Scoped to requirements'
+              : '3-month minimum · 50% to start, 50% before launch (first month)',
+            plan.features.join(', '),
+          ]),
         },
       },
       {
-        h2: 'Choosing Between One-Time Builds and Growth Partner',
+        h2: 'Choosing Between Essential, Growth, and Custom',
         paragraphs: [
-          'Single-truck or newer hauling operators focused on launching fast can choose Essential (From $1,000 one-time, 7-10 business days delivery) for a custom-coded single-page or 3-page mobile-first site with click-to-call, quote form, and source code ownership. Larger operators expanding across multiple services often pick Professional (From $1,500 one-time, 2-3 weeks delivery) for a custom multi-page website, quote/lead forms, local SEO schema, and 100% source code ownership.',
-          'Operators who want their custom-coded website paired with active Google Business Profile optimization, monthly local SEO work, and a monthly performance report choose Growth Partner ($750 upfront + $350/month, 3-month minimum, then month-to-month). Multi-location fleets needing custom CRM routing and multi-location architecture can scope Enterprise & Multi-Unit (Custom quote, 4-6 weeks delivery).',
+          `Single-truck or newer hauling operators focused on credibility and quote capture can start with Essential (${essentialRate}), covering a custom website up to 5 pages, website copywriting, hosting and SSL, domain connection, mobile-responsive design, contact and quote request forms, click-to-call functionality, basic on-page SEO, Google Analytics and Search Console setup, website maintenance and security, 5 small website edits per month (up to 30 minutes each), and a monthly performance report.`,
+          `Established operators expanding into surrounding suburbs choose Growth (${growthRate}) for a custom website up to 10 pages, full website copywriting and conversion-focused messaging, Google Business Profile optimisation, ongoing monthly local SEO work, trade-calibrated intake forms, dedicated location or service-area pages, monthly content and SEO updates, call and form conversion tracking, backups, 10 small monthly edits, a monthly performance and SEO report, and priority email support. Multi-location fleets requiring CRM dispatch integrations or interactive calculators can request ${customPlan.name} (${customPlan.priceLabel}).`,
         ],
         bullets: [
-          PACKAGES_PAYMENT_NOTE,
-          'Add Local SEO Expansion (+$450) anytime for five additional city or service-area pages',
-          'Add Interactive Project Estimator (from +$550) or Premium Brand Messaging & Copywriting (+$400) as needed',
-          'Optional Website Care Plan ($150/month) available on Essential and Professional builds',
+          SUBSCRIPTION_TERMS.billingSetup.summary,
+          SUBSCRIPTION_TERMS.cancellation.summary,
+          SUBSCRIPTION_TERMS.rightsScope.summary,
         ],
       },
       {
-        h2: 'Hidden Costs and Ownership Pitfalls to Avoid',
+        h2: 'Hidden Costs, Domain Rights, and Cancellation Terms',
         paragraphs: [
-          'Before signing any website agreement, confirm three straightforward facts: who controls the domain name registrar, whether you receive 100% source code ownership, and what happens if you pause monthly services.',
-          'On Essential and Professional one-time builds, you own your code with no mandatory monthly retainer. If you already run a slow template site that locks you in, a clean [website redesign for service businesses](/website-redesign) moves your domain to fast custom code without losing your existing search equity.',
+          'Before starting any managed website plan, confirm three straightforward facts: who keeps control of the domain registration, what ongoing software costs remain separate, and how cancellation works.',
+          'With Aurevane Digital, you keep full rights to your registered domain name, supplied business content, project photos, and customer leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active. Domain registration renewals and any paid third-party tools you use remain separate. If you already run a slow legacy site, our [website redesign service](/website-redesign) transitions your domain cleanly while preserving search equity.',
         ],
       },
       {
         h2: 'How Hauling Owners Evaluate Website Value',
         paragraphs: [
-          'Treat your website as a direct dispatch tool rather than a passive brochure. Clear truck-load pricing context, fast cellular loading, click-to-call buttons, and mobile photo quote forms reduce phone tag and help homeowners book with confidence.',
-          'Review our [best junk removal website design agency checklist](/blog/best-website-design-for-junk-removal-companies), inspect our [junk removal website feature checklist and Junk Bolt example](/blog/what-should-a-junk-removal-website-include), or request your free homepage mockup on our [contact page](/contact) before paying a deposit.',
+          'Treat your website as a direct dispatch tool rather than a static brochure. Clear truck-load pricing context, fast cellular loading, click-to-call buttons, and mobile photo quote forms reduce phone tag and help homeowners request pickups with confidence.',
+          'Review our [best junk removal website design agency checklist](/blog/best-website-design-for-junk-removal-companies), inspect our [junk removal website feature checklist and Junk Bolt example](/blog/what-should-a-junk-removal-website-include), or request your custom homepage mockup on our [contact page](/contact).',
         ],
       },
     ],
     checklistBox: {
-      title: 'Questions to Ask Before Paying for a Junk Removal Website',
+      title: 'Questions to Ask Before Choosing a Junk Removal Website Subscription',
       items: [
-        'Can I see my custom homepage design before paying any deposit?',
-        'Do I receive 100% source code ownership on one-time website builds?',
-        'Are package prices, timelines, and payment milestones published clearly in writing?',
-        'Does the build load fast on mobile with click-to-call and a quote/photo form?',
-        'Are optional add-ons and ongoing plans clearly separated from the core build?',
+        'Are hosting, SSL, security updates, and monthly small website edits included in the monthly fee?',
+        'Do I keep full rights to my registered domain name, business content, photos, and customer leads?',
+        'Are minimum term, first-month billing split, and cancellation notice rules clearly published?',
+        'Does the build load fast on mobile with click-to-call and a quote or photo form?',
+        'Are Google Business Profile optimisation and service-area pages included as I grow?',
       ],
     },
     ctaBox: {
-      heading: 'Compare Real Website Packages for Your Hauling Business',
-      body: 'You see your homepage design before any deposit. Review exact published tiers on our packages page or request a free mockup today.',
+      heading: 'Compare Essential, Growth, and Custom Plans',
+      body: 'Review every plan deliverable, billing term, and comparison row on our packages page or request a custom homepage preview first.',
       links: [
         { label: 'View Packages & Pricing', to: '/packages' },
         { label: 'Web Design for Junk Removal Companies', to: '/junk-removal-website-design' },
@@ -720,23 +687,23 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'How much does a junk removal website cost at Aurevane Digital?',
-        a: 'Essential is From $1,000 one-time (7-10 business days delivery), Professional is From $1,500 one-time (2-3 weeks delivery), Growth Partner is $750 upfront + $350/month (3-month minimum, then month-to-month), and Enterprise & Multi-Unit is Custom quote (4-6 weeks delivery).',
+        a: `Essential is ${essentialRate} (up to 5 pages), Growth is ${growthRate} (up to 10 pages with Google Business Profile optimisation and ongoing monthly local SEO work), and Custom is scoped via custom quote for multi-location or CRM-integrated builds.`,
       },
       {
-        q: 'What add-ons are available if we need extra calculators or city pages?',
-        a: 'Available add-ons include Local SEO Expansion (+$450 for five additional city or service-area pages), Interactive Project Estimator (from +$550), Premium Brand Messaging & Copywriting (+$400), and CRM Integration & Lead Routing (custom quote).',
+        q: 'How do the 3-month minimum and first-month billing split work?',
+        a: 'Both Essential and Growth have a 3-month minimum commitment. Your first month is split into two payments: 50% to start and 50% before launch, then billed monthly until cancelled.',
       },
       {
-        q: 'Is a monthly plan required after a one-time website build?',
-        a: 'No. Essential and Professional one-time builds include 100% source code ownership with no mandatory monthly fee. An optional Website Care Plan ($150/month) covers hosting, updates, small edits, and uptime monitoring.',
+        q: 'What is included in small monthly website edits?',
+        a: 'Essential includes 5 small website edits per month and Growth includes 10 small website edits per month (up to 30 minutes each)—such as swapping cleanout photos, adjusting pricing notes, or updating service coverage.',
       },
       {
-        q: 'How do payment terms work?',
-        a: 'You see your homepage design before any deposit. Website builds are 50% deposit to begin and 50% before launch with no hidden fees. On Growth Partner, the $350/month plan has a 3-month minimum, then goes month-to-month.',
+        q: 'How do I cancel my subscription?',
+        a: 'Email aurevanedigital@gmail.com at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period or the end of the 3-month minimum, whichever is later, with no charges after it takes effect.',
       },
       {
-        q: 'Do I own my website source code and domain?',
-        a: 'Yes. On one-time builds you receive 100% source code ownership with zero lock-in fees or per-lead charges.',
+        q: 'What rights do I keep to my domain, photos, and customer leads?',
+        a: 'You always retain full rights to your domain, supplied business content, project photos, and customer leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
       },
     ],
     relatedLinks: [
@@ -752,93 +719,83 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How Much Does a Contractor Website Cost? (2026)',
     fullTitle: 'Contractor Website Cost (2026) | Aurevane Digital',
     description:
-      '2026 breakdown of contractor website pricing from $1,000, payment milestones, ownership rights, and hidden fees to avoid. View transparent packages.',
+      '2026 breakdown of contractor website pricing from $297/month, managed hosting and SEO scope, client rights, and hidden fees to avoid.',
     intro:
-      'In 2026, homeowners and commercial project managers judge a contracting business within seconds on mobile—yet quotes for a contractor website still swing wildly from $300 template builds to $25,000 retainers. Here is how one-time custom pricing, payment milestones, and full ownership compare.',
+      'In 2026, homeowners and commercial project managers judge a contracting business within seconds on mobile—yet contractor website quotes still span everything from DIY site builders to five-figure agency contracts. Here is how managed website subscriptions, client rights, and ongoing scope compare.',
     datePublished: '2026-11-10',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-13',
     readingTime: '7 min read',
     sections: [
       {
         h2: 'What Shapes Contractor Website Pricing in 2026',
         paragraphs: [
-          'For general contractors, remodelers, roofers, and specialty trades, evaluating the true cost of [contractor website design](/contractor-website-design) starts with understanding what separates a real bidding asset from a generic brochure template.',
-          'The meaningful factors determining real-world cost are custom mobile architecture, structured quote qualification tools, city-level local SEO depth, authentic project gallery presentation, and whether you actually own the finished codebase.',
+          'For general contractors, remodelers, roofers, and specialty trades, evaluating the true cost of [contractor website design](/contractor-website-design) starts with understanding what separates a reliable lead-generation asset from an unmaintained brochure.',
+          'The meaningful factors determining cost are custom mobile architecture, page count, trade copywriting, local SEO depth, hosting/security management, and ongoing edit support:',
         ],
         bullets: [
-          'Essential foundation starting at ' + essentialPrice + ' (' + essentialTurnaround + ') for clean, fast trade authority',
-          'Professional flagship starting at ' + proPrice + ' (' + proTurnaround + ') with custom copywriting, multi-page SEO, and quote workflows',
-          'Growth Partner ($1,000 setup + $600/mo, 3-month minimum billed after launch) bundling custom site + ongoing local SEO',
-          'Enterprise custom platforms (' + enterpriseTurnaround + ') for multi-division and multi-unit firms',
+          `Essential (${essentialRate}): Custom website up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, and 5 small monthly edits`,
+          `Growth (${growthRate}): Custom website up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits`,
+          'Custom (Custom quote): Multi-location architecture, CRM/dispatch/lead-routing integrations, and custom interactive estimators',
+          '3-month minimum on Essential and Growth, with the first month split 50% to start and 50% before launch',
         ],
       },
       {
-        h2: 'Comparing DIY Builders, Agency Leases, and One-Time Custom Builds',
+        h2: 'Comparing DIY Builders, Upfront Agencies, and Managed Website Subscriptions',
         paragraphs: [
-          'DIY drag-and-drop platforms look inexpensive upfront but routinely leave contractors paying ongoing subscription fees for slow themes and weak local schema. Meanwhile, lease-style agencies tie your domain to multi-year retainers where your site can be taken offline if you leave.',
-          'A one-time custom build from our [packages and pricing page](/packages) turns your investment into a permanent digital asset. Both Essential (' +
-            essentialPrice +
-            ') and Professional (' +
-            proPrice +
-            ') operate on transparent 50% deposit and 50% pre-launch completion milestones—with full ownership of your domain, code, and leads.',
+          'DIY drag-and-drop platforms look inexpensive upfront but leave contractors spending weekends writing copy, fixing broken mobile layouts, and configuring local schema alone. Traditional upfront agencies often charge large project fees upfront and then add separate hosting, security, and hourly change invoices every time you need a new photo or service update.',
+          `A managed website subscription on our [packages and pricing page](/packages) bundles custom development, copywriting, hosting, SSL, security maintenance, and small monthly edits into ${essentialRate} (Essential) or ${growthRate} (Growth)—while you keep full rights to your domain, business content, photos, and customer leads.`,
         ],
         bullets: [
           'Clean custom code outperforms heavy visual builders on cellular connections',
-          'Zero per-lead markup or restrictive proprietary hosting lock-in',
-          'License, liability insurance, and bonding trust signals placed across key templates',
-          'Optional ' + carePlan.name + ' (' + carePlan.price + ' ' + carePlan.priceSuffix + ') available post-launch for hosting, updates, and small edits',
+          'Hosting, SSL, security maintenance, and monthly small edits included in one monthly rate',
+          'License, liability insurance, and bonding trust signals placed across key layouts',
+          'Cancel by emailing aurevanedigital@gmail.com at least 7 days before your next billing date',
         ],
       },
       {
-        h2: 'Choosing the Right Investment Tier for Your Trade',
+        h2: 'Choosing the Right Plan for Your Trade',
         paragraphs: [
-          'Newer single-truck or specialty residential operators—including [mobile detailing](/mobile-detailing-website-design), [roofing](/roofing-website-design), and local [fence installers](/fence-company-website-design)—can launch cleanly with the Essential platform in ' +
-            essentialTurnaround +
-            '.',
-          'Expanding [home service companies](/home-services-website-design), [general contractors](/general-contractor-website-design), [electrical contractors](/electrical-contractor-website-design), and [excavation firms](/excavation-company-website-design) benefit strongly from Professional multi-page architecture, full copywriting, and optional interactive scope estimators (starting at +$550).',
+          'Newer single-truck or specialty residential operators—including [mobile detailing](/mobile-detailing-website-design), [roofing](/roofing-website-design), and local [fence installers](/fence-company-website-design)—often start cleanly on Essential (' +
+            essentialRate +
+            ').',
+          'Expanding [home service companies](/home-services-website-design), [general contractors](/general-contractor-website-design), [electrical contractors](/electrical-contractor-website-design), and [excavation firms](/excavation-company-website-design) targeting multiple suburbs benefit from Growth (' +
+            growthRate +
+            ') with Google Business Profile optimisation, dedicated location pages, and ongoing monthly local SEO work, while multi-location operations scope a Custom quote.',
         ],
         bullets: [
-          'Essential (' + essentialPrice + ', ' + essentialTurnaround + '): custom 1-page site, mobile-first layout, quote/contact form',
-          'Professional (' + proPrice + ', ' + proTurnaround + '): multi-page custom site, brand copywriting included, on-page SEO, quote forms',
-          'Enterprise & Multi-Unit (' + enterpriseTurnaround + '): custom quote, CRM integration, and lead routing',
+          `Essential (${essentialRate}): Custom up to 5 pages, mobile-first layout, quote/contact forms, GA4 & Search Console, 5 small monthly edits`,
+          `Growth (${growthRate}): Up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO, 10 small monthly edits, priority email support`,
+          'Custom (Custom quote): Multi-location territory pages, CRM and dispatch integrations, and custom interactive calculators',
         ],
       },
       {
-        h2: 'Evaluating ROI, Milestones, and Hidden Fees to Avoid',
+        h2: 'Evaluating Billing Terms, Client Rights, and Separate Costs',
         paragraphs: [
-          'Avoid contracts holding domains hostage, steep annual plugin license renewals, or per-lead surcharges. Domain registration renewals and optional third-party tools (such as external CRM subscriptions or paid call tracking) sit transparently under your own company accounts rather than buried agency markups.',
-          'Considering typical residential or commercial contract values across trades, capturing even a single additional qualified project covers a custom one-time build many times over. If you already run an older site, learn how a [website redesign for service businesses](/website-redesign) upgrades speed while preserving search equity, or explore [why contractors need a project gallery](/blog/why-contractors-need-a-project-gallery) and [request a free mockup](/contact) today.',
+          'Avoid agreements that lock your domain name under an agency registrar account or hide per-lead surcharges inside fine print. Domain registration renewals and any external third-party software tools (such as paid CRMs or call tracking platforms) remain separate and registered under your own business.',
+          'Considering typical residential or commercial contract values across trades, capturing qualified inquiries consistently covers a predictable monthly website subscription many times over. If you already run an older site, learn how a [website redesign for service businesses](/website-redesign) upgrades speed while preserving search equity, or explore [why contractors need a project gallery](/blog/why-contractors-need-a-project-gallery) and [request a free mockup](/contact) today.',
         ],
       },
     ],
     faqs: [
       {
-        q: 'What is a fair budget for a custom contractor website in 2026?',
-        a: 'Independent and regional contractors typically invest ' +
-          essentialPrice +
-          ' to ' +
-          proPrice +
-          ' one-time for a custom, mobile-first website with local SEO structure and 100% code ownership, or choose Growth Partner ($1,000 setup + $600/mo) for ongoing SEO.',
+        q: 'What does a managed contractor website cost at Aurevane Digital?',
+        a: `Essential is ${essentialRate} (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is ${growthRate} (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Multi-location or CRM-integrated builds are scoped via Custom quote.`,
       },
       {
-        q: 'Are there mandatory ongoing monthly retainers after launch?',
-        a: 'No on Essential and Professional packages. Both are one-time build fees where you keep 100% ownership of your code. An optional Care Plan (' +
-          carePlan.price +
-          ' ' +
-          carePlan.priceSuffix +
-          ') is separate, and Growth Partner ($600/mo, 3-month minimum) bundles monthly local SEO if desired.',
+        q: 'How do the 3-month minimum and first-month split work?',
+        a: 'Both Essential and Growth carry a 3-month minimum commitment. Your first month is split 50% to start and 50% before launch, then billed monthly until cancelled.',
       },
       {
-        q: 'How do 50/50 payment milestones work?',
-        a: 'Website builds begin with a 50% deposit, with the remaining 50% due before launch and final handover.',
+        q: 'How does cancellation work if we decide to stop later?',
+        a: 'Email aurevanedigital@gmail.com at least 7 days before your next billing date. Cancellation takes effect at the end of the current billing period or the end of the 3-month minimum, whichever is later, with no charges after it takes effect.',
       },
       {
-        q: 'What ongoing costs should a contractor budget for outside web design?',
-        a: 'Domain registration renewals and any external third-party software tools (such as your own CRM or call tracking) remain separate and registered directly under your business.',
+        q: 'What ongoing costs sit outside the subscription?',
+        a: 'Your domain registration renewal and any paid third-party tools or software subscriptions you choose to use remain billed separately under your own accounts.',
       },
       {
-        q: 'Why not just build a website myself on a generic site builder?',
-        a: 'Generic DIY builders frequently suffer from sluggish mobile loading, rigid templates, and weak local SEO schema. When bidding five-figure jobs, a custom-built website establishes the credibility needed to win bids.',
+        q: 'What rights do we keep to our domain, content, and leads?',
+        a: 'You keep full rights to your registered domain, supplied business content, project photos, and incoming customer leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
       },
     ],
     relatedLinks: [

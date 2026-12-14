@@ -334,7 +334,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               Frequently Asked Questions
             </h2>
             <p className="text-sm text-[#59544E] font-light leading-relaxed">
-              Straightforward details regarding our website build process, turnaround expectations, and transparent costs.
+              Straightforward details regarding our website build process, managed scope, and monthly subscription plans.
             </p>
           </div>
 

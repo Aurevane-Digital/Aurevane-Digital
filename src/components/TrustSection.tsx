@@ -34,18 +34,18 @@ export const TrustSection: React.FC = () => {
             <div className="lg:col-span-6 space-y-4">
               <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#B89255] font-bold">
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Full Ownership &amp; Trust Signals</span>
+                <span>Client Rights &amp; Trust Signals</span>
               </div>
 
               <h2
                 id="ownership-trust-heading"
                 className="font-serif text-2xl sm:text-3xl md:text-4xl text-white font-normal leading-tight"
               >
-                You own your website. Domain, code and leads are yours. No lock-in contracts.
+                Your domain, content, photos, and customer leads always stay yours.
               </h2>
 
               <p className="text-xs sm:text-sm text-[#D9D0C3] font-light leading-relaxed">
-                Every website we build is delivered as an independent business asset you control outright. Your domain registration, source code repository, analytics accounts, and incoming customer inquiries remain completely yours without proprietary builder subscriptions or agency hostage clauses.
+                Every website subscription includes dedicated hosting, SSL, security updates, and monthly edits managed by Aurevane Digital while your plan is active—while your domain name, analytics accounts, business copy, and incoming leads stay under your control.
               </p>
             </div>
 

@@ -123,7 +123,7 @@ export const IndustriesPage: React.FC = () => {
             </h1>
 
             <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed mb-8">
-              Every trade wins work differently. An emergency septic call requires instant dispatch visibility, while an excavation contractor needs blueprint uploads and equipment credibility. Explore how we build fast, custom websites across our eight core service industries—starting at $1,000 and launching in 7-10 business days.
+              Every trade wins work differently. An emergency septic call requires instant dispatch visibility, while an excavation contractor needs blueprint uploads and equipment credibility. Explore how we build fast, custom websites across our eight core service industries—with managed website subscriptions starting at $297/month.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -236,7 +236,7 @@ export const IndustriesPage: React.FC = () => {
                 Not sure which package fits your company best?
               </h2>
               <p className="text-xs md:text-sm text-[#D9D0C3] font-light leading-relaxed">
-                Essential builds start at $1,000 (7-10 business days) and Professional builds start at $1,500. Request a free homepage mockup first—zero obligation.
+                Essential starts at $297/month (up to 5 pages, website copywriting, hosting/SSL, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO, and 10 small monthly edits), with a 3-month minimum and 50/50 first-month split. Request a free homepage mockup first.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0 w-full lg:w-auto">

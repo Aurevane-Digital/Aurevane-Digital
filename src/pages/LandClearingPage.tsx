@@ -10,7 +10,7 @@ export const LandClearingPage: React.FC = () => {
       serviceType="Land Clearing Website Design"
       eyebrow="Acreage & Forestry Mulching"
       h1="Land Clearing Website Design That Brings In Acreage Quote Requests"
-      intro="Bespoke land clearing website design for forestry mulching, brush clearing, lot preparation, and right-of-way crews across the United States. Showcase dramatic before-and-after acreage transformations, display track-loader and mulcher specs clearly, and qualify parcel sizes before rolling equipment—starting at $1,000."
+      intro="Bespoke land clearing website design for forestry mulching, brush clearing, lot preparation, and right-of-way crews across the United States. Showcase dramatic before-and-after acreage transformations, display track-loader and mulcher specs clearly, and qualify parcel sizes before rolling equipment—managed plans from $297/month."
       ctaText="Get a Free Land Clearing Mockup"
       problemsHeading="Problems Your Land Clearing Website Must Solve"
       problemsIntro="Hauling heavy track loaders and drum mulchers onto raw timber parcels requires real preparation. Generic contractor websites attract tiny backyard inquiries instead of profitable acreage."
@@ -86,22 +86,22 @@ export const LandClearingPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Share your mulching and clearing capabilities plus target counties. We craft a tailored homepage mockup so you review the layout risk-free.',
+            'Share your mulching and clearing capabilities plus target counties. We craft a tailored homepage mockup upfront so you review the direction first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We code your before-and-after galleries, acreage quote intake, method comparisons, and county SEO pages with zero bloat.',
+            'We code your before-and-after galleries, acreage quote intake, method comparisons, copywriting, and county SEO pages cleanly.',
         },
         {
           step: '03',
-          title: 'Launch in 7-10 Days',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential builds launch in 7-10 business days on fast hosting, sending qualified parcel quote requests straight to your inbox.',
+            'Your land clearing website launches on managed hosting with SSL, security maintenance, monthly reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary="Essential land clearing websites start at a one-time $1,000 investment and launch in 7-10 business days. Professional packages start at $1,500 and add multi-county SEO pages, interactive acreage qualifiers, and full copywriting."
+      pricingSummary="Essential land clearing websites are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch."
       faqs={[
         {
           q: 'Can the quote form ask for acreage, tree density, and parcel photos?',
@@ -112,12 +112,12 @@ export const LandClearingPage: React.FC = () => {
           a: 'Yes. Separating selective forestry mulching from root grubbing and debris haul-off educates landowners on soil retention and cost differences, leading to cleaner bid expectations.',
         },
         {
-          q: 'How long does it take to build a land clearing contractor website?',
-          a: 'Our Essential website launches in 7-10 business days from $1,000. Larger Professional platforms with county landing hubs launch within 2-3 weeks from $1,500.',
+          q: 'How much does a land clearing contractor website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits), both with a 3-month minimum and 50% to start / 50% before launch first-month split.',
         },
         {
-          q: 'Do we keep full ownership of our photos, copy, and website code?',
-          a: 'Yes. Upon completion, you own 100% of the domain, custom code, and project galleries with no proprietary builder lock-in or mandatory monthly fees.',
+          q: 'What rights do we keep over our domain, photos, and customer leads?',
+          a: 'You retain full rights to your registered domain, business content, project photography, and incoming parcel leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
         },
       ]}
       relatedIndustries={[

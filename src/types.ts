@@ -17,20 +17,16 @@ export interface CaseStudy {
   };
 }
 
-export interface ServicePackage {
-  id: string;
+export interface SubscriptionPlan {
+  id: 'essential' | 'growth' | 'custom';
   name: string;
-  badge?: string;
-  tagline: string;
-  price: string;
-  pricePrefix?: string;
-  priceNum: number;
-  paymentType?: string;
-  featured?: boolean;
-  description: string;
+  price: number | null;
+  priceLabel: string;
+  period: string;
+  positioning: string;
   features: string[];
-  bestFor: string;
-  turnaround: string;
+  ctaLabel: string;
+  featured: boolean;
 }
 
 export interface AuditFormState {

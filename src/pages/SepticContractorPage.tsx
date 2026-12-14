@@ -10,7 +10,7 @@ export const SepticContractorPage: React.FC = () => {
       serviceType="Septic Contractor Website Design"
       eyebrow="Pumping, Inspection & Install"
       h1="Septic Contractor Website Design Built to Capture Emergency Calls"
-      intro="Conversion-driven septic contractor website design for septic pumping, tank inspection, drain-field repair, and new system installation companies across the United States. Turn panicked backup searches into immediate dispatch calls while qualifying routine pumping and real-estate inspection requests—starting at $1,000."
+      intro="Conversion-driven septic contractor website design for septic pumping, tank inspection, drain-field repair, and new system installation companies across the United States. Turn panicked backup searches into immediate dispatch calls while qualifying routine pumping and real-estate inspection requests—managed plans from $297/month."
       ctaText="Get a Free Septic Website Mockup"
       problemsHeading="Problems Your Septic Company Website Must Solve"
       problemsIntro="Septic buyers fall into two very different camps: stressed homeowners with an alarm sounding at midnight and buyers or builders scheduling inspections and new drain-field installs."
@@ -23,7 +23,7 @@ export const SepticContractorPage: React.FC = () => {
         {
           title: 'Mixing Pumping Calls With Full Drain-Field Bids',
           description:
-            'Sending $350 routine pump-outs and $20,000+ leach-field replacements through identical forms wastes office time on both ends.',
+            'Sending routine pump-outs and $20,000+ leach-field replacements through identical forms wastes office time on both ends.',
         },
         {
           title: 'Missing Real-Estate & County Permit Trust',
@@ -86,22 +86,22 @@ export const SepticContractorPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Send your truck services, licensing details, and service counties. We create a custom homepage concept mockup free before any payment.',
+            'Send your truck services, licensing details, and service counties. We create a custom homepage concept mockup upfront so you can review it first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We code your emergency call bars, pumping and installation quote funnels, service pages, and local SEO structure clean from scratch.',
+            'We code your emergency call bars, pumping and installation quote funnels, service pages, copywriting, and local SEO structure clean from scratch.',
         },
         {
           step: '03',
-          title: 'Launch in 7-10 Days',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential septic contractor websites launch in 7-10 business days, routing calls and quote leads directly to your dispatch team.',
+            'Your septic contractor website launches on managed hosting with SSL, security maintenance, monthly reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary="Essential septic contractor websites start at $1,000 one-time with a 7-10 business day turnaround. Professional packages start at $1,500 and add multi-county service-area SEO hubs, full trade copywriting, and custom pumping/install estimators."
+      pricingSummary="Essential septic contractor websites are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch."
       faqs={[
         {
           q: 'How does the website handle emergency backups versus routine pumping?',
@@ -112,12 +112,12 @@ export const SepticContractorPage: React.FC = () => {
           a: 'Yes. We customize form fields to collect tank access status, approximate gallonage, driveway length, and inspection deadlines so your pump operators arrive prepared.',
         },
         {
-          q: 'How much does a septic contractor website cost and how fast is launch?',
-          a: 'One-time pricing starts at $1,000 for our Essential package (7-10 business days) and $1,500 for our Professional package (2-3 weeks) with zero mandatory monthly retainers.',
+          q: 'How much does a septic contractor website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits), both with a 3-month minimum and 50% to start / 50% before launch first-month split.',
         },
         {
           q: 'Do you optimize the site for outlying rural towns and counties?',
-          a: 'Yes. We structure dedicated county and rural community service-area sections alongside clean Schema.org markup so homeowners outside main metro centers find your fleet.',
+          a: 'Yes. Growth includes dedicated location or service-area pages within a 10-page custom site, alongside clean Schema.org markup so homeowners outside main metro centers find your fleet.',
         },
       ]}
       relatedIndustries={[

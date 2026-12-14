@@ -44,7 +44,7 @@ export const TermsPage: React.FC = () => {
 
             {/* Legal review recommended before major changes */}
             <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
-              Effective Date: December 6, 2026. These Terms govern the use of this website operated by Aurevane Digital and outline our standard commercial engagement framework.
+              Last updated: 13 December 2026. These Terms govern the use of this website operated by Aurevane Digital and outline our standard managed website subscription framework.
             </p>
           </div>
         </div>
@@ -86,41 +86,45 @@ export const TermsPage: React.FC = () => {
               2. Website Use &amp; Concept Portfolio
             </h2>
             <p>
-              This website provides informational overviews of web design and local SEO services for trade contractors and home service businesses. Portfolio examples labeled &ldquo;Concept Project&rdquo; demonstrate architectural layout and conversion capabilities created by Aurevane Digital and do not represent endorsements by third parties.
+              This website provides informational overviews of managed website subscriptions and local SEO services for trade contractors and home service businesses. Portfolio examples labeled &ldquo;Concept Project&rdquo; demonstrate architectural layout and conversion capabilities created by Aurevane Digital and do not represent endorsements by third parties.
             </p>
             <p>
-              Submitting an inquiry or complimentary audit request does not form a binding services contract until deliverables, pricing, and timelines are confirmed in a written agreement.
+              Submitting an inquiry or complimentary website check does not form a binding services contract until plan scope, billing terms, and deliverables are confirmed in a written agreement.
             </p>
           </div>
 
           <div className="space-y-3 pt-8 border-t border-[#D9D0C3]/60">
             <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal">
-              3. Project Pricing, Deposits &amp; Ownership
+              3. Subscription Pricing &amp; Project Terms
             </h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong className="font-medium text-[#141210]">Homepage Preview:</strong>{' '}
-                As stated on our site, you see your homepage design before any deposit is required.
+                <strong className="font-medium text-[#141210]">Essential ($297/month):</strong>{' '}
+                Includes a custom website up to 5 pages, professional website copywriting, hosting and SSL, domain connection, mobile-responsive design, contact and quote request forms, click-to-call functionality, basic on-page SEO, Google Analytics and Search Console setup, website maintenance and security, 5 small website edits per month (up to 30 minutes each), and a monthly performance report.
               </li>
               <li>
-                <strong className="font-medium text-[#141210]">One-Time Website Builds:</strong>{' '}
-                Standard payment schedule is 50% deposit to begin work and 50% before final launch and handover. Final project fees depend on agreed scope.
+                <strong className="font-medium text-[#141210]">Growth ($497/month):</strong>{' '}
+                Includes everything in Essential, plus a custom website up to 10 pages, full website copywriting and conversion-focused messaging, Google Business Profile optimisation, ongoing monthly local SEO work, quote and job intake forms calibrated to your trade, dedicated location or service-area pages, monthly content and SEO updates, call and form conversion tracking, website maintenance, backups, and security updates, 10 small website edits per month (up to 30 minutes each), a monthly performance and SEO report, and priority email support.
               </li>
               <li>
-                <strong className="font-medium text-[#141210]">Source Code Ownership:</strong>{' '}
-                Upon completion and full payment, 100% of your custom website source code transfers to you, with no proprietary platform lock-in.
+                <strong className="font-medium text-[#141210]">Custom Plan:</strong>{' '}
+                Custom quote scoped for multi-location operators, bespoke page counts, CRM or dispatch integrations, and tailored estimators.
+              </li>
+              <li>
+                <strong className="font-medium text-[#141210]">Minimum Term &amp; First-Month Billing:</strong>{' '}
+                Essential and Growth require a 3-month minimum commitment. The first month is split 50% to start work and 50% before launch, followed by monthly billing until cancelled.
               </li>
               <li>
                 <strong className="font-medium text-[#141210]">Refunds:</strong>{' '}
-                The 50% deposit is fully refundable on written request within 7 days if work has not started. Once work has started, the deposit is non-refundable. The remaining 50% is due before launch and is non-refundable once the website is delivered. Monthly fees are not refunded for a billing period that has already begun.
+                The first month&apos;s upfront 50% is refundable on written request within 7 days if work has not started. Once work has started, that payment is non-refundable. The second 50% due before launch is non-refundable once the website is delivered. Active monthly subscription fees are not refunded for a billing period that has already begun.
               </li>
               <li>
-                <strong className="font-medium text-[#141210]">Revisions:</strong>{' '}
-                Each package includes 2 rounds of revisions within the agreed scope. Extra rounds or new features are quoted separately.
+                <strong className="font-medium text-[#141210]">Monthly Edits &amp; Third-Party Costs:</strong>{' '}
+                Included monthly edits (5 on Essential, 10 on Growth, up to 30 minutes each) cover routine updates within plan scope; structural additions outside scope are quoted separately. Domain registration (under your registrar account) and paid third-party tools or subscriptions are billed separately.
               </li>
               <li>
                 <strong className="font-medium text-[#141210]">Client Content:</strong>{' '}
-                You agree to provide text, images, logos, and access in a timely way. Delays may move the launch date. You confirm you own or have permission to use everything you give us.
+                You agree to provide text, images, logos, and access in a timely way. Delays may move the launch date. You confirm you own or have permission to use everything you provide to us.
               </li>
             </ul>
             {/* Legal review recommended before major changes */}
@@ -128,35 +132,14 @@ export const TermsPage: React.FC = () => {
 
           <div className="space-y-3 pt-8 border-t border-[#D9D0C3]/60">
             <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal">
-              4. Recurring Monthly Plans, Auto-Renewal &amp; Cancellation
+              4. Monthly Subscriptions, Renewal &amp; Cancellation
             </h2>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>
-                <strong className="font-medium text-[#141210]">Growth Partner:</strong>{' '}
-                $750 upfront setup + $350/month billed monthly after launch. Includes a 3-month minimum commitment, then renews monthly until cancelled. After the 3-month minimum, you may cancel anytime by emailing{' '}
-                <a
-                  href="mailto:aurevanedigital@gmail.com"
-                  className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
-                >
-                  aurevanedigital@gmail.com
-                </a>
-                .
-              </li>
-              <li>
-                <strong className="font-medium text-[#141210]">Optional Website Care Plan:</strong>{' '}
-                $150/month billed monthly, optional on Essential and Professional builds. Renews monthly until cancelled by emailing{' '}
-                <a
-                  href="mailto:aurevanedigital@gmail.com"
-                  className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
-                >
-                  aurevanedigital@gmail.com
-                </a>
-                .
-              </li>
-            </ul>
+            <p>
+              Essential ($297/month) and Growth ($497/month) carry a 3-month minimum commitment. After launch, monthly billing continues on your monthly schedule until cancelled.
+            </p>
             {/* Legal review recommended before major changes */}
             <p>
-              You can cancel anytime by emailing{' '}
+              To cancel your subscription, email{' '}
               <a
                 href="mailto:aurevanedigital@gmail.com"
                 className="font-medium text-[#141210] underline underline-offset-4 hover:text-[#9E5249]"
@@ -173,24 +156,20 @@ export const TermsPage: React.FC = () => {
             </h2>
             {/* Legal review recommended before major changes */}
             <p>
-              As stated in our Packages FAQ and terms, we do not guarantee specific Google search rankings or a fixed volume of leads or booked jobs.
-            </p>
-            <p>
-              <strong className="font-medium text-[#141210]">Booked Enquiry Definition:</strong>{' '}
-              A booked enquiry is a genuine request from a real potential customer of your business, received through your website contact form, phone call, or booking tool, asking for a quote, estimate, or appointment. Spam, duplicates, test submissions, and enquiries from your own staff, family, or competitors do not count.
-            </p>
-            <p>
-              <strong className="font-medium text-[#141210]">Guarantee Disclaimer:</strong>{' '}
-              Lead or enquiry guarantees apply only as described on the Packages page and depend on the booked-enquiry definition above. Results depend on factors outside our control, such as your market, pricing, and response time.
+              We focus on clean engineering, conversion structure, local SEO deliverables, and monthly reporting. We do not promise or guarantee specific Google search rankings, map-pack placements, or a fixed volume of leads or booked jobs. Results depend on factors outside our control, such as your local competition, market demand, pricing, and response time.
             </p>
           </div>
 
           <div className="space-y-3 pt-8 border-t border-[#D9D0C3]/60">
             <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal">
-              6. Limitation of Liability &amp; Governing Law
+              6. Rights, Liability &amp; Governing Law
             </h2>
             {/* Legal review recommended before major changes */}
             <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong className="font-medium text-[#141210]">Client Rights &amp; Managed Scope:</strong>{' '}
+                You retain full rights to your domain name, supplied business copy, project photos, and customer leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active. Third-party assets such as fonts, stock images, and software libraries stay under their own licences. We may show the finished work in our portfolio unless you ask us in writing not to.
+              </li>
               <li>
                 <strong className="font-medium text-[#141210]">Limitation of Liability:</strong>{' '}
                 To the maximum extent permitted by law, Aurevane Digital is not liable for indirect or consequential losses, including lost profits, lost leads, or lost business. Our total liability for any claim is limited to the fees you paid us in the 3 months before the claim. Nothing in these terms excludes liability that cannot be excluded by law.
@@ -198,10 +177,6 @@ export const TermsPage: React.FC = () => {
               <li>
                 <strong className="font-medium text-[#141210]">Indemnification:</strong>{' '}
                 You agree to cover Aurevane Digital for claims arising from content you supply that infringes someone else&apos;s rights or is unlawful.
-              </li>
-              <li>
-                <strong className="font-medium text-[#141210]">Intellectual Property:</strong>{' '}
-                Once you have paid in full, you own the final custom website design and content made for you. We keep rights to our pre-existing tools, templates, code components, and methods. Third-party assets such as fonts, stock images, and software libraries stay under their own licences. We may show the finished work in our portfolio unless you ask us in writing not to.
               </li>
               <li>
                 <strong className="font-medium text-[#141210]">Governing Law:</strong>{' '}

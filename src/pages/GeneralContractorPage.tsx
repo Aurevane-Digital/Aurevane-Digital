@@ -1,12 +1,12 @@
 import React from 'react';
 import { ServicePageTemplate, ServiceSection } from '../components/ServicePageTemplate';
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 
 export const GeneralContractorPage: React.FC = () => {
-  const essentialPrice = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.price || '$1,000';
-  const proPrice = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.price || '$1,500';
-  const essentialTime = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.turnaround || '7 to 10 Business Days';
-  const proTime = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.turnaround || '2 to 3 Weeks';
+  const essentialPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+  const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+  const essentialRate = `${essentialPlan.priceLabel}${essentialPlan.period}`;
+  const growthRate = `${growthPlan.priceLabel}${growthPlan.period}`;
 
   const sections: ServiceSection[] = [
     {
@@ -32,7 +32,7 @@ export const GeneralContractorPage: React.FC = () => {
         'Budget tier selectors that set realistic investment expectations early in the conversation',
         'Target start date and permit status fields to assess project readiness and scheduling viability',
         'Blueprint and design sketch upload capabilities supporting architectural PDF files',
-        'Automated intake summary notifications routed immediately to project estimators',
+        'Instant intake summary notifications routed immediately to project estimators',
       ],
     },
     {
@@ -52,7 +52,7 @@ export const GeneralContractorPage: React.FC = () => {
       h2: 'A Transparent Four-Stage Construction Process in Your Own Voice',
       paragraphs: [
         'Many homeowners dread remodeling or building because they fear unexpected change orders, endless delays, and radio silence from project managers. A high-caliber design-build firm website design dismantles these fears by illustrating your exact construction process from initial discovery to final punch-list handover.',
-        'We structure your operational roadmap into clear, client-friendly milestones written in the contractor’s own authentic words: Initial Consultation, Architectural Feasibility & Pre-Construction, Transparent Contract & Permitting, and Active Construction & Handover. Setting clear expectations builds immediate confidence and positions your firm as an organized, professional partner.',
+        'We structure your operational roadmap into clear, client-friendly milestones written in the contractor’s own authentic words: Initial Consultation, Architectural Feasibility & Pre-Construction, Transparent Contract & Permitting, and Active Construction & Handover. Setting clear expectations builds immediate confidence and positions your firm as an organized, reliable partner.',
       ],
       bullets: [
         'Step-by-step pre-construction and feasibility explanation eliminating project mystery',
@@ -78,21 +78,21 @@ export const GeneralContractorPage: React.FC = () => {
       h2: 'Authentic Customer Reviews, CRM Integration, and Call Tracking',
       paragraphs: [
         'Reputation is the lifeblood of general contracting. Our digital platforms synchronize authentic reviews directly from verified platforms, allowing potential clients to read unvarnished feedback from real community homeowners and commercial clients.',
-        'Furthermore, your GC lead generation website can connect with compatible construction CRM workflows through our optional CRM Integration & Lead Routing enhancement scoped per project. Dynamic call tracking ensures your team measures which marketing channels, project categories, and geographic territories produce your most profitable building contracts.',
+        'Furthermore, under a Custom subscription scope, your GC website can integrate directly with compatible construction CRM and dispatch routing workflows alongside call and form conversion tracking included on Growth.',
       ],
       bullets: [
         'Direct feed of authentic customer testimonials synchronized with Google Business Profile',
-        'Optional webhook and CRM lead routing pipelines (scoped separately per project)',
-        'Dynamic call tracking to evaluate marketing source attribution across phone leads',
-        'Google Analytics 4 event logging measuring form submissions, blueprint uploads, and calls',
+        'CRM, dispatch, and lead-routing integrations scoped via Custom plan',
+        'Call and form conversion tracking included in Growth',
+        'Google Analytics and Search Console setup measuring form submissions and calls',
       ],
     },
   ];
 
   const faqs = [
     {
-      q: 'How much does a general contractor website design cost?',
-      a: `Our general contractor website design packages feature one-time project pricing with no mandatory monthly retainer. Our Essential package starts at ${essentialPrice} (delivered in ${essentialTime}), and our Professional package with multi-page project case studies, custom scope estimators, and local SEO starts at ${proPrice} (delivered in ${proTime}). Full details—including optional monthly plans—are available on our packages page.`,
+      q: 'How much does a general contractor website subscription cost?',
+      a: `Our managed website subscriptions start at ${essentialRate} for Essential (up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, and 5 small monthly edits) and ${growthRate} for Growth (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch. Multi-location or CRM-integrated builds are scoped under a Custom quote.`,
     },
     {
       q: 'What should a general contractor website include to win more bids?',
@@ -107,8 +107,8 @@ export const GeneralContractorPage: React.FC = () => {
       a: 'We integrate structured budget range selectors into your estimate forms. By setting clear minimum project tiers and asking questions about architectural drawing status and target start dates, low-intent inquiries are naturally filtered out before your team invests time in site visits.',
     },
     {
-      q: 'Can website leads route automatically into our construction CRM?',
-      a: 'Yes. Through our optional CRM Integration & Lead Routing enhancement (scoped per project), inquiry forms can connect with compatible construction management platforms so new project inquiries immediately notify your project managers.',
+      q: 'Can website leads route into our construction CRM?',
+      a: 'Yes. Standard quote intake notifications go straight to your email on Essential and Growth, while direct CRM, dispatch, and lead-routing integrations are available under our Custom subscription plan.',
     },
     {
       q: 'Will my website show up in ChatGPT, Perplexity or Google AI Overviews?',

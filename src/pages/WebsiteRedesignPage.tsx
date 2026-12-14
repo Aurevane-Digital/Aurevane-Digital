@@ -1,11 +1,12 @@
 import React from 'react';
 import { ServicePageTemplate, ServiceSection } from '../components/ServicePageTemplate';
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 
 export const WebsiteRedesignPage: React.FC = () => {
-  const essentialPrice = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.price || '$1,000';
-  const proPrice = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.price || '$1,500';
-  const essentialTime = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.turnaround || '7 to 10 Business Days';
+  const essentialPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+  const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+  const essentialRate = `${essentialPlan.priceLabel}${essentialPlan.period}`;
+  const growthRate = `${growthPlan.priceLabel}${growthPlan.period}`;
 
   const sections: ServiceSection[] = [
     {
@@ -61,16 +62,16 @@ export const WebsiteRedesignPage: React.FC = () => {
       ],
     },
     {
-      h2: 'Reliable Hosting, Ongoing Maintenance, and 100% Code Ownership',
+      h2: 'Managed Hosting, Ongoing Maintenance, and Clear Client Rights',
       paragraphs: [
-        'Many agency redesigns lock contractors into restrictive proprietary website builders with mandatory ongoing platform fees, where you lose your entire site the moment you cancel. We reject that business model entirely.',
-        'With Aurevane Digital, you retain 100% ownership of your website source code, visual assets, and content. We deploy your site on fast, reliable hosting with SSL, and optional ongoing technical care is available separately through our Website Care plan on our packages page whenever you want routine maintenance and updates.',
+        'Many contractors get stuck managing fragile plugins, expired SSL certificates, and outdated copy on their own after an agency finishes a build. Our managed website subscription keeps hosting, security, updates, and monthly edits handled for you under one straightforward monthly rate.',
+        'You always retain full rights to your registered domain name, supplied business content, job-site photos, and incoming customer leads. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active so we can handle hosting, backups, and monthly updates cleanly.',
       ],
       bullets: [
-        'Full ownership of all custom code, assets, and project files with no vendor lock-in',
-        'Fast, reliable global edge hosting with automatic SSL certificates',
+        'Full rights to your domain, business content, photos, and customer leads',
+        'Fast, reliable global edge hosting with managed SSL certificates included',
         'Clean static frontend architecture that avoids unnecessary database or plugin overhead',
-        'Optional ongoing care and content updates available through our Website Care plan on the packages page',
+        'Ongoing maintenance, security, and monthly small website edits included in every plan',
       ],
     },
   ];
@@ -81,20 +82,20 @@ export const WebsiteRedesignPage: React.FC = () => {
       a: 'We take concrete steps to protect your search equity. We inventory every existing indexed page, preserve high-ranking URL paths, configure comprehensive 301 redirects, and maintain on-page keyword relevance alongside improved mobile speed and structured schema.',
     },
     {
-      q: 'How much does a complete website redesign cost?',
-      a: `Our website redesign packages are one-time project fees with no mandatory monthly retainer. Our Essential package starts at ${essentialPrice} (delivered in ${essentialTime}) for essential high-converting local service sites, while our Professional package starts at ${proPrice} and includes multi-city SEO architecture and full website copywriting. Optional monthly care and SEO plans are available separately on our packages page.`,
+      q: 'How much does a managed website redesign cost?',
+      a: `Our managed website subscriptions start at ${essentialRate} for Essential (up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, and 5 small monthly edits) and ${growthRate} for Growth (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both include a 3-month minimum with the first month split 50% to start and 50% before launch. Larger rebuilds are scoped under a Custom quote.`,
     },
     {
-      q: 'How long does a typical contractor website redesign take?',
-      a: 'Most website redesigns are engineered, reviewed, and deployed within two to three weeks once project details and brand assets are collected. We work efficiently to minimize any downtime or disruption to your daily operations.',
+      q: 'How does the website redesign process work?',
+      a: 'We start by auditing your existing site URLs, content, and service territories, then design your new homepage concept before building out pages, 301 redirects, and quote forms. Timelines depend on plan scope and asset readiness, and we handle the migration smoothly to minimize disruption.',
     },
     {
-      q: 'Do we own the website after the redesign is finished?',
-      a: 'Yes, absolutely. You receive complete, 100% ownership of your source code, design assets, and content. We never hold your website hostage or lock you into proprietary website builder subscriptions.',
+      q: 'What rights do we keep over our domain, content, and leads after the redesign?',
+      a: 'You always retain full rights to your registered domain name, business content, photos, and every customer lead. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
     },
     {
       q: 'What do we need to provide before you begin our redesign?',
-      a: 'We only need your current website address, your logo, high-resolution photos of recent jobs or equipment, and a list of your primary service offerings and service areas. If you lack photos or need help with copy, we assist in organizing your content.',
+      a: 'We only need your current website address, your logo, high-resolution photos of recent jobs or equipment, and a list of your primary service offerings and service areas. If you lack photos or need help with copy, our subscription plans include copywriting support.',
     },
   ];
 

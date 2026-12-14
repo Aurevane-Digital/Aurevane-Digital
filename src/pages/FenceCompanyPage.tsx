@@ -10,7 +10,7 @@ export const FenceCompanyPage: React.FC = () => {
       serviceType="Fence Company Website Design"
       eyebrow="Residential & Commercial Fencing"
       h1="Fence Company Website Design Built to Turn Yard Searches Into Estimates"
-      intro="Custom mobile-first fence company website design for wood privacy, vinyl, ornamental aluminum, chain-link, and commercial gate installers across the United States. Combine emergency storm-repair tap-to-call triggers, linear-footage quote forms, and before-and-after material galleries—live in 7-10 business days from $1,000."
+      intro="Custom mobile-first fence company website design for wood privacy, vinyl, ornamental aluminum, chain-link, and commercial gate installers across the United States. Combine emergency storm-repair tap-to-call triggers, linear-footage quote forms, and before-and-after material galleries—managed plans from $297/month."
       ctaText="Get a Free Fence Website Mockup"
       problemsHeading="Problems Your Fence Company Website Must Solve"
       problemsIntro="Homeowners walk their property line on weekends comparing cedar, vinyl, and black aluminum. If your website hides styles or lets tiny patch repairs waste estimator mileage, margins shrink fast."
@@ -86,22 +86,22 @@ export const FenceCompanyPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Tell us which fence materials you install and the towns you cover. We build a free homepage concept mockup before any commitment.',
+            'Tell us which fence materials you install and the towns you cover. We build a homepage concept mockup upfront so you can review the direction first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We code your material galleries, linear-footage estimate forms, repair tap-to-call triggers, and local service pages cleanly.',
+            'We code your material galleries, linear-footage estimate forms, repair tap-to-call triggers, copywriting, and local service pages cleanly.',
         },
         {
           step: '03',
-          title: 'Launch in 7-10 Days',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential fence company websites go live in 7-10 business days, giving your estimators pre-qualified property leads daily.',
+            'Your fence company website launches on managed hosting with SSL, security maintenance, monthly reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary="Essential fence contractor websites start at $1,000 one-time and launch in 7-10 business days. Professional packages start at $1,500 and add multi-city local SEO pages, full copywriting, and interactive linear-footage scope estimators."
+      pricingSummary="Essential fence contractor websites are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch."
       faqs={[
         {
           q: 'Can homeowners pick their fence material and estimate footage in the quote form?',
@@ -112,12 +112,12 @@ export const FenceCompanyPage: React.FC = () => {
           a: 'Group before-and-after photos by material—wood privacy, vinyl, black aluminum, and commercial chain-link—with brief captions noting post depth, concrete footings, and sloped-grade installation.',
         },
         {
-          q: 'What does a custom fence company website cost?',
-          a: 'Our one-time Essential package starts at $1,000 (live in 7-10 business days), while our Professional package starts at $1,500 (2-3 weeks) with expanded material pages and multi-city SEO.',
+          q: 'What does a custom fence company website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits), both with a 3-month minimum and 50% to start / 50% before launch first-month split.',
         },
         {
-          q: 'Do we keep full control of our domain, galleries, and incoming leads?',
-          a: 'Yes. You own 100% of the domain, source code, photography, and every estimate inquiry with zero per-lead fees or agency contracts.',
+          q: 'What rights do we keep over our domain, galleries, and incoming leads?',
+          a: 'You retain full rights to your registered domain, supplied content, project photography, and every incoming estimate inquiry. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
         },
       ]}
       relatedIndustries={[

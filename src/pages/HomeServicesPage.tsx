@@ -1,11 +1,12 @@
 import React from 'react';
 import { ServicePageTemplate, ServiceSection } from '../components/ServicePageTemplate';
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 
 export const HomeServicesPage: React.FC = () => {
-  const essentialPrice = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.price || '$1,000';
-  const proPrice = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.price || '$1,500';
-  const essentialTime = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.turnaround || '7 to 10 Business Days';
+  const essentialPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+  const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+  const essentialRate = `${essentialPlan.priceLabel}${essentialPlan.period}`;
+  const growthRate = `${growthPlan.priceLabel}${growthPlan.period}`;
 
   const sections: ServiceSection[] = [
     {
@@ -44,8 +45,8 @@ export const HomeServicesPage: React.FC = () => {
       bullets: [
         'Touch-calibrated scheduling selectors for routine service windows',
         'Instant photo and video upload for fast remote repair assessments',
-        'Direct integration with dispatch and routing CRM platforms',
-        'Automated confirmation notifications sent to customers upon receipt',
+        'Custom CRM and dispatch routing integrations available on Custom scope',
+        'Instant confirmation notifications sent to customers upon receipt',
       ],
     },
     {
@@ -55,18 +56,18 @@ export const HomeServicesPage: React.FC = () => {
         'By organizing your coverage into structured community hubs, your business establishes clear local relevance for neighborhood searches while demonstrating the scale and capacity required to handle regional commercial facilities.',
       ],
       bullets: [
-        'Structured county and suburban municipality landing silos',
+        'Dedicated location and service-area pages on Growth and Custom plans',
         'Verified Google Business Profile review embeds at key decision points',
         'Clear proof of insurance, bonding, and state trade licensing credentials',
-        '100% clean custom codebase owned entirely by your business upon completion',
+        'Full client rights to your domain, content, photos, and customer leads',
       ],
     },
   ];
 
   const faqs = [
     {
-      q: 'How much does a home services website design package cost?',
-      a: `We offer one-time project pricing with no mandatory monthly retainer (optional Website Care and Growth & SEO plans are available separately). Our Essential package starts at ${essentialPrice} (delivered in ${essentialTime}) for a mobile-first 3-page foundation, while our Professional platform starts at ${proPrice} and includes multi-city SEO architecture, custom scope estimators, and full website copywriting. Review our full deliverables on our packages page.`,
+      q: 'How much does a home services website subscription cost?',
+      a: `We offer managed website subscriptions starting with Essential at ${essentialRate} (custom website up to 5 pages, website copywriting, hosting and SSL, basic on-page SEO, and 5 small monthly edits) and Growth at ${growthRate} (up to 10 pages, full conversion messaging, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits). Both have a 3-month minimum with the first month split 50% to start and 50% before launch. Multi-location builds are scoped under a Custom quote.`,
     },
     {
       q: 'How quickly can homeowners schedule emergency or routine calls through the website?',
@@ -74,11 +75,11 @@ export const HomeServicesPage: React.FC = () => {
     },
     {
       q: 'Can our website handle multiple service territories across different counties?',
-      a: 'Yes. Our architectures support structured regional and suburban service-area hubs, allowing your company to expand ranking and booking coverage into surrounding affluent zip codes without creating duplicate content.',
+      a: 'Yes. Growth includes dedicated location or service-area pages within a 10-page custom site, and Custom quotes support multi-location architecture and territory pages for larger operators.',
     },
     {
-      q: 'Are your websites built on WordPress themes or proprietary website builder platforms?',
-      a: 'Neither. We build modern, lightweight static React and TypeScript architectures engineered for fast performance, minimal third-party maintenance dependencies, and full 100% client code ownership upon project completion.',
+      q: 'Are your websites built on WordPress themes or proprietary drag-and-drop tools?',
+      a: 'No. We build modern, lightweight React and TypeScript architectures engineered for fast performance and managed hosting, security, backups, and monthly edits—while you retain full rights to your domain, business content, photos, and customer leads.',
     },
     {
       q: 'How does the website showcase customer reviews and trade licenses?',
@@ -86,7 +87,7 @@ export const HomeServicesPage: React.FC = () => {
     },
     {
       q: 'Will our home services company appear in ChatGPT or Google AI Overviews?',
-      a: 'No web agency can guarantee specific inclusion in AI-generated answers or search engine algorithms. What we focus on is building clean semantic code, comprehensive service FAQs, accurate Schema.org LocalBusiness markup, and fast, reliable load times that provide search crawlers and AI models with the precise, structured data needed to recommend your business.',
+      a: 'No web agency can guarantee specific inclusion in AI-generated answers or search engine rankings. What we focus on is building clean semantic code, comprehensive service FAQs, accurate Schema.org LocalBusiness markup, and fast, reliable load times that provide search crawlers with structured information about your business.',
     },
   ];
 

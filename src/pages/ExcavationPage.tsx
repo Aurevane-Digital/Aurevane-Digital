@@ -11,7 +11,7 @@ export const ExcavationPage: React.FC = () => {
       serviceType="Excavation Company Website Design"
       eyebrow="Earthworks & Site Prep"
       h1="Excavation Company Website Design Built to Win More Bid Requests"
-      intro="Custom excavation company website design for grading, trenching, foundation prep, and site-work contractors across the United States. Built to prove machine capacity, accept civil plans online, and convert commercial estimators and property owners into qualified bid calls starting at $1,000."
+      intro="Custom excavation company website design for grading, trenching, foundation prep, and site-work contractors across the United States. Built to prove machine capacity, accept civil plans online, and convert commercial estimators and property owners into qualified bid calls—managed plans from $297/month."
       ctaText="Get a Free Excavation Mockup"
       problemsHeading="Problems Your Excavation Website Must Solve"
       problemsIntro="General contractors and land developers size up earthwork subs online in thirty seconds. Generic brochure templates cost you profitable civil and residential pads before an estimator ever dials your number."
@@ -38,7 +38,7 @@ export const ExcavationPage: React.FC = () => {
         },
       ]}
       includesHeading="What Every Excavation Website Build Includes"
-      includesIntro="Every excavation build ships cleanly coded from the ground up with zero plugin bloat and 100% client ownership."
+      includesIntro="Every excavation build ships cleanly coded from the ground up with managed hosting, security updates, and full client rights to your domain, photos, and leads."
       includes={[
         {
           title: 'Dedicated Service Pages',
@@ -95,34 +95,34 @@ export const ExcavationPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Tell us your services, fleet highlights, and target counties. We craft a custom homepage concept mockup before you spend a dollar.',
+            'Tell us your services, fleet highlights, and target counties. We craft a custom homepage concept mockup upfront so you can review the direction first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'Once approved, we code your responsive pages, bid intake forms, equipment galleries, and local SEO schema cleanly from scratch.',
+            'Once approved, we code your responsive pages, bid intake forms, equipment galleries, copywriting, and local SEO schema cleanly from scratch.',
         },
         {
           step: '03',
-          title: 'Fast Launch',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential excavation builds launch in 7-10 business days on fast cloud hosting with 100% code and domain ownership transferred to you.',
+            'Your excavation site launches on fast managed hosting with SSL, security maintenance, monthly reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary="Our Essential excavation website package starts at $1,000 one-time and launches in 7-10 business days. Need multi-county SEO pages, copywriting, and expanded bid estimators? Our Professional package starts at $1,500 with zero mandatory retainers."
+      pricingSummary="Essential managed website subscriptions are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch. Multi-location or CRM-integrated sites are scoped under a Custom quote."
       faqs={[
         {
-          q: 'How much does an excavation company website cost?',
-          a: 'Our Essential excavation website starts at a one-time $1,000 fee and goes live in 7-10 business days. The Professional package starts at $1,500 and adds multi-city local SEO pages, full copywriting, and custom bid-scope forms.',
+          q: 'How much does an excavation company website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, full conversion copywriting, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits). Both have a 3-month minimum with the first month split 50% to start and 50% before launch.',
         },
         {
           q: 'Can general contractors upload site plans or blueprints on the quote form?',
           a: 'Yes. We configure bid request forms with clean attachment fields so builders and engineers can upload grading plans, surveys, or job-site photos alongside target dates and parcel info.',
         },
         {
-          q: 'Do we keep ownership of our website code and domain after launch?',
-          a: 'Yes, 100%. Unlike agencies that rent templates with ongoing platform fees, you own every line of production code, design assets, and incoming bid leads outright.',
+          q: 'What rights do we keep over our domain, content, and bid leads?',
+          a: 'You keep full rights to your registered domain, business content, job-site photos, and every incoming bid lead. Website code, design templates, and proprietary components stay managed by Aurevane Digital while your subscription is active.',
         },
         {
           q: 'What should an excavation contractor show to win higher-value bids?',

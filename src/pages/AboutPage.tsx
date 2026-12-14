@@ -4,7 +4,7 @@ import { Compass, Sparkles, Zap, Gauge, Building2, ArrowRight, ShieldCheck, Chec
 import { SEO } from '../components/SEO';
 import { MagneticWrap } from '../components/MagneticButton';
 import { getSeo } from '../data/seoRoutes';
-import { SERVICE_PACKAGES, MONTHLY_RETAINERS } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 import { buildWebPageSchema } from '../utils/schema';
 
 export const AboutPage: React.FC = () => {
@@ -20,10 +20,8 @@ export const AboutPage: React.FC = () => {
       }),
     [s.title, s.description]
   );
-  const essentialPrice = SERVICE_PACKAGES.find((p) => p.id === 'starter')?.price || '$1,000';
-  const proPrice = SERVICE_PACKAGES.find((p) => p.id === 'professional')?.price || '$1,500';
-  const carePlan = MONTHLY_RETAINERS.find((r) => r.id === 'website-care') || MONTHLY_RETAINERS[0];
-  const growthPlan = MONTHLY_RETAINERS.find((r) => r.id === 'growth-seo') || MONTHLY_RETAINERS[1];
+  const essentialPrice = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential')?.priceLabel || '$297';
+  const growthPrice = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth')?.priceLabel || '$497';
   const pillars = [
     {
       num: '01',
@@ -137,10 +135,10 @@ export const AboutPage: React.FC = () => {
                 The studio builds bespoke websites featuring clean editorial typography, fast mobile-first page speeds, structured local SEO markup, and intake workflows designed around phone calls, photo quotes, and online bookings.
               </p>
               <p>
-                Website projects are delivered as one-time fees—with our Essential package starting at {essentialPrice} and our Professional package starting at {proPrice}—under clear delivery timelines and no mandatory monthly retainer. Optional {carePlan.name} ({carePlan.price} {carePlan.priceSuffix}) and {growthPlan.name} ({growthPlan.price} {growthPlan.priceSuffix}) plans are billed separately.
+                Websites are delivered as managed monthly subscriptions—Essential at {essentialPrice}/month (up to 5 pages) and Growth at {growthPrice}/month (up to 10 pages, Google Business Profile optimisation, and ongoing local SEO), both with a 3-month minimum commitment—alongside custom quotes for multi-location operators.
               </p>
               <p>
-                Clients retain 100% unconditional ownership of all custom source code, design assets, and domain configurations upon completion of their build.
+                Clients retain full rights to their registered domain name, business content, project photos, and customer leads, while Aurevane Digital manages the website code, hosting, SSL, and ongoing updates during an active subscription.
               </p>
               <p>
                 Direct project inquiries and diagnostic website audits can be requested online or by emailing aurevanedigital@gmail.com.
@@ -233,7 +231,7 @@ export const AboutPage: React.FC = () => {
             See the Difference in Action
           </h2>
           <p className="text-xs sm:text-sm text-[#59544E] font-light leading-relaxed max-w-xl mx-auto">
-            Experience our interactive frame-by-frame portfolio or explore our transparent project pricing.
+            Experience our interactive frame-by-frame portfolio or explore our managed subscription plans.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <MagneticWrap className="w-full sm:w-auto">

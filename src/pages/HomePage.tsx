@@ -64,8 +64,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
     },
     {
       num: '03',
-      title: 'Conversion Funnels & Turnkey Handover',
-      desc: 'Tested across mobile devices with instant lead alerts, local SEO schema, and 100% client code ownership upon launch.',
+      title: 'Conversion Funnels & Managed Launch',
+      desc: 'Tested across mobile devices with clean conversion tracking, local SEO structure, and managed hosting and updates.',
     },
   ];
 
@@ -488,7 +488,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
                   Local Service Business Website Development
                 </h2>
                 <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-                  Fast, custom-coded web development built without bulky CMS templates or vulnerable plugins. You receive 100% source code ownership and reliable cloud hosting. Optional monthly plans, no lock-in on one-time builds.
+                  Fast, custom-coded web development built without bulky CMS templates or vulnerable plugins. Every subscription includes managed hosting, SSL, and ongoing monthly maintenance.
                 </p>
               </div>
 
@@ -678,7 +678,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAuditGenerated }) => {
               How We Build Your Digital Advantage
             </h2>
             <p className="text-xs md:text-sm text-[#59544E] font-light leading-relaxed">
-              Every project is personally directed by our principal team, operating with architectural rigor and transparent milestones. No retainer required on website builds.
+              Every site is personally directed by our studio team, combining custom engineering, conversion copywriting, and ongoing monthly management.
             </p>
           </div>
 

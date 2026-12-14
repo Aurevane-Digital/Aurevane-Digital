@@ -10,7 +10,7 @@ export const MobileDetailingPage: React.FC = () => {
       serviceType="Mobile Detailing Website Design"
       eyebrow="On-Site Automotive Care"
       h1="Mobile Detailing Website Design With Package Booking Built In"
-      intro="Booking-ready mobile detailing website design for independent detail vans, paint correction specialists, and ceramic coating studios across the United States. Display transparent sedan, SUV, and truck package tiers, highlight interior and gloss transformations, and verify ZIP-code travel radiuses—live in 7-10 business days from $1,000."
+      intro="Booking-ready mobile detailing website design for independent detail vans, paint correction specialists, and ceramic coating studios across the United States. Display transparent sedan, SUV, and truck package tiers, highlight interior and gloss transformations, and verify ZIP-code travel radiuses—managed plans from $297/month."
       ctaText="Get a Free Detailing Website Mockup"
       problemsHeading="Problems Your Mobile Detailing Website Must Solve"
       problemsIntro="Car owners book mobile detailers for convenience. Every extra text back-and-forth over vehicle size, water/power access, or pricing sends impatient drivers straight to another operator."
@@ -86,38 +86,38 @@ export const MobileDetailingPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Share your package menu, vehicle upcharges, and service radius. We design a free custom homepage mockup before you pay.',
+            'Share your package menu, vehicle upcharges, and service radius. We design a custom homepage mockup upfront so you can review the layout first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We build your vehicle package tables, booking forms or external scheduler links, transformation galleries, and local SEO pages.',
+            'We build your vehicle package tables, booking forms or external scheduler links, transformation galleries, copywriting, and local SEO pages.',
         },
         {
           step: '03',
-          title: 'Launch in 7-10 Days',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential detailing websites go live in 7-10 business days, connecting straight to your phone, calendar, or CRM.',
+            'Your detailing website launches on managed hosting with SSL, security maintenance, monthly reporting, and small website edits included.',
         },
       ]}
-      pricingSummary="Our Essential mobile detailing website starts at $1,000 one-time and launches in 7-10 business days. Professional packages start at $1,500 and add interactive package calculators, multi-city suburb pages, and custom copywriting."
+      pricingSummary="Essential mobile detailing subscriptions are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both have a 3-month minimum with the first month split 50% to start and 50% before launch."
       faqs={[
         {
           q: 'Can the website connect to our existing detailing booking software?',
-          a: 'Yes. We can link directly to your booking calendar (such as Urable, Housecall Pro, or Square) or configure a clean multi-step vehicle booking request form.',
+          a: 'Yes. We can link directly to your booking calendar (such as Urable, Housecall Pro, or Square) or configure a clean multi-step vehicle booking request form; deeper CRM or dispatch integrations are scoped under a Custom quote.',
         },
         {
           q: 'Should mobile detailers show starting prices on their website?',
           a: 'Yes. Clear starting prices across sedan, SUV, and full-size truck tiers filter out bargain hunters and encourage higher-margin interior and ceramic upgrades.',
         },
         {
-          q: 'How much does a mobile detailing website cost and how quickly does it launch?',
-          a: 'Essential builds start at $1,000 one-time and launch in 7-10 business days. Professional builds start at $1,500 and typically deploy in 2-3 weeks with zero mandatory retainers.',
+          q: 'How much does a mobile detailing website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits). Both include a 3-month minimum with the first month split 50% to start and 50% before launch.',
         },
         {
           q: 'Do you set up pages for surrounding suburbs and recurring fleet accounts?',
-          a: 'Yes. We include dedicated service-area sections for adjacent neighborhoods plus clear commercial fleet wash and recurring maintenance membership blocks.',
+          a: 'Yes. Growth includes dedicated location or service-area pages within a 10-page custom site, plus clear fleet wash and maintenance sections.',
         },
       ]}
       relatedIndustries={[

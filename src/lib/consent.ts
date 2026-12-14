@@ -3,13 +3,20 @@ export type ConsentStatus = 'accepted' | 'declined';
 const CONSENT_STORAGE_KEY = 'aurevane_cookie_consent';
 const GTM_CONTAINER_ID = 'GTM-K3C2NHXV';
 const GTM_SCRIPT_ID = 'aurevane-gtm-script';
-export const OPEN_COOKIE_BANNER_EVENT = 'aurevane:open-cookie-banner';
 
 declare global {
+  interface Navigator {
+    globalPrivacyControl?: boolean;
+  }
   interface Window {
     dataLayer?: Array<Record<string, unknown>>;
     __aurevaneGtmLoaded?: boolean;
   }
+}
+
+export function isGlobalPrivacyControlEnabled(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return navigator.globalPrivacyControl === true;
 }
 
 export function getStoredConsent(): ConsentStatus | null {
@@ -36,6 +43,7 @@ export function saveConsent(status: ConsentStatus): void {
 
 export function loadGtmScript(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (isGlobalPrivacyControlEnabled() || getStoredConsent() === 'declined') return;
   if (window.__aurevaneGtmLoaded || document.getElementById(GTM_SCRIPT_ID)) return;
 
   window.__aurevaneGtmLoaded = true;
@@ -50,9 +58,4 @@ export function loadGtmScript(): void {
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`;
   document.head.appendChild(script);
-}
-
-export function reopenCookieConsentBanner(): void {
-  if (typeof window === 'undefined') return;
-  window.dispatchEvent(new CustomEvent(OPEN_COOKIE_BANNER_EVENT));
 }

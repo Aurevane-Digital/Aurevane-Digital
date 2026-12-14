@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { startPreload } from './lib/frameCache';
+import { loadGtmScript } from './lib/consent';
 import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -31,8 +32,8 @@ import { BlogPage } from './pages/BlogPage';
 import { PostPage } from './pages/PostPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
-import { CaseStudy, ServicePackage, AuditReportData } from './types';
-import { SERVICE_PACKAGES } from './data/packages';
+import { CaseStudy, SubscriptionPlan, AuditReportData } from './types';
+import { SUBSCRIPTION_PLANS } from './data/packages';
 import { ArrowUp } from 'lucide-react';
 import { useEditorialScrollMotion } from './hooks/useEditorialScrollMotion';
 
@@ -40,7 +41,6 @@ import { CaseStudyModal } from './components/CaseStudyModal';
 import { AuditReportModal } from './components/AuditReportModal';
 import { BookingModal } from './components/BookingModal';
 import { LegalModal } from './components/LegalModal';
-import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 function AppShell() {
   const location = useLocation();
@@ -50,7 +50,7 @@ function AppShell() {
   // Modals state
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const [auditReport, setAuditReport] = useState<AuditReportData | null>(null);
-  const [bookingPackage, setBookingPackage] = useState<ServicePackage | null>(null);
+  const [bookingPackage, setBookingPackage] = useState<SubscriptionPlan | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -62,14 +62,14 @@ function AppShell() {
     }, 4500);
   };
 
-  const handleSelectPackage = (pkg: ServicePackage) => {
+  const handleSelectPackage = (pkg: SubscriptionPlan) => {
     setBookingPackage(pkg);
     setIsBookingModalOpen(true);
   };
 
   const handleBookSimilar = (_study: CaseStudy) => {
-    const pro = SERVICE_PACKAGES.find((p) => p.id === 'professional') || SERVICE_PACKAGES[1];
-    setBookingPackage(pro);
+    const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
+    setBookingPackage(growthPlan);
     setIsBookingModalOpen(true);
   };
 
@@ -163,8 +163,6 @@ function AppShell() {
         onOpenTermsModal={() => setLegalModal('terms')}
       />
 
-      <CookieConsentBanner />
-
       {/* Minimal Floating Scroll-to-Top Button */}
       <div className="fixed bottom-6 right-6 z-40">
         <motion.button
@@ -197,7 +195,7 @@ function AppShell() {
             onClose={() => setAuditReport(null)}
             onBookCure={() => {
               setAuditReport(null);
-              setBookingPackage(SERVICE_PACKAGES[1]);
+              setBookingPackage(SUBSCRIPTION_PLANS[1]);
               setIsBookingModalOpen(true);
             }}
           />
@@ -242,6 +240,7 @@ function AppShell() {
 export function AppRoot() {
   useEffect(() => {
     startPreload();
+    loadGtmScript();
   }, []);
 
   return (

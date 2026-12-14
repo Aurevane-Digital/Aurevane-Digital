@@ -13,8 +13,8 @@ interface ProcessStep {
 const PROCESS_STEPS: ProcessStep[] = [
   {
     num: '01',
-    title: 'Strategy and free mockup',
-    body: 'Before you commit a dollar, we study your top local competitors, high-margin services, and target ZIP codes—then design a bespoke homepage mockup tailored to your business.',
+    title: 'Strategy and concept preview',
+    body: 'Before you start billing, we study your top local competitors, high-margin services, and target ZIP codes—then design a bespoke homepage concept tailored to your business.',
     deliverables: [
       'Competitor & service-area teardown',
       'Custom visual direction & headline positioning',
@@ -25,22 +25,22 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     num: '02',
     title: 'Design and build',
-    body: 'Once approved, we hand-code your multi-page site without sluggish templates or bloated plugins. Interactive quote estimators, fast mobile tap-to-call triggers, and clean structured code are tested end-to-end.',
+    body: 'Once approved, we hand-code your multi-page site without sluggish templates or bloated plugins. Tailored quote intake forms, fast mobile tap-to-call triggers, and clean structured code are tested end-to-end.',
     deliverables: [
       'Custom-coded responsive layout across desktop & phone',
-      'Click-to-call, scope intake, and photo-upload flows',
+      'Click-to-call and trade-calibrated quote flows',
       'Staging preview for structured feedback',
     ],
     visualType: 'build',
   },
   {
     num: '03',
-    title: 'Launch and grow',
-    body: 'We configure SSL, local schema markup, and domain DNS, then hand over 100% ownership of the codebase. Keep operating with zero mandatory retainers—or add optional ongoing SEO and care.',
+    title: 'Launch and managed growth',
+    body: 'We configure SSL, domain connection, hosting, and search setup, then manage ongoing updates, monthly edits, and local SEO while your subscription stays active.',
     deliverables: [
-      'Full domain, SSL, and production deployment',
-      'Google Business Profile & local schema alignment',
-      '100% code and design file ownership upon completion',
+      'Managed hosting, domain connection, and SSL deployment',
+      'Google Analytics, Search Console & local SEO setup',
+      'Ongoing monthly edits and performance reporting',
     ],
     visualType: 'launch',
   },
@@ -74,7 +74,7 @@ const StepVisual: React.FC<{ type: ProcessStep['visualType'] }> = ({ type }) => 
               <span>BESPOKE HERO &amp; FUNNEL</span>
             </div>
             <p className="text-sm text-[rgba(250,250,250,0.64)]">
-              Headline positioning + tailored scope intake previewed before any build deposit
+              Headline positioning + tailored scope intake previewed before billing begins
             </p>
           </div>
         </div>
@@ -124,16 +124,16 @@ const StepVisual: React.FC<{ type: ProcessStep['visualType'] }> = ({ type }) => 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="p-4 rounded-[12px] bg-white/[0.03] border border-white/[0.06]">
           <span className="font-mono text-[11px] uppercase tracking-wider text-white/50 block mb-1">
-            Ownership
+            Managed Scope
           </span>
-          <span className="text-base font-semibold text-[#FAFAFA]">100% Client-Owned Code</span>
+          <span className="text-base font-semibold text-[#FAFAFA]">Client Domain &amp; Leads</span>
         </div>
         <div className="p-4 rounded-[12px] bg-white/[0.03] border border-white/[0.06]">
           <span className="font-mono text-[11px] uppercase tracking-wider text-white/50 block mb-1">
-            Contracts
+            Subscription
           </span>
           <span className="text-base font-semibold text-[var(--accent)]">
-            Zero Mandatory Lock-In
+            3-Month Minimum Term
           </span>
         </div>
       </div>

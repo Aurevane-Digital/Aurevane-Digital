@@ -11,7 +11,7 @@ export const ElectricalPage: React.FC = () => {
       serviceType="Electrical Contractor Website Design"
       eyebrow="Licensed Master Electricians"
       h1="Electrical Contractor Website Design That Brings In Service Calls"
-      intro="High-trust electrical contractor website design built for licensed residential electricians and commercial MEP teams across the United States. Combine prominent state licensing and insurance badges, 24/7 emergency call triggers, and structured panel-upgrade or commercial RFP forms—live in 7-10 business days from $1,000."
+      intro="High-trust electrical contractor website design built for licensed residential electricians and commercial MEP teams across the United States. Combine prominent state licensing and insurance badges, 24/7 emergency call triggers, and structured panel-upgrade or commercial RFP forms—managed plans from $297/month."
       ctaText="Get a Free Electrician Website Mockup"
       problemsHeading="Problems Your Electrical Contractor Website Must Solve"
       problemsIntro="Electrical failures trigger immediate safety stress. Homeowners checking flickering panels and commercial facility managers vetting switchgear bids refuse to gamble on unverified sites."
@@ -95,22 +95,22 @@ export const ElectricalPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Send your state license details, residential and commercial services, and coverage cities. We design a free custom homepage mockup first.',
+            'Send your state license details, residential and commercial services, and coverage cities. We design a custom homepage mockup upfront so you can review the direction first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We code your emergency call bars, dedicated electrical service pages, license badges, panel galleries, and estimate forms cleanly.',
+            'We code your emergency call bars, dedicated electrical service pages, license badges, panel galleries, copywriting, and estimate forms cleanly.',
         },
         {
           step: '03',
-          title: 'Launch in 7-10 Days',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential electrical contractor websites go live in 7-10 business days with 100% code ownership and direct lead notifications.',
+            'Your electrical contractor website launches on managed hosting with SSL, security maintenance, monthly reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary="Essential electrician websites start at $1,000 one-time and launch in 7-10 business days. Professional platforms start at $1,500 and add multi-city local SEO architecture, commercial RFP portals, and complete copywriting."
+      pricingSummary="Essential electrical contractor websites are $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits). Both carry a 3-month minimum with the first month split 50% to start and 50% before launch."
       faqs={[
         {
           q: 'Can our state electrical license numbers and insurance appear right at the top?',
@@ -121,8 +121,8 @@ export const ElectricalPage: React.FC = () => {
           a: 'Yes. Dual-path routing gives urgent residential callers instant tap-to-call access while guiding general contractors to a commercial RFP form supporting plan uploads.',
         },
         {
-          q: 'How much does an electrician website cost and how long does it take?',
-          a: 'Our one-time Essential package starts at $1,000 and goes live in 7-10 business days. Our Professional package starts at $1,500 and launches in 2-3 weeks.',
+          q: 'How much does an electrical contractor website subscription cost?',
+          a: 'Essential is $297/month (up to 5 pages, website copywriting, hosting/SSL, basic on-page SEO, and 5 small monthly edits) and Growth is $497/month (up to 10 pages, Google Business Profile optimisation, ongoing monthly local SEO work, and 10 small monthly edits), both with a 3-month minimum and 50% to start / 50% before launch first-month split. Multi-location or CRM integrations use a Custom quote.',
         },
         {
           q: 'Can homeowners upload a photo of their breaker panel when requesting a quote?',

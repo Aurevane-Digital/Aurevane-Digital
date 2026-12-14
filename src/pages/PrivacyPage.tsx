@@ -1,12 +1,34 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { getSeo } from '../data/seoRoutes';
 import { buildWebPageSchema } from '../utils/schema';
-import { reopenCookieConsentBanner } from '../lib/consent';
+import {
+  ConsentStatus,
+  getStoredConsent,
+  isGlobalPrivacyControlEnabled,
+  saveConsent,
+} from '../lib/consent';
 
 export const PrivacyPage: React.FC = () => {
   const s = getSeo('/privacy');
+  const [gpcEnabled, setGpcEnabled] = useState(false);
+  const [consent, setConsent] = useState<ConsentStatus>('accepted');
+
+  useEffect(() => {
+    setGpcEnabled(isGlobalPrivacyControlEnabled());
+    setConsent(getStoredConsent() === 'declined' ? 'declined' : 'accepted');
+  }, []);
+
+  const analyticsOn = !gpcEnabled && consent !== 'declined';
+
+  const handleToggleAnalytics = () => {
+    if (gpcEnabled) return;
+    const nextStatus: ConsentStatus = analyticsOn ? 'declined' : 'accepted';
+    saveConsent(nextStatus);
+    setConsent(nextStatus);
+    window.location.reload();
+  };
   const jsonLd = useMemo(
     () =>
       buildWebPageSchema({
@@ -45,7 +67,7 @@ export const PrivacyPage: React.FC = () => {
 
             {/* Legal review recommended before major changes */}
             <p className="text-sm md:text-base text-[#59544E] font-light leading-relaxed">
-              Effective Date: December 6, 2026. This Privacy Policy explains how Aurevane Digital (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information collected on this website.
+              Last updated: 13 December 2026. This Privacy Policy explains how Aurevane Digital (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information collected on this website.
             </p>
           </div>
         </div>
@@ -87,8 +109,8 @@ export const PrivacyPage: React.FC = () => {
                 Your name, business name, website URL, email address, trade category, estimated contract size range, and optional evaluation notes.
               </li>
               <li>
-                <strong className="font-medium text-[#141210]">Package Inquiry Modal:</strong>{' '}
-                Selected package tier, optional add-ons, name, email address, business entity name, target launch window, and optional project notes.
+                <strong className="font-medium text-[#141210]">Plan Inquiry Modal:</strong>{' '}
+                Selected subscription plan, name, email address, business name, target launch window, and optional project notes.
               </li>
             </ul>
             {/* Legal review recommended before major changes */}
@@ -106,33 +128,39 @@ export const PrivacyPage: React.FC = () => {
             </p>
             {/* Legal review recommended before major changes */}
             <p>
-              We use Vercel (website hosting), Web3Forms (form delivery), Gmail (email), and, only if you accept cookies, Google Tag Manager and Google Analytics. These providers process data on our behalf under their own privacy terms.
+              We use Vercel (website hosting), Web3Forms (form delivery), Gmail (email), Google Tag Manager, and Google Analytics. These providers process data on our behalf under their own privacy terms.
             </p>
             <p>
-              We process your data based on your consent (cookies and optional contact), steps taken at your request before entering a contract, our legitimate interest in responding to enquiries and preventing spam, and legal obligations such as record keeping.
+              We process your data based on your consent (optional phone/SMS contact), steps taken at your request before entering a contract, our legitimate interest in measuring site usage, responding to enquiries, and preventing spam, and legal obligations such as record keeping.
             </p>
           </div>
 
           <div className="space-y-3 pt-8 border-t border-[#D9D0C3]/60">
             <h2 className="font-serif text-2xl md:text-3xl text-[#141210] font-normal">
-              4. Cookies &amp; Analytics Consent
+              4. Cookies &amp; Analytics
             </h2>
             <p>
-              Optional analytics cookies via <strong className="font-medium text-[#141210]">Google Tag Manager</strong>{' '}
-              (<code>GTM-K3C2NHXV</code>) are <strong className="font-medium text-[#141210]">not loaded by default</strong>. Google Tag Manager is only loaded after you click &ldquo;Accept&rdquo; on the cookie consent banner.
+              <strong className="font-medium text-[#141210]">Google Tag Manager</strong>{' '}
+              (<code>GTM-K3C2NHXV</code>) and <strong className="font-medium text-[#141210]">Google Analytics</strong> load by default to measure site usage and use cookies or similar identifiers.
             </p>
             <p>
-              If you click &ldquo;Decline&rdquo;, analytics scripts remain disabled. Your preference is stored locally in your browser&apos;s <code>localStorage</code> under key <code>aurevane_cookie_consent</code> so we remember your choice across visits.
+              You can turn analytics off at any time using the button below. Your choice is stored locally in your browser&apos;s <code>localStorage</code> under key <code>aurevane_cookie_consent</code>, and we also honour Global Privacy Control signals sent by your browser.
             </p>
-            <p>
+            <div className="pt-2 space-y-2.5">
+              <p className="text-xs font-medium text-[#141210]">
+                {gpcEnabled
+                  ? 'Analytics is off because your browser sends a Global Privacy Control signal.'
+                  : `Current status: Analytics is ${analyticsOn ? 'on' : 'off'}. Changes apply from the next page load.`}
+              </p>
               <button
                 type="button"
-                onClick={reopenCookieConsentBanner}
-                className="text-xs font-semibold uppercase tracking-wider text-[#9E5249] hover:text-[#141210] underline underline-offset-4 cursor-pointer"
+                disabled={gpcEnabled}
+                onClick={handleToggleAnalytics}
+                className="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#141210] text-white rounded-sm hover:bg-[#34302D] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Update Cookie Preferences
+                {analyticsOn ? 'Turn off analytics' : 'Turn on analytics'}
               </button>
-            </p>
+            </div>
           </div>
 
           <div className="space-y-3 pt-8 border-t border-[#D9D0C3]/60">
@@ -161,7 +189,7 @@ export const PrivacyPage: React.FC = () => {
               and we will respond within 30 days. If you are in the EU or UK, you may complain to your local data protection authority.
             </p>
             <p>
-              We do not sell or share your personal information. California residents may request to know, correct, or delete their personal information by emailing us, and will not be treated differently for doing so.
+              California residents may request to know, correct, or delete their personal information, or opt out of analytics cookies and similar identifiers using the control above or Global Privacy Control, by emailing us, and will not be treated differently for doing so.
             </p>
           </div>
 

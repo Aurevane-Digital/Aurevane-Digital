@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS, SUBSCRIPTION_SUMMARY } from '../data/packages';
 import { JUNK_REMOVAL_FAQS } from '../data/junkRemovalFaqs';
 import { getFrameUrl } from '../utils/frames';
 
 export const JunkRemovalPage: React.FC = () => {
-  const essentialPkg = SERVICE_PACKAGES.find((p) => p.id === 'starter') || SERVICE_PACKAGES[0];
-  const proPkg = SERVICE_PACKAGES.find((p) => p.id === 'professional') || SERVICE_PACKAGES[1];
+  const essentialPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+  const growthPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
   return (
     <NicheLandingTemplate
       path="/junk-removal-website-design"
@@ -16,7 +16,7 @@ export const JunkRemovalPage: React.FC = () => {
       serviceType="Website Design for Junk Removal Companies"
       eyebrow="Hauling & Cleanouts"
       h1="Website Design for Junk Removal Companies That Books More Pickups"
-      intro="Custom web design and website design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to turn visitors into quote requests—live in 7-10 business days from $1,000."
+      intro={`Custom web design and website design for junk removal companies across the United States. Pair smartphone photo quote forms, visual truck-load pricing, and instant tap-to-call dispatch to turn visitors into quote requests—managed plans from ${essentialPlan.priceLabel}${essentialPlan.period}.`}
       ctaText="Get a Free Junk Removal Mockup"
       problemsHeading="Problems Junk Removal Web Design Must Solve"
       problemsIntro="When homeowners clear out a garage or property managers face a 48-hour move-out deadline, slow websites and vague pricing force them straight to franchise call centers."
@@ -222,7 +222,7 @@ export const JunkRemovalPage: React.FC = () => {
           'Interactive 3D/Cubic Truck Volume Calculator',
           'Real-Time Territory Route Verification',
           'Eco-Diversion Certificate Generation',
-          'Automated Crew Routing & SMS Confirmation',
+          'Streamlined Crew Routing & SMS Confirmation',
         ],
         image: getFrameUrl(1),
         imageAlt: 'Junk Bolt junk removal website design concept preview with truck volume estimator',
@@ -233,22 +233,22 @@ export const JunkRemovalPage: React.FC = () => {
           step: '01',
           title: 'Free Mockup',
           description:
-            'Share your hauling fleet details, service cities, and pricing model. We design a free custom homepage mockup before you pay anything.',
+            'Share your hauling fleet details, service cities, and pricing model. We design a custom homepage mockup upfront so you can review the direction first.',
         },
         {
           step: '02',
           title: 'Custom Build',
           description:
-            'We build your photo-quote forms, truck-load volume sections, residential and commercial service pages, and clean local SEO structure.',
+            'We build your photo-quote forms, truck-load volume sections, residential and commercial service pages, copywriting, and clean local SEO structure.',
         },
         {
           step: '03',
-          title: 'Launch Live',
+          title: 'Managed Launch & Updates',
           description:
-            'Essential builds go live in 7-10 business days and Professional builds in 2-3 weeks, with 100% source code ownership.',
+            'Your site launches on managed hosting with SSL, security maintenance, monthly performance reporting, and ongoing small website edits included.',
         },
       ]}
-      pricingSummary={`Essential one-time builds start at ${essentialPkg.price} (7-10 business days delivery), Professional starts at ${proPkg.price} (2-3 weeks delivery), and Enterprise & Multi-Unit is custom quoted (4-6 weeks delivery). For ongoing monthly local SEO, Growth Partner is $750 upfront + $350/month (3-month minimum, then month-to-month). You see your homepage design before any deposit.`}
+      pricingSummary={`${SUBSCRIPTION_SUMMARY} Growth (${growthPlan.priceLabel}${growthPlan.period}) adds Google Business Profile optimisation, ongoing monthly local SEO work, dedicated service-area pages, and 10 small monthly edits. Multi-location fleets can request a Custom quote.`}
       showPackagePricingCards
       visibleFaqs
       faqs={JUNK_REMOVAL_FAQS}

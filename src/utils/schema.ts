@@ -1,4 +1,4 @@
-import { SERVICE_PACKAGES } from '../data/packages';
+import { SUBSCRIPTION_PLANS } from '../data/packages';
 
 export interface ServiceSchemaFaq {
   q: string;
@@ -10,8 +10,10 @@ const ORG_NODE_ID = 'https://aurevanedigital.vercel.app/#organization';
 const PRO_SERVICE_NODE_ID = 'https://aurevanedigital.vercel.app/#professionalservice';
 const WEBSITE_NODE_ID = 'https://aurevanedigital.vercel.app/#website';
 
-const essentialPkg = SERVICE_PACKAGES.find((p) => p.id === 'starter') || SERVICE_PACKAGES[0];
-const proPkg = SERVICE_PACKAGES.find((p) => p.id === 'professional') || SERVICE_PACKAGES[1];
+const essentialPlan =
+  SUBSCRIPTION_PLANS.find((p) => p.id === 'essential') || SUBSCRIPTION_PLANS[0];
+const growthPlan =
+  SUBSCRIPTION_PLANS.find((p) => p.id === 'growth') || SUBSCRIPTION_PLANS[1];
 
 const LOGO_IMAGE_OBJECT = {
   '@type': 'ImageObject',
@@ -32,26 +34,24 @@ const AREA_SERVED_US = {
   name: 'United States',
 };
 
-const PACKAGE_OFFERS = [
-  {
-    '@type': 'Offer',
-    name: essentialPkg.name,
-    description: essentialPkg.description,
-    price: String(essentialPkg.priceNum),
+const SUBSCRIPTION_OFFERS = [essentialPlan, growthPlan].map((plan) => ({
+  '@type': 'Offer',
+  name: `${plan.name} Managed Website Subscription`,
+  description: `${plan.positioning} 3-month minimum. First month split 50% to start and 50% before launch.`,
+  price: String(plan.price),
+  priceCurrency: 'USD',
+  availability: 'https://schema.org/InStock',
+  url: 'https://aurevanedigital.vercel.app/packages',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: String(plan.price),
     priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    url: 'https://aurevanedigital.vercel.app/packages',
+    billingDuration: 1,
+    unitCode: 'MON',
+    description:
+      'Billed monthly with a 3-month minimum commitment. First month is split 50% to start and 50% before launch.',
   },
-  {
-    '@type': 'Offer',
-    name: proPkg.name,
-    description: proPkg.description,
-    price: String(proPkg.priceNum),
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    url: 'https://aurevanedigital.vercel.app/packages',
-  },
-];
+}));
 
 const SERVICE_PROVIDER = {
   '@type': 'Organization',
@@ -84,7 +84,7 @@ const ORGANIZATION_NODE = {
   logo: LOGO_IMAGE_OBJECT,
   image: OG_IMAGE_OBJECT,
   description:
-    'Aurevane Digital builds custom websites for contractors, home-service businesses, and junk removal fleets across the United States.',
+    'Aurevane Digital builds and manages custom websites and local SEO for contractors, home-service businesses, and junk removal fleets across the United States.',
   email: 'aurevanedigital@gmail.com',
   areaServed: AREA_SERVED_US,
   knowsAbout: [
@@ -108,44 +108,21 @@ const PROFESSIONAL_SERVICE_NODE = {
   name: 'Aurevane Digital',
   url: SITE_URL,
   description:
-    'Web design for junk removal and home service businesses across the United States. Custom one-time website builds starting at $1,000.',
+    'Managed website subscriptions and local SEO for contractors, home-service businesses, and junk removal fleets across the United States.',
   image: OG_IMAGE_OBJECT,
   logo: LOGO_IMAGE_OBJECT,
   email: 'aurevanedigital@gmail.com',
-  priceRange: '$$',
+  priceRange: '$297-$497/mo',
   areaServed: AREA_SERVED_US,
-  makesOffer: [
-    {
-      '@type': 'Offer',
-      name: `${essentialPkg.name} Website Package`,
-      description: essentialPkg.description,
-      price: String(essentialPkg.priceNum),
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: 'https://aurevanedigital.vercel.app/packages',
-      itemOffered: {
-        '@type': 'Service',
-        name: 'Web design for junk removal and home service businesses',
-        serviceType: 'Web design for junk removal and home service businesses',
-        areaServed: AREA_SERVED_US,
-      },
+  makesOffer: SUBSCRIPTION_OFFERS.map((offer) => ({
+    ...offer,
+    itemOffered: {
+      '@type': 'Service',
+      name: 'Managed website subscriptions and local SEO for contractors and home-service businesses',
+      serviceType: 'Managed website subscriptions and local SEO',
+      areaServed: AREA_SERVED_US,
     },
-    {
-      '@type': 'Offer',
-      name: `${proPkg.name} Website Package`,
-      description: proPkg.description,
-      price: String(proPkg.priceNum),
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: 'https://aurevanedigital.vercel.app/packages',
-      itemOffered: {
-        '@type': 'Service',
-        name: 'Web design for junk removal and home service businesses',
-        serviceType: 'Web design for junk removal and home service businesses',
-        areaServed: AREA_SERVED_US,
-      },
-    },
-  ],
+  })),
 };
 
 const WEBSITE_NODE = {
@@ -194,7 +171,7 @@ export function buildServiceSchema({
         provider: SERVICE_PROVIDER,
         areaServed: AREA_SERVED_US,
         serviceType: primaryServiceType,
-        offers: PACKAGE_OFFERS,
+        offers: SUBSCRIPTION_OFFERS,
       },
       {
         '@type': 'BreadcrumbList',
@@ -350,7 +327,7 @@ export function buildNicheIndustrySchema({
         provider: SERVICE_PROVIDER,
         serviceType,
         areaServed: AREA_SERVED_US,
-        offers: PACKAGE_OFFERS,
+        offers: SUBSCRIPTION_OFFERS,
       },
       {
         '@type': 'BreadcrumbList',
@@ -486,14 +463,14 @@ export function buildHomeSchema(description: string): Record<string, unknown> {
       {
         '@type': 'Service',
         '@id': `${SITE_URL}#service`,
-        name: 'Web Design for Junk Removal and Home Service Businesses',
+        name: 'Managed Website Subscriptions for Contractors and Home Service Businesses',
         description,
         url: SITE_URL,
         image: OG_IMAGE_OBJECT,
         provider: SERVICE_PROVIDER,
         areaServed: AREA_SERVED_US,
-        serviceType: 'Web design for junk removal and home service businesses',
-        offers: PACKAGE_OFFERS,
+        serviceType: 'Managed website subscriptions and local SEO for service businesses',
+        offers: SUBSCRIPTION_OFFERS,
       },
     ],
   };
@@ -501,106 +478,60 @@ export function buildHomeSchema(description: string): Record<string, unknown> {
 
 export function buildPackagesSchema(
   description: string,
-  _faqs?: ServiceSchemaFaq[]
+  faqs?: ServiceSchemaFaq[]
 ): Record<string, unknown> {
   const pageUrl = 'https://aurevanedigital.vercel.app/packages';
 
-  const packagesOffers: Array<Record<string, unknown>> = [
+  const graph: Array<Record<string, unknown>> = [
     {
-      '@type': 'Offer',
-      name: 'Growth Partner',
-      description:
-        'Site + monthly local SEO: custom-coded website, Google Business Profile optimization, monthly local SEO work, and monthly performance report. $750 upfront + $350/month (3-month minimum, then month-to-month).',
-      price: '750',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Managed Website Subscriptions & Pricing',
+      description,
       url: pageUrl,
-      priceSpecification: [
+      image: OG_IMAGE_OBJECT,
+      provider: SERVICE_PROVIDER,
+      areaServed: AREA_SERVED_US,
+      serviceType: 'Managed website subscriptions and local SEO for contractors and home service businesses',
+      offers: SUBSCRIPTION_OFFERS,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
         {
-          '@type': 'UnitPriceSpecification',
-          name: 'Upfront Website Setup',
-          price: '750',
-          priceCurrency: 'USD',
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_URL,
         },
         {
-          '@type': 'UnitPriceSpecification',
-          name: 'Monthly Local SEO Plan (3-month minimum, then month-to-month)',
-          price: '350',
-          priceCurrency: 'USD',
-          billingDuration: 1,
-          unitCode: 'MON',
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Packages',
+          item: pageUrl,
         },
       ],
     },
-    {
-      '@type': 'Offer',
-      name: 'Professional',
-      description:
-        'Most Popular one-time build (2-3 weeks delivery): custom multi-page website, quote/lead forms, local SEO schema, mobile-first build, and 100% source code ownership.',
-      price: '1500',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: pageUrl,
-    },
-    {
-      '@type': 'Offer',
-      name: 'Essential',
-      description:
-        'One-time build (7-10 business days delivery): custom-coded single-page or 3-page website, mobile-first build, click-to-call, quote form, and source code ownership.',
-      price: '1000',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: pageUrl,
-    },
-    {
-      '@type': 'Offer',
-      name: 'Enterprise & Multi-Unit',
-      description:
-        'Custom quote (4-6 weeks delivery): multi-location website architecture, custom CRM integrations and lead routing, tailored conversion strategy, and 100% source code ownership.',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: pageUrl,
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        name: 'Custom quote',
-        priceCurrency: 'USD',
-      },
-    },
   ];
+
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    });
+  }
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        '@id': `${pageUrl}#service`,
-        name: 'Home Service Website Design Packages & Pricing',
-        description,
-        url: pageUrl,
-        image: OG_IMAGE_OBJECT,
-        provider: SERVICE_PROVIDER,
-        areaServed: AREA_SERVED_US,
-        serviceType: 'Website design packages and local SEO for home service businesses',
-        offers: packagesOffers,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: SITE_URL,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Packages',
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
+    '@graph': graph,
   };
 }

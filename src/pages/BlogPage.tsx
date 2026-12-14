@@ -133,7 +133,7 @@ export const BlogPage: React.FC = () => {
             Ready to upgrade your contractor website?
           </h2>
           <p className="text-xs sm:text-sm text-[#D9D0C3] font-light leading-relaxed max-w-xl mx-auto">
-            We build high-converting, fast-loading websites with one-time milestone pricing, no mandatory monthly retainers, and 100% code ownership. Explore packages or request a diagnostic check.
+            We build and manage fast, mobile-first contractor websites with transparent monthly subscriptions covering design, copywriting, hosting, SSL, and ongoing edits. Explore plans or request a website check.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <MagneticWrap className="w-full sm:w-auto">
